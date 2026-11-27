@@ -8,3 +8,6 @@ window.MM_FIREBASE_CONFIG = {
   appId: "1:308537445819:web:2fc6b5083c095d7233089e",
   measurementId: "G-C9SHYH0YG2"
 };
+
+// 토스페이먼츠 개발자센터 > API 키 > 테스트 클라이언트 키 (API 개별 연동 키, test_ck_로 시작)
+window.MM_TOSS_CLIENT_KEY = "";
