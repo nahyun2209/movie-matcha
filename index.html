@@ -442,7 +442,7 @@ input::placeholder{color:#9aa293}
                 <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:700">내 초대 코드</span><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;padding:10px 14px;border:1.5px dashed #37402F;border-radius:10px;font-family:'Space Mono',monospace;font-size:20px;font-weight:700;letter-spacing:6px;text-align:center;color:#4E8C2A">{{ myCode }}</span><button onClick="{{ copyCode }}" style="min-height:44px;padding:0 14px;border:1.5px solid #37402F;border-radius:10px;background:#fff;font-family:'Noto Sans KR',sans-serif;font-size:13px;cursor:pointer">복사</button></div><span style="font-size:12px;color:#6b7363">상대방에게 이 코드를 알려주세요.</span></div>
                 <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:700">상대방 코드 입력</span><div style="display:flex;align-items:center;gap:8px"><input value="{{ linkInput }}" onChange="{{ onLinkInput }}" placeholder="6자리" style="flex:1;min-width:0;padding:10px 14px;border:1.5px solid #37402F;border-radius:10px;font-family:'Space Mono',monospace;font-size:18px;letter-spacing:4px;text-align:center;background:#fff;color:#37402F"><button onClick="{{ doLink }}" style="min-height:44px;padding:0 16px;border:none;border-radius:10px;background:#6a984e;color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:700;cursor:pointer">연결</button></div><sc-if value="{{ linkError }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#B8475F">{{ linkError }}</span></sc-if></div>
               </div>
-              <sc-if value="{{ cupsLocal }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#8a8f86">지금은 이 기기에만 저장돼요. 실제 사이트에서 로그인하면 상대방과 연결할 수 있어요.</span></sc-if>
+              <sc-if value="{{ cupsLocal }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#8a8f86">지금은 이 기기에만 저장돼요. 서버 연결 실패: {{ cupsErr }}</span></sc-if>
             </sc-if>
           </div>
         </div>
@@ -2034,7 +2034,7 @@ class Component extends DCLogic {
   localCups() { try { return JSON.parse(localStorage.getItem(this.localKey()) || '[]'); } catch (e) { return []; } }
   saveLocal(list) { try { localStorage.setItem(this.localKey(), JSON.stringify(list)); } catch (e) {} this.setState({ cups: list }); }
   cupsStop() { [...(this._cupUnsubs || []), ...(this._cupWatch || [])].forEach(f => { try { f(); } catch (e) {} }); this._cupUnsubs = []; this._cupWatch = []; this._cid = null; }
-  cupsOff(msg) { console.warn('[OUR CUPS] 클라우드 저장 대신 이 기기에 저장해요:', msg); this._dbOff = true; this.cupsStop(); this.setState({ couple: null, myCode: '', cupsCloud: false, cups: this.localCups() }); }
+  cupsOff(msg) { console.warn('[OUR CUPS] 클라우드 저장 대신 이 기기에 저장해요:', msg); this._dbOff = true; this.cupsStop(); this.setState({ couple: null, myCode: '', cupsCloud: false, cupsErr: String(msg || ''), cups: this.localCups() }); }
   async cupsInit() {
     this.cupsStop();
     const db = this.db(), uid = this.myUid(), me = this.state.authed ? this.state.user : '';
@@ -2157,7 +2157,7 @@ class Component extends DCLogic {
     const starRow = k => [1, 2, 3, 4, 5].map(n => ({ ch: r && r[k] >= n ? '★' : '☆', pick: () => this.setRec({ [k]: n, err: '' }) }));
     return {
       isCups: page === 'cups', cupsNeedLogin: !this.state.authed, cupsReady: !!this.state.authed, goLoginCups: () => { this.setState({ page: 'home', loginOpen: true }); window.scrollTo(0, 0); },
-      cupsLinked: !!partner, cupsUnlinked: !partner, cupsLocal: !!this.state.authed && !this.state.cupsCloud,
+      cupsLinked: !!partner, cupsUnlinked: !partner, cupsLocal: !!this.state.authed && !this.state.cupsCloud, cupsErr: this.state.cupsErr || (this.db() ? '연결 중…' : 'Firestore를 불러오지 못했어요'),
       cupsPair: partner ? `${this.state.user} ♥ ${partner}` : '', myCode: this.state.myCode || '------',
       linkInput: this.state.linkInput || '', onLinkInput: e => this.setState({ linkInput: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6), linkError: '' }),
       doLink: () => this.linkPartner(), unlink: () => this.unlinkPartner(), linkError: this.state.linkError || '',
