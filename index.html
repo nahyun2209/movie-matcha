@@ -311,7 +311,7 @@ input::placeholder{color:#9aa293}
       </sc-if>
       <sc-if value="{{ boothPlus }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(24px,5vw,56px)">
-          <div style="position:relative;width:min(300px,78vw);aspect-ratio:{{ boothRatio }};flex:none;border-radius:6px;overflow:hidden;box-shadow:8px 8px 0 #37402F;background:#fff">
+          <div style="position:relative;width:min(300px,78vw);aspect-ratio:{{ boothRatio }};flex:none;border-radius:6px;overflow:hidden;background:#fff">
             <sc-for list="{{ boothSlots }}" as="s" hint-placeholder-count="4">
               <div style="position:absolute;left:{{ s.l }};top:{{ s.t }};width:{{ s.w }};height:{{ s.h }};background:#E6E6EA;overflow:hidden"><sc-if value="{{ s.has }}" hint-placeholder-val="{{ false }}"><img src="{{ s.src }}" alt="" style="display:block;width:100%;height:100%;object-fit:cover;filter:{{ boothFilter }}"></sc-if></div>
             </sc-for>
