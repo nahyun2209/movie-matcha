@@ -12,6 +12,7 @@
 <script src="./latte-art.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="./firebase-config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Fredoka:wght@600&amp;family=Instrument+Serif&amp;family=Noto+Serif+KR:wght@500&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Playfair+Display:wght@500;600;700;800&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
@@ -116,6 +117,18 @@ input::placeholder{color:#9aa293}
   </div>
   </sc-if>
   <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <sc-if value="{{ hasRemind }}" hint-placeholder-val="{{ false }}">
+  <div style="background:#FFFDF8;padding:clamp(12px,2vw,20px) clamp(10px,2vw,20px) 0">
+    <div style="max-width:720px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 18px;background:#FBE6EC;border:1.5px solid #37402F;border-radius:14px;box-shadow:4px 4px 0 #E58FA5">
+      <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;font-weight:700;color:#B8475F">OUR CUPS</span><strong style="font-size:15px;line-height:1.4;color:#37402F">〈{{ remindTitle }}〉 함께 보셨나요?</strong></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <button onClick="{{ remindRecord }}" style="min-height:36px;padding:6px 14px;border:none;border-radius:999px;background:#B8475F;color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:700;cursor:pointer">기록 남기기</button>
+        <button onClick="{{ remindLater }}" style="min-height:36px;padding:6px 12px;border:1.5px solid #37402F;border-radius:999px;background:#FFFBF5;color:#37402F;font-family:'Noto Sans KR',sans-serif;font-size:13px;cursor:pointer">아직 안 봤어요</button>
+        <button onClick="{{ remindDrop }}" style="min-height:36px;padding:6px 8px;border:none;background:none;color:#6b7363;font-family:'Noto Sans KR',sans-serif;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer">안 볼래요</button>
+      </div>
+    </div>
+  </div>
+  </sc-if>
   <section style="position:relative;background:#FFFDF8;padding:clamp(10px,2vw,20px) clamp(10px,2vw,20px) 0">
     <div style="position:relative;max-width:1160px;margin:0 auto;padding:clamp(16px,3vw,32px) clamp(8px,3vw,32px) clamp(16px,3vw,28px);overflow:hidden">
       <div style="position:relative;z-index:2;display:flex;flex-direction:column;gap:clamp(12px,2vw,20px)">
@@ -235,18 +248,25 @@ input::placeholder{color:#9aa293}
       </div>
       <div style="display:flex;align-items:flex-end;gap:14px"><div aria-hidden="true" style="flex:none;width:clamp(40px,5vw,56px);aspect-ratio:1;transform:rotate(-6deg)"><svg viewBox="0 0 100 108" style="width:100%;height:100%"><path d="M50 22C70 14 94 22 94 44C94 70 70 96 50 104C30 96 6 70 6 44C6 22 30 14 50 22Z" fill="#E5677F" stroke="#37402F" stroke-width="2.5" stroke-linejoin="round"></path><g fill="#FFFDF8"><ellipse cx="26" cy="46" rx="2" ry="3"></ellipse><ellipse cx="74" cy="46" rx="2" ry="3"></ellipse><ellipse cx="34" cy="76" rx="2" ry="3"></ellipse><ellipse cx="66" cy="76" rx="2" ry="3"></ellipse><ellipse cx="50" cy="90" rx="2" ry="3"></ellipse><ellipse cx="50" cy="56" rx="2" ry="3"></ellipse></g><path d="M50 26C42 14 30 12 22 18C32 20 38 24 42 28C34 30 28 34 26 40C36 36 44 34 50 32C56 34 64 36 74 40C72 34 66 30 58 28C62 24 68 20 78 18C70 12 58 14 50 26Z" fill="#2F6B1F" stroke="#37402F" stroke-width="2" stroke-linejoin="round"></path><path d="M50 26V8" stroke="#2F6B1F" stroke-width="4" stroke-linecap="round"></path></svg></div></div>
     </div></div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;width:100%;align-items:stretch">
+      <div style="display:grid;grid-template-columns:{{ memCols }};gap:clamp(10px,2vw,24px);width:100%;align-items:stretch">
         <div style="background:#FFFBF5;border:1.5px solid #37402F;border-radius:16px;box-shadow:10px 10px 0 #B5DB6A;overflow:hidden;display:flex;flex-direction:column;text-align:left">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 20px;border-bottom:1.5px dashed #37402F;font-size:11px;letter-spacing:2px;font-weight:700;color:#37402F"><span>FREE · 무료</span><svg width="13" height="12" viewBox="0 0 24 22" fill="#B8475F" stroke="#B8475F" stroke-width="2" stroke-linejoin="round" style="flex:none"><path d="M12 20.5C6 16.6 1.5 12.8 1.5 7.6 1.5 4.2 4 1.5 7.2 1.5c2 0 3.7 1.1 4.8 2.8 1.1-1.7 2.8-2.8 4.8-2.8 3.2 0 5.7 2.7 5.7 6.1 0 5.2-4.5 9-10.5 12.9z"></path></svg></div>
           <div style="padding:20px 24px 24px;display:flex;flex-direction:column;gap:10px">
-          <strong style="font-family:'Playfair Display',serif;font-size:30px">0원</strong>
+          <strong style="font-family:'Playfair Display',serif;font-size:clamp(17px,3.2vw,30px);white-space:nowrap">0원</strong>
           <span style="font-size:14px;line-height:1.7">오늘의 추천 1편 공개</span>
+          </div>
+        </div>
+        <div style="background:#FFFBF5;border:1.5px solid #37402F;border-radius:16px;box-shadow:10px 10px 0 #E5DCB1;overflow:hidden;display:flex;flex-direction:column;text-align:left">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 20px;border-bottom:1.5px dashed #37402F;font-size:11px;letter-spacing:2px;font-weight:700;color:#37402F"><span>ONE CUP PASS · 오늘 한 잔</span><svg width="13" height="12" viewBox="0 0 24 22" fill="#B8475F" stroke="#B8475F" stroke-width="2" stroke-linejoin="round" style="flex:none"><path d="M12 20.5C6 16.6 1.5 12.8 1.5 7.6 1.5 4.2 4 1.5 7.2 1.5c2 0 3.7 1.1 4.8 2.8 1.1-1.7 2.8-2.8 4.8-2.8 3.2 0 5.7 2.7 5.7 6.1 0 5.2-4.5 9-10.5 12.9z"></path></svg></div>
+          <div style="padding:20px 24px 24px;display:flex;flex-direction:column;gap:10px">
+          <strong style="font-family:'Playfair Display',serif;font-size:clamp(17px,3.2vw,30px);white-space:nowrap">1회 990원</strong>
+          <span style="font-size:14px;line-height:1.7">결제한 날 밤 12시까지 PLUS 추천 기능을 모두 열어드려요. SHOP 할인은 월 구독 전용이에요.</span>
           </div>
         </div>
         <div style="background:#FFFBF5;border:1.5px solid #37402F;border-radius:16px;box-shadow:10px 10px 0 #E58FA5;overflow:hidden;display:flex;flex-direction:column;text-align:left">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 20px;border-bottom:1.5px dashed #37402F;font-size:11px;letter-spacing:2px;font-weight:700;color:#37402F"><span>MATCHA PLUS</span><svg width="13" height="12" viewBox="0 0 24 22" fill="#B8475F" stroke="#B8475F" stroke-width="2" stroke-linejoin="round" style="flex:none"><path d="M12 20.5C6 16.6 1.5 12.8 1.5 7.6 1.5 4.2 4 1.5 7.2 1.5c2 0 3.7 1.1 4.8 2.8 1.1-1.7 2.8-2.8 4.8-2.8 3.2 0 5.7 2.7 5.7 6.1 0 5.2-4.5 9-10.5 12.9z"></path></svg></div>
           <div style="padding:20px 24px 24px;display:flex;flex-direction:column;gap:10px">
-          <strong style="font-family:'Playfair Display',serif;font-size:30px">월 2,900원</strong>
+          <strong style="font-family:'Playfair Display',serif;font-size:clamp(17px,3.2vw,30px);white-space:nowrap">월 2,900원</strong>
           <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.5">
             <sc-for list="{{ plusPerks }}" as="p" hint-placeholder-count="6"><li style="display:flex;gap:8px;align-items:center"><svg width="13" height="12" viewBox="0 0 24 22" fill="#B8475F" stroke="#B8475F" stroke-width="2" stroke-linejoin="round" style="flex:none"><path d="M12 20.5C6 16.6 1.5 12.8 1.5 7.6 1.5 4.2 4 1.5 7.2 1.5c2 0 3.7 1.1 4.8 2.8 1.1-1.7 2.8-2.8 4.8-2.8 3.2 0 5.7 2.7 5.7 6.1 0 5.2-4.5 9-10.5 12.9z"></path></svg>{{ p }}</li></sc-for>
           </ul>
@@ -255,12 +275,16 @@ input::placeholder{color:#9aa293}
       </div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:8px;width:100%">
         <sc-if value="{{ isPlus }}" hint-placeholder-val="{{ false }}">
-          <span style="padding:12px 24px;border:1.5px solid #6a984e;border-radius:12px;background:#FFFBF5;color:#58803f;font-size:14px;font-weight:700">{{ plusName }}님은 PLUS 이용 중이에요</span>
+          <span style="padding:12px 24px;border:1.5px solid #6a984e;border-radius:12px;background:#FFFBF5;color:#58803f;font-size:14px;font-weight:700">{{ plusName }}님은 {{ plusStatus }}</span>
+          <sc-if value="{{ dayOnly }}" hint-placeholder-val="{{ false }}"><button onClick="{{ subscribePlus }}" style="width:100%;max-width:340px;padding:12px 20px;background:#B8475F;color:#fff;border:none;border-radius:12px;font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:700;cursor:pointer" style-hover="background:#a23d53">월 2,900원 PLUS로 계속 쓰기</button></sc-if>
           <sc-if value="{{ testCancel }}" hint-placeholder-val="{{ false }}"><button onClick="{{ cancelPlus }}" style="min-height:36px;border:none;background:none;padding:4px 10px;font-family:'Noto Sans KR',sans-serif;font-size:12px;color:#6b7363;text-decoration:underline;text-underline-offset:3px;cursor:pointer">PLUS 해지 (테스트)</button></sc-if>
         </sc-if>
         <sc-if value="{{ notPlus }}" hint-placeholder-val="{{ true }}">
           <button onClick="{{ subscribePlus }}" style="width:100%;max-width:340px;padding:14px 20px;background:#B8475F;color:#fff;border:none;border-radius:12px;font-family:'Noto Sans KR',sans-serif;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(184,71,95,.28);display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .3s ease" style-hover="transform:translateY(-2px);background:#a23d53">
             <span style="font-size:11px;letter-spacing:2px;opacity:.85">월 2,900원</span><span>PLUS 구독하기</span>
+          </button>
+          <button onClick="{{ buyDay }}" style="width:100%;max-width:340px;padding:12px 20px;background:#FFFBF5;color:#37402F;border:1.5px solid #37402F;border-radius:12px;font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px" style-hover="background:#EEF4E6">
+            <span style="font-size:11px;letter-spacing:2px;opacity:.75">1회 990원</span><span>오늘 한 잔만 쓰기</span>
           </button>
           <sc-if value="{{ payError }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#B8475F">{{ payError }}</span></sc-if>
         </sc-if>
@@ -342,6 +366,85 @@ input::placeholder{color:#9aa293}
           </div>
         </div>
       </div>
+    </div>
+  </section>
+</sc-if>
+<sc-if value="{{ isCups }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="Our cups" style="position:relative;background:#FFFDF8;padding:clamp(32px,6vw,64px) clamp(16px,4vw,20px) 96px">
+    <div style="width:100%;max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(24px,4vw,40px)">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
+        <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(34px,5vw,60px);line-height:1;letter-spacing:-.02em;color:#4E8C2A">OUR CUPS</h1>
+        <p style="margin:0;max-width:440px;font-size:14px;line-height:1.7;color:#37402F;text-wrap:pretty">둘이 함께 본 영화를 티켓으로 모아요.</p>
+      </div>
+      <sc-if value="{{ cupsNeedLogin }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:32px 20px;border:1.5px dashed #37402F;border-radius:16px;text-align:center"><span style="font-size:15px">로그인하면 함께 볼 영화와 본 영화를 모을 수 있어요.</span><button onClick="{{ goLoginCups }}" style="padding:12px 24px;border:none;border-radius:12px;background:#6a984e;color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:700;cursor:pointer">로그인하기</button></div>
+      </sc-if>
+      <sc-if value="{{ cupsReady }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#FFFBF5;border:1.5px solid #37402F;border-radius:16px;box-shadow:8px 8px 0 #B5DB6A;overflow:hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 20px;border-bottom:1.5px dashed #37402F;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;font-weight:700;color:#37402F"><span>COUPLE</span><span>TWO CUPS</span></div>
+          <div style="padding:clamp(18px,3vw,24px);display:flex;flex-direction:column;gap:14px">
+            <sc-if value="{{ cupsLinked }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px"><strong style="font-size:20px;color:#37402F">{{ cupsPair }}</strong><button onClick="{{ unlink }}" style="min-height:36px;border:none;background:none;padding:4px 0;font-family:'Noto Sans KR',sans-serif;font-size:12px;color:#6b7363;text-decoration:underline;text-underline-offset:3px;cursor:pointer">연결 끊기</button></div>
+              <span style="font-size:13px;color:#6b7363">두 분이 볼 예정과 티켓을 함께 봐요. 한 분만 PLUS여도 둘 다 기록할 수 있어요.</span>
+            </sc-if>
+            <sc-if value="{{ cupsUnlinked }}" hint-placeholder-val="{{ true }}">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
+                <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:700">내 초대 코드</span><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;padding:10px 14px;border:1.5px dashed #37402F;border-radius:10px;font-family:'Space Mono',monospace;font-size:20px;font-weight:700;letter-spacing:6px;text-align:center;color:#4E8C2A">{{ myCode }}</span><button onClick="{{ copyCode }}" style="min-height:44px;padding:0 14px;border:1.5px solid #37402F;border-radius:10px;background:#fff;font-family:'Noto Sans KR',sans-serif;font-size:13px;cursor:pointer">복사</button></div><span style="font-size:12px;color:#6b7363">상대방에게 이 코드를 알려주세요.</span></div>
+                <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:700">상대방 코드 입력</span><div style="display:flex;align-items:center;gap:8px"><input value="{{ linkInput }}" onChange="{{ onLinkInput }}" placeholder="6자리" style="flex:1;min-width:0;padding:10px 14px;border:1.5px solid #37402F;border-radius:10px;font-family:'Space Mono',monospace;font-size:18px;letter-spacing:4px;text-align:center;background:#fff;color:#37402F"><button onClick="{{ doLink }}" style="min-height:44px;padding:0 16px;border:none;border-radius:10px;background:#6a984e;color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:700;cursor:pointer">연결</button></div><sc-if value="{{ linkError }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#B8475F">{{ linkError }}</span></sc-if></div>
+              </div>
+              <sc-if value="{{ cupsLocal }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#8a8f86">지금은 이 기기에만 저장돼요. 실제 사이트에서 로그인하면 상대방과 연결할 수 있어요.</span></sc-if>
+            </sc-if>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1.5px solid #37402F;padding-bottom:8px"><h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(22px,3vw,30px);color:#4E8C2A">볼 예정</h2><span style="font-size:12px;color:#6b7363">추천 결과에서 ‘오늘 볼 영화로 담기’를 누르면 여기로 와요</span></div>
+          <sc-if value="{{ plannedEmpty }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:14px;color:#6b7363">아직 담은 영화가 없어요.</p></sc-if>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px">
+            <sc-for list="{{ plannedList }}" as="c" hint-placeholder-count="0">
+              <div style="display:flex;align-items:center;gap:12px;padding:10px;border:1.5px solid #37402F;border-radius:12px;background:#fff">
+                <div style="width:48px;flex:none;aspect-ratio:2/3;border-radius:6px;background-color:#EEF4E6;background-image:{{ c.posterBg }};background-size:cover;background-position:center"></div>
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><strong style="font-size:14px;line-height:1.4">{{ c.title }}</strong><span style="font-size:11px;color:#6b7363">{{ c.sub }}</span></div>
+                <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end"><button onClick="{{ c.record }}" style="min-height:32px;padding:4px 12px;border:none;border-radius:999px;background:#B8475F;color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">봤어요</button><button onClick="{{ c.remove }}" style="border:none;background:none;padding:2px;font-family:'Noto Sans KR',sans-serif;font-size:11px;color:#6b7363;text-decoration:underline;cursor:pointer">빼기</button></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:1.5px solid #37402F;padding-bottom:8px">
+            <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(22px,3vw,30px);color:#4E8C2A">함께 본 영화</h2>
+            <sc-if value="{{ cupsPlus }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:6px"><button onClick="{{ sortRecent }}" style="min-height:32px;padding:4px 12px;border:1.5px solid #37402F;border-radius:999px;background:{{ sortRecentBg }};color:{{ sortRecentFg }};font-family:'Noto Sans KR',sans-serif;font-size:12px;cursor:pointer">최근 본 순</button><button onClick="{{ sortRating }}" style="min-height:32px;padding:4px 12px;border:1.5px solid #37402F;border-radius:999px;background:{{ sortRatingBg }};color:{{ sortRatingFg }};font-family:'Noto Sans KR',sans-serif;font-size:12px;cursor:pointer">별점 높은 순</button><button onClick="{{ addDirect }}" style="min-height:32px;padding:4px 14px;border:none;border-radius:999px;background:#6a984e;color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:700;cursor:pointer">+ 직접 추가</button></div></sc-if>
+          </div>
+          <sc-if value="{{ cupsLocked }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:32px 20px;background:#FBE6EC;border:1.5px solid #37402F;border-radius:16px;text-align:center"><span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;font-weight:700;color:#B8475F">PLUS ONLY</span><strong style="font-size:17px;line-height:1.5">함께 본 영화를 티켓으로 남기려면 PLUS가 필요해요</strong><span style="font-size:13px;color:#37402F">둘 중 한 분만 PLUS여도 둘 다 쓸 수 있어요. 별점, 한 줄 감상, 본 곳을 남기고 둘의 통계를 봐요.</span><button onClick="{{ goPlusCups }}" style="padding:12px 24px;border:none;border-radius:12px;background:#B8475F;color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:700;cursor:pointer">PLUS 알아보기</button></div>
+          </sc-if>
+          <sc-if value="{{ cupsPlus }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid #37402F;border-radius:14px;background:#FFFBF5;overflow:hidden">
+              <div style="padding:14px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;border-right:1.5px dashed #37402F"><span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1.5px;font-weight:700;color:#6b7363">TOGETHER</span><strong style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(20px,3vw,28px);color:#4E8C2A">{{ statCount }}편</strong></div>
+              <div style="padding:14px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;border-right:1.5px dashed #37402F;min-width:0"><span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1.5px;font-weight:700;color:#6b7363">TOP GENRE</span><strong style="font-size:clamp(14px,2vw,18px);color:#37402F">{{ statGenre }}</strong></div>
+              <div style="padding:14px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;min-width:0"><span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1.5px;font-weight:700;color:#6b7363">BEST CUP</span><strong style="font-size:clamp(13px,1.8vw,16px);line-height:1.35;color:#B8475F;overflow-wrap:anywhere">{{ statBest }}</strong></div>
+            </div>
+            <sc-if value="{{ ticketsEmpty }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:14px;color:#6b7363">아직 남긴 티켓이 없어요. 볼 예정에서 ‘봤어요’를 누르거나 직접 추가해 보세요.</p></sc-if>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:18px">
+              <sc-for list="{{ tickets }}" as="t" hint-placeholder-count="0">
+                <div style="display:flex;min-height:150px;border:1.5px solid #37402F;border-radius:12px;overflow:hidden;background:{{ t.bg }};color:{{ t.fg }};box-shadow:4px 4px 0 #37402F">
+                  <div style="width:clamp(64px,14vw,88px);flex:none;background-color:#EEF4E6;background-image:{{ t.posterBg }};background-size:cover;background-position:center;border-right:1.5px solid #37402F"></div>
+                  <div style="flex:1;min-width:0;padding:14px 16px;display:flex;flex-direction:column;gap:6px">
+                    <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;font-weight:700">ADMIT TWO · {{ t.genre }}</span>
+                    <strong style="font-size:17px;line-height:1.3">{{ t.title }}</strong>
+                    <span style="font-family:'Space Mono','Noto Sans KR',monospace;font-size:12px">{{ t.dateText }} · {{ t.where }}</span>
+                    <div style="display:flex;flex-wrap:wrap;gap:2px 14px;font-size:12px"><span>{{ t.nameA }} <span style="letter-spacing:1px">{{ t.starsA }}</span></span><span>{{ t.nameB }} <span style="letter-spacing:1px">{{ t.starsB }}</span></span></div>
+                    <sc-if value="{{ t.hasNote }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:13px;line-height:1.5;text-wrap:pretty">“{{ t.note }}”</p></sc-if>
+                  </div>
+                  <div style="flex:none;width:48px;border-left:1.5px dashed {{ t.fg }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px">
+                    <button onClick="{{ t.edit }}" aria-label="고치기" style="width:36px;height:36px;border:none;border-radius:50%;background:rgba(255,251,245,.7);color:#37402F;font-family:'Noto Sans KR',sans-serif;font-size:11px;cursor:pointer">수정</button>
+                    <button onClick="{{ t.remove }}" aria-label="지우기" style="width:36px;height:36px;border:none;border-radius:50%;background:rgba(255,251,245,.7);color:#B8475F;font-family:'Noto Sans KR',sans-serif;font-size:11px;cursor:pointer">삭제</button>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
     </div>
   </section>
 </sc-if>
@@ -446,7 +549,7 @@ input::placeholder{color:#9aa293}
                 <div style="display:flex;align-items:baseline;gap:8px"><span>OPTION</span><span style="flex:1;border-bottom:1.5px dotted rgba(55,64,47,.4)"></span><span>{{ detail.optText }}</span></div>
                 <div style="display:flex;align-items:center;gap:8px"><span>QTY</span><span style="flex:1;border-bottom:1.5px dotted rgba(55,64,47,.4)"></span><div style="display:flex;align-items:center;border:1.5px solid #37402F;border-radius:999px;background:#FFFDF8"><button onClick="{{ detail.qtyDown }}" aria-label="수량 줄이기" style="width:36px;height:36px;border:none;background:none;font-size:18px;font-weight:700;color:#37402F;cursor:pointer" style-hover="color:#B8475F">−</button><span style="min-width:28px;text-align:center;font-weight:700">{{ detail.qty }}</span><button onClick="{{ detail.qtyUp }}" aria-label="수량 늘리기" style="width:36px;height:36px;border:none;background:none;font-size:18px;font-weight:700;color:#37402F;cursor:pointer" style-hover="color:#B8475F">+</button></div></div>
                 <div style="display:flex;align-items:baseline;gap:8px"><span>SHIPPING</span><span style="flex:1;border-bottom:1.5px dotted rgba(55,64,47,.4)"></span><span>3,000원 · 3만원↑ 무료</span></div>
-                <div style="display:flex;align-items:baseline;gap:8px;padding-top:8px;border-top:1.5px solid #37402F;font-size:16px;font-weight:700"><span>PRICE</span><span style="flex:1"></span><span style="color:#B8475F">{{ detail.priceText }}</span></div>
+                <div style="display:flex;flex-direction:column;gap:4px;padding-top:8px;border-top:1.5px solid #37402F"><div style="display:flex;align-items:baseline;gap:8px;font-size:16px;font-weight:700"><span>PRICE</span><span style="flex:1"></span><sc-if value="{{ detail.isDisc }}" hint-placeholder-val="{{ false }}"><s style="font-size:13px;font-weight:400;color:#8a8f86">{{ detail.origText }}</s></sc-if><span style="color:#B8475F">{{ detail.priceText }}</span></div><sc-if value="{{ detail.isDisc }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-end;padding:2px 8px;border-radius:999px;background:#FBE6EC;color:#B8475F;font-family:'Noto Sans KR',sans-serif;font-size:11px;font-weight:700">PLUS 구독자 10% 할인 적용</span></sc-if><sc-if value="{{ detail.noDisc }}" hint-placeholder-val="{{ true }}"><span style="align-self:flex-end;font-family:'Noto Sans KR',sans-serif;font-size:11px;color:#6b7363">PLUS 구독자는 10% 할인</span></sc-if></div>
               </div>
               <button onClick="{{ detail.add }}" style="padding:4px;border:none;border-radius:4px;background:#4E8C2A;cursor:pointer;box-shadow:3px 3px 0 #37402F" style-hover="background:#2F6B1F" style-active="transform:translate(2px,2px);box-shadow:1px 1px 0 #37402F"><span style="display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border:1.5px dashed rgba(255,251,245,.75);border-radius:2px;color:#FFFBF5;font-family:'Space Mono','Noto Sans KR',monospace;font-size:14px;font-weight:700;letter-spacing:2px"><span>+ 장바구니 담기</span><span>→</span></span></button>
             </div>
@@ -532,7 +635,7 @@ input::placeholder{color:#9aa293}
                 <sc-if value="{{ p.hasOpts }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:6px">
                   <sc-for list="{{ p.optList }}" as="o" hint-placeholder-count="2"><button onClick="{{ o.pick }}" style="min-width:40px;min-height:32px;padding:4px 10px;border:1.5px solid {{ o.bd }};border-radius:6px;background:{{ o.bg }};color:{{ o.fg }};font-family:'Space Mono','Noto Sans KR',monospace;font-size:12px;font-weight:700;cursor:pointer">{{ o.label }}</button></sc-for>
                 </div></sc-if>
-                <div style="display:flex;align-items:baseline;gap:8px;font-family:'Space Mono','Noto Sans KR',monospace;font-size:13px;padding-top:8px;border-top:1.5px dashed rgba(55,64,47,.35)"><span>PRICE</span><span style="flex:1;border-bottom:1.5px dotted rgba(55,64,47,.4)"></span><strong style="font-size:15px">{{ p.priceText }}</strong></div>
+                <div style="display:flex;flex-direction:column;gap:4px;padding-top:8px;border-top:1.5px dashed rgba(55,64,47,.35)"><div style="display:flex;align-items:baseline;gap:8px;font-family:'Space Mono','Noto Sans KR',monospace;font-size:13px"><span>PRICE</span><span style="flex:1;border-bottom:1.5px dotted rgba(55,64,47,.4)"></span><sc-if value="{{ p.isDisc }}" hint-placeholder-val="{{ false }}"><s style="font-size:12px;color:#8a8f86">{{ p.origText }}</s></sc-if><strong style="font-size:15px;color:{{ p.priceColor }}">{{ p.priceText }}</strong></div><sc-if value="{{ p.isDisc }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-end;padding:2px 8px;border-radius:999px;background:#FBE6EC;color:#B8475F;font-size:11px;font-weight:700">PLUS 구독자 10% 할인</span></sc-if><sc-if value="{{ p.noDisc }}" hint-placeholder-val="{{ true }}"><span style="align-self:flex-end;font-size:11px;color:#6b7363">PLUS 구독자는 10% 할인</span></sc-if></div>
                 <button onClick="{{ p.add }}" style="margin-top:4px;padding:4px;border:none;border-radius:4px;background:#4E8C2A;cursor:pointer;box-shadow:3px 3px 0 #37402F" style-hover="background:#2F6B1F" style-active="transform:translate(2px,2px);box-shadow:1px 1px 0 #37402F"><span style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border:1.5px dashed rgba(255,251,245,.75);border-radius:2px;color:#FFFBF5;font-family:'Space Mono','Noto Sans KR',monospace;font-size:13px;font-weight:700;letter-spacing:1px"><span>+ 담기</span><span>→</span></span></button>
               </div>
             </div>
@@ -560,9 +663,11 @@ input::placeholder{color:#9aa293}
               </div>
               <div style="display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1.5px dashed rgba(55,64,47,.55)">
                 <div style="display:flex;justify-content:space-between"><span>SUBTOTAL</span><span>{{ cartSub }}</span></div>
+                <sc-if value="{{ hasDisc }}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:space-between;color:#B8475F"><span>PLUS 10%</span><span>{{ cartDisc }}</span></div></sc-if>
                 <div style="display:flex;justify-content:space-between"><span>SHIPPING</span><span>{{ cartShip }}</span></div>
                 <div style="display:flex;justify-content:space-between;padding-top:6px;border-top:1.5px solid #37402F;font-size:15px;font-weight:700"><span>TOTAL</span><span style="color:#B8475F">{{ cartTotal }}</span></div>
                 <span style="font-family:'Noto Sans KR',sans-serif;font-size:11px;color:#6b7363">{{ shipNote }}</span>
+                <sc-if value="{{ noDiscNote }}" hint-placeholder-val="{{ false }}"><button onClick="{{ goPlusShop }}" style="align-self:flex-start;border:none;background:none;padding:2px 0;font-family:'Noto Sans KR',sans-serif;font-size:11px;color:#B8475F;text-decoration:underline;text-underline-offset:3px;cursor:pointer">PLUS 구독하면 굿즈 10% 할인</button></sc-if>
               </div>
               <button onClick="{{ checkout }}" style="padding:4px;border:none;border-radius:4px;background:#B8475F;cursor:pointer;box-shadow:3px 3px 0 #37402F" style-active="transform:translate(2px,2px);box-shadow:1px 1px 0 #37402F"><span style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border:1.5px dashed rgba(255,251,245,.75);border-radius:2px;color:#FFFBF5;font-family:'Space Mono','Noto Sans KR',monospace;font-size:14px;font-weight:700;letter-spacing:2px"><span style="font-size:11px;letter-spacing:1px;opacity:.85">{{ cartTotal }}</span><span>ORDER</span><span>→</span></span></button>
             </sc-if>
@@ -799,7 +904,7 @@ input::placeholder{color:#9aa293}
                 <span style="font-size:12px;color:#6b7363">{{ top.meta }} · {{ top.pctSub }}</span>
                 <span style="font-size:12px;line-height:1.5;background:#6a984e;color:#fff;padding:5px 11px;border-radius:8px;max-width:420px">{{ top.reason }}</span>
                 <button onClick="{{ top.toggleExp }}" style="max-width:480px;border:none;background:none;padding:0;cursor:pointer;font-family:'Noto Sans KR',sans-serif;font-size:13px;line-height:1.75;color:#37402F;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:{{ top.clamp }};overflow:hidden;margin-top:4px">{{ top.overview }}</button>
-                <button onClick="{{ top.toggleOtt }}" style="margin-top:10px;padding:9px 18px;border:1.5px solid #37402F;border-radius:999px;background:#FFFBF5;color:#37402F;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:#EEF4E6">{{ top.ottBtn }}</button>
+                <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px"><button onClick="{{ top.plan }}" style="padding:9px 18px;border:none;border-radius:999px;background:#B8475F;color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:#a23d53">오늘 볼 영화로 담기</button><button onClick="{{ top.toggleOtt }}" style="padding:9px 18px;border:1.5px solid #37402F;border-radius:999px;background:#FFFBF5;color:#37402F;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:#EEF4E6">{{ top.ottBtn }}</button></div>
                 <sc-if value="{{ top.ottOpen }}" hint-placeholder-val="{{ false }}">
                   <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:520px">
                     <sc-if value="{{ top.ottLoading }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#8a8f86">불러오는 중…</span></sc-if>
@@ -909,6 +1014,31 @@ input::placeholder{color:#9aa293}
           </div>
         </sc-for>
       </div>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ recOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ recClose }}" data-card="1" style="position:fixed;inset:0;z-index:30;background:rgba(55,64,47,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:flex-start;justify-content:center;padding:24px 16px;overflow-y:auto">
+    <div onClick="{{ stop }}" style="position:relative;width:min(480px,100%);margin:auto;background:#FFFBF5;border:1.5px solid #37402F;border-radius:18px;box-shadow:8px 8px 0 #E58FA5;padding:26px clamp(18px,4vw,26px) 22px;display:flex;flex-direction:column;gap:14px">
+      <button onClick="{{ recClose }}" aria-label="닫기" style="position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:1px solid #37402F;background:transparent;color:#37402F;font-size:16px;line-height:1;cursor:pointer">×</button>
+      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;font-weight:700;color:#B8475F">OUR CUPS · TICKET</span><h2 style="margin:0;font-size:20px;font-weight:700;color:#37402F">{{ recTitle }}</h2></div>
+      <sc-if value="{{ recNoMovie }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700">영화</span><input value="{{ recQ }}" onChange="{{ onRecQ }}" placeholder="영화 제목 검색" style="padding:11px 14px;border:1.5px solid #37402F;border-radius:10px;font-family:'Noto Sans KR',sans-serif;font-size:14px;background:#fff;color:#37402F">
+          <div style="display:flex;flex-direction:column"><sc-for list="{{ recResults }}" as="m" hint-placeholder-count="0"><button onClick="{{ m.pick }}" style="min-height:40px;padding:8px 10px;border:none;border-bottom:1px dashed rgba(55,64,47,.3);background:none;text-align:left;font-family:'Noto Sans KR',sans-serif;font-size:14px;color:#37402F;cursor:pointer" style-hover="background:#EEF4E6">{{ m.label }}</button></sc-for></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ recHasMovie }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border:1.5px dashed #37402F;border-radius:10px"><strong style="font-size:15px;line-height:1.4">{{ recMovieTitle }}</strong><button onClick="{{ recChange }}" style="flex:none;border:none;background:none;font-family:'Noto Sans KR',sans-serif;font-size:12px;color:#6b7363;text-decoration:underline;cursor:pointer">바꾸기</button></div>
+      </sc-if>
+      <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700">본 날짜</span><input type="date" value="{{ recDate }}" onChange="{{ onRecDate }}" style="padding:10px 14px;border:1.5px solid #37402F;border-radius:10px;font-family:'Noto Sans KR',sans-serif;font-size:14px;background:#fff;color:#37402F"></label>
+      <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700">어디서 봤나요</span><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ recWhere }}" as="w" hint-placeholder-count="8"><button onClick="{{ w.pick }}" style="min-height:34px;padding:4px 12px;border:1.5px solid {{ w.bd }};border-radius:999px;background:{{ w.bg }};color:{{ w.fg }};font-family:'Noto Sans KR',sans-serif;font-size:13px;cursor:pointer">{{ w.label }}</button></sc-for></div></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:700">별점</span>
+        <div style="display:flex;align-items:center;gap:10px"><span style="width:96px;flex:none;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ recNameA }}</span><div style="display:flex"><sc-for list="{{ recStarsA }}" as="s" hint-placeholder-count="5"><button onClick="{{ s.pick }}" style="width:40px;height:40px;border:none;background:none;font-size:24px;color:#B8475F;cursor:pointer;padding:0">{{ s.ch }}</button></sc-for></div></div>
+        <div style="display:flex;align-items:center;gap:10px"><input value="{{ recNameB }}" onChange="{{ onRecNameB }}" style="width:96px;flex:none;padding:6px 8px;border:1px solid #C9CEC1;border-radius:8px;font-family:'Noto Sans KR',sans-serif;font-size:14px;background:#fff;color:#37402F"><div style="display:flex"><sc-for list="{{ recStarsB }}" as="s" hint-placeholder-count="5"><button onClick="{{ s.pick }}" style="width:40px;height:40px;border:none;background:none;font-size:24px;color:#B8475F;cursor:pointer;padding:0">{{ s.ch }}</button></sc-for></div></div>
+      </div>
+      <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700">한 줄 감상</span><input value="{{ recNote }}" onChange="{{ onRecNote }}" placeholder="60자까지" style="padding:11px 14px;border:1.5px solid #37402F;border-radius:10px;font-family:'Noto Sans KR',sans-serif;font-size:14px;background:#fff;color:#37402F"></label>
+      <sc-if value="{{ recErr }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#B8475F">{{ recErr }}</span></sc-if>
+      <button onClick="{{ recSave }}" style="min-height:48px;border:none;border-radius:12px;background:#4E8C2A;color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 #37402F" style-hover="background:#2F6B1F">티켓으로 남기기</button>
     </div>
   </div>
 </sc-if>
@@ -1041,8 +1171,9 @@ class Component extends DCLogic {
     for (let i = this.ps.length - 1; i >= 0; i--) { const p = this.ps[i]; const R = Math.max(p.r + 6, 16); if ((p.x - x) ** 2 + (p.y - y) ** 2 < R * R) return p; }
     return null;
   }
-  componentDidUpdate() {
-    const lock = !!(this.state.modal || this.state.wishOpen || this.state.confirm);
+  componentDidUpdate(pp, ps) {
+    if (ps && (ps.user !== this.state.user || ps.authed !== this.state.authed)) setTimeout(() => this.cupsInit(), 0);
+    const lock = !!(this.state.modal || this.state.wishOpen || this.state.confirm || this.state.rec);
     if (lock === this._locked) return;
     this._locked = lock;
     const de = document.documentElement, bd = document.body;
@@ -1131,7 +1262,11 @@ class Component extends DCLogic {
     if (this.caret.current) this.caret.current.style.opacity = (T.mode === 'hold' ? Math.floor(t / 450) % 2 : 1);
   }
   hashPw(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
-  plusOn() { const n = this.state.authed ? this.state.user : ''; try { return !!n && localStorage.getItem('mm_plus_' + n) === '1'; } catch (e) { return false; } }
+  today() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  monthlyFor(n) { try { return !!n && localStorage.getItem('mm_plus_' + n) === '1'; } catch (e) { return false; } }
+  dayFor(n) { try { return !!n && localStorage.getItem('mm_day_' + n) === this.today(); } catch (e) { return false; } }
+  plusOn() { const n = this.state.authed ? this.state.user : ''; return this.monthlyFor(n) || this.dayFor(n) || (!!n && this.couplePlus()); }
+  monthlyOn() { return this.monthlyFor(this.state.authed ? this.state.user : ''); }
   goMembershipNow() { this.setState({ page: 'about' }); setTimeout(() => { const el = document.getElementById('membership'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 20, behavior: 'smooth' }); }, 80); }
   shopItems = [
     { id: 'MM-01', en: 'Matcha Cup Clicker', cat: 'mm', tag: 'MOVIE MATCHA', name: '무비 맛차 컵 클리커', desc: '하트 라떼아트가 올라간 말차라떼 컵 클리커 키링', price: 9900, opts: null, img: 'assets/shop/clicker.png' },
@@ -1143,6 +1278,7 @@ class Component extends DCLogic {
     { id: 'TS-01', en: 'Poster T-shirt', cat: 'tee', tag: 'T-SHIRT', name: '영화 포스터 티셔츠', desc: '포스터 그림을 앞면에 프린트한 반팔 티셔츠', price: 29000, opts: [['S', 0], ['M', 0], ['L', 0], ['XL', 0]], movies: ['노팅 힐','클루리스','맘마미아!','원스'], imgs: ['assets/shop/tee-1.png', 'assets/shop/tee-2.png', 'assets/shop/tee-3.png', 'assets/shop/tee-4.png'] }
   ];
   won(n) { return n.toLocaleString('ko-KR') + '원'; }
+  pv(base) { const on = this.monthlyOn(), d = on ? Math.round(base * 0.1 / 10) * 10 : 0; return { priceText: this.won(base - d), origText: this.won(base), isDisc: on, noDisc: !on, priceColor: on ? '#B8475F' : '#37402F' }; }
   INFO = {"MM-01":{"headline":"가방에 달고 다니는 작은 말차라떼 한 잔","body":["하트 라떼아트가 올라간 말차라떼 컵을 손바닥보다 작게 줄였어요. 컵 위를 누르면 딸깍 소리가 나는 클리커라, 영화관 대기 시간에 만지작거리기 좋아요.","컵 옆면에는 Movie Matcha 로고를 새겼어요. 커플이 하나씩 나눠 달아도 귀여워요."],"spec":[["구성","클리커 키링 1개"],["크기","컵 약 4.5 × 3.5 cm"],["소재","레진, 스테인리스 링"],["무게","약 18 g"],["관리","물기 있는 천으로 가볍게 닦아 주세요"]],"notice":["수작업 도색이라 라떼아트 모양이 조금씩 달라요","날카로운 물건과 함께 두면 표면이 긁힐 수 있어요","배송: 주문 후 2~4일 이내 출고 (주말·공휴일 제외)","배송비 3,000원, 3만원 이상 구매 시 무료","지금은 가상 상점이라 실제 결제·배송은 이뤄지지 않아요"]},"MM-02":{"headline":"소파에서 함께 끌어안는 로고 쿠션","body":["두 잔의 말차 컵과 필름 띠를 그대로 옮긴 모양 쿠션이에요. 부드러운 극세사 원단에 자수로 로고를 넣었어요.","둘이 나란히 앉아 영화 볼 때 무릎 위에 올려 두기 좋은 크기예요."],"spec":[["구성","쿠션 1개"],["크기","약 50 × 34 cm"],["소재","겉감 폴리에스터 100%, 충전재 PP솜"],["관리","손세탁 권장, 그늘에서 말려 주세요"],["원산지","대한민국"]],"notice":["모니터 환경에 따라 색이 조금 다르게 보일 수 있어요","처음 꺼냈을 때 눌린 부분은 두드리면 다시 부풀어요","배송: 주문 후 2~4일 이내 출고 (주말·공휴일 제외)","배송비 3,000원, 3만원 이상 구매 시 무료","지금은 가상 상점이라 실제 결제·배송은 이뤄지지 않아요"]},"MM-03":{"headline":"말차라떼를 담으면 완성되는 로고 유리컵","body":["투명한 유리에 Movie Matcha 로고를 올린 원통형 컵이에요. 말차와 우유가 섞이는 층이 그대로 보여서, 집에서 만든 라떼도 카페처럼 보여요.","얼음을 가득 넣어도 넉넉한 용량이에요."],"spec":[["구성","유리컵 1개"],["용량","약 350 ml"],["크기","지름 7.5 × 높이 11 cm"],["소재","내열 유리 (사용 가능 온도 -20~120℃)"],["관리","부드러운 스펀지로 손세척 권장"]],"notice":["전자레인지·식기세척기 사용은 로고 인쇄를 약하게 할 수 있어요","급격한 온도 변화는 피해 주세요","배송: 주문 후 2~4일 이내 출고 (주말·공휴일 제외)","배송비 3,000원, 3만원 이상 구매 시 무료","지금은 가상 상점이라 실제 결제·배송은 이뤄지지 않아요"]},"MM-04":{"headline":"영화 보기 전, 둘이 나눠 마시는 말차라떼","body":["쌉싸름한 맛과 고운 입자가 특징인 말차 가루예요. 따뜻한 우유나 얼음 우유에 넣고 저어 주면 바로 말차라떼가 돼요.","라떼 한 잔에 2g(티스푼 1개)이면 충분해요. 50g으로 약 25잔을 만들 수 있어요."],"spec":[["구성","말차 가루 1봉 (지퍼 파우치)"],["용량","50 g / 100 g 중 선택"],["원재료","녹차잎 100% (일본산)"],["보관","직사광선을 피해 서늘한 곳, 개봉 후 냉장 보관"],["소비기한","제조일로부터 12개월"]],"notice":["카페인이 들어 있어요. 늦은 밤에는 양을 줄여 주세요","개봉 후에는 1개월 안에 드시는 걸 권해요","배송: 주문 후 2~4일 이내 출고 (주말·공휴일 제외)","배송비 3,000원, 3만원 이상 구매 시 무료","지금은 가상 상점이라 실제 결제·배송은 이뤄지지 않아요"]},"MM-05":{"headline":"2분이면 영화관 팝콘 냄새가 나는 집","body":["봉지째 전자레인지에 넣고 2~3분이면 고소한 버터 팝콘이 완성돼요. 터지는 소리가 줄어들면 꺼내면 돼요.","봉투에는 Movie Matcha 로고와 팝콘 그림을 넣어서, 영화 시작 전 기분을 내기 좋아요."],"spec":[["구성","1봉 / 3봉 세트 중 선택"],["중량","1봉 85 g"],["원재료","옥수수, 팜유, 정제소금, 버터향"],["조리","전자레인지 700W 기준 2분 30초"],["보관","직사광선을 피해 실온 보관"]],"notice":["전자레인지마다 출력이 달라 시간을 조절해 주세요","조리 직후 봉투가 뜨거우니 모서리를 잡고 열어 주세요","배송: 주문 후 2~4일 이내 출고 (주말·공휴일 제외)","배송비 3,000원, 3만원 이상 구매 시 무료","지금은 가상 상점이라 실제 결제·배송은 이뤄지지 않아요"]},"PO-01":{"headline":"좋아하는 영화를 벽에 걸어 두는 방법","body":["두꺼운 무광 용지에 인쇄해서 빛 반사 없이 선명하게 보여요. 액자 없이 마스킹테이프로 붙여도, 액자에 넣어도 잘 어울려요.","원하는 영화를 고르고 사이즈를 선택해 주세요."],"spec":[["구성","포스터 1장 + 보호 지관통 포장"],["사이즈","A3 (297 × 420 mm) / A2 (420 × 594 mm)"],["용지","250g 무광 아트지"],["인쇄","고해상도 디지털 인쇄"],["액자","미포함"]],"notice":["영화 포스터는 정식 라이선스를 받은 상품만 판매할 예정이에요","모니터에 따라 실제 색감과 차이가 있을 수 있어요","배송: 주문 후 2~4일 이내 출고 (주말·공휴일 제외)","배송비 3,000원, 3만원 이상 구매 시 무료","지금은 가상 상점이라 실제 결제·배송은 이뤄지지 않아요"]},"TS-01":{"headline":"영화 한 장면을 입고 데이트하는 날","body":["좋아하는 영화 포스터를 앞면에 크게 프린트한 반팔 티셔츠예요. 도톰한 코튼 원단이라 혼자 입어도, 커플로 맞춰 입어도 좋아요.","넉넉한 오버핏이라 평소 사이즈로 고르시면 돼요."],"spec":[["구성","반팔 티셔츠 1장"],["소재","면 100% (20수 싱글)"],["핏","오버핏 · 남녀공용"],["사이즈","S / M / L / XL"],["세탁","뒤집어서 찬물 세탁, 건조기 사용 금지"]],"notice":["영화 포스터 프린트는 정식 라이선스를 받은 상품만 판매할 예정이에요","프린트 부분은 다림질하지 말아 주세요","배송: 주문 후 2~4일 이내 출고 (주말·공휴일 제외)","배송비 3,000원, 3만원 이상 구매 시 무료","지금은 가상 상점이라 실제 결제·배송은 이뤄지지 않아요"]}};
   imgVals(it, big) {
     const list = it.imgs || (it.img ? [it.img] : []), n = list.length, i = ((this.state.imgIdx || {})[it.id] || 0) % (n || 1);
@@ -1233,10 +1369,11 @@ class Component extends DCLogic {
     const cat = this.state.shopCat || 'all', cart = this.getCart(), sel = this.state.shopOpt || {};
     const cartDisp = this.state.cartOpen ? 'block' : 'none', cartBtnDisp = this.state.cartOpen ? 'none' : 'block';
     const sub = cart.reduce((s, x) => s + x.price * x.qty, 0), ship = sub === 0 || sub >= 30000 ? 0 : 3000;
+    const disc = this.monthlyOn() ? Math.round(sub * 0.1 / 10) * 10 : 0, pay = sub - disc + ship;
     const o = this.state.order;
     return {
       ...(() => { const vw = this.state.vw || 1200, n = vw < 1040, xs = vw < 600; return {
-        sideJustify: xs ? 'center' : 'end', linksJustify: xs ? 'flex-start' : 'center',
+        sideJustify: xs ? 'center' : 'end', linksJustify: xs ? 'flex-start' : 'center', memCols: xs ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))',
         burgerDisp: xs ? 'flex' : 'none', linksDisp: xs && !this.state.menu ? 'none' : 'flex', linksDir: xs ? 'column' : 'row', linksAlign: xs ? 'stretch' : 'center', linkBtnPad: xs ? '12px 4px' : '4px 0',
         bar1: this.state.menu ? 'translateY(7px) rotate(45deg)' : 'none', bar2: this.state.menu ? 0 : 1, bar3: this.state.menu ? 'translateY(-7px) rotate(-45deg)' : 'none',
         toggleMenu: () => this.setState(s => ({ menu: !s.menu })),
@@ -1246,14 +1383,14 @@ class Component extends DCLogic {
       shopCats: [['all', 'ALL · 전체'], ['mm', 'MOVIE MATCHA'], ['poster', 'POSTER'], ['tee', 'T-SHIRT']].map(([k, label]) => ({ label, bg: cat === k ? '#37402F' : '#FFFBF5', fg: cat === k ? '#FFFBF5' : '#37402F', pick: () => this.setState({ shopCat: k }) })),
       ...(() => { const d = this.shopItems.find(it => it.id === this.state.shopDetail); return {
         hasDetail: !!d && !this.state.cartOpen, noDetail: !d && !this.state.cartOpen,
-        detail: d ? { ...d, ...this.imgVals(d, true), qty: this.state.dQty || 1, priceText: this.won((d.price + (d.opts ? d.opts.find(o => o[0] === (sel[d.id] || d.opts[0][0]))[1] : 0)) * (this.state.dQty || 1)), hasOpts: !!d.opts, add: () => { this.addCart(d, this.state.dQty || 1); this.setState({ dQty: 1 }); }, qtyDown: () => this.setState(s => ({ dQty: Math.max(1, (s.dQty || 1) - 1) })), qtyUp: () => this.setState(s => ({ dQty: Math.min(9, (s.dQty || 1) + 1) })),
+        detail: d ? { ...d, ...this.imgVals(d, true), qty: this.state.dQty || 1, priceText: this.won((d.price + (d.opts ? d.opts.find(o => o[0] === (sel[d.id] || d.opts[0][0]))[1] : 0)) * (this.state.dQty || 1)), ...this.pv((d.price + (d.opts ? d.opts.find(o => o[0] === (sel[d.id] || d.opts[0][0]))[1] : 0)) * (this.state.dQty || 1)), hasOpts: !!d.opts, add: () => { this.addCart(d, this.state.dQty || 1); this.setState({ dQty: 1 }); }, qtyDown: () => this.setState(s => ({ dQty: Math.max(1, (s.dQty || 1) - 1) })), qtyUp: () => this.setState(s => ({ dQty: Math.min(9, (s.dQty || 1) + 1) })),
           optText: [d.movies ? d.movies[((this.state.imgIdx || {})[d.id] || 0) % d.movies.length] : '', d.opts ? (sel[d.id] || d.opts[0][0]) : ''].filter(Boolean).join(' · ') || '기본',
           optList: (d.opts || []).map(([k, plus]) => { const on = (sel[d.id] || d.opts[0][0]) === k; return { label: plus ? k + ' +' + plus.toLocaleString() : k, bg: on ? '#6a984e' : '#fff', fg: on ? '#fff' : '#37402F', bd: on ? '#6a984e' : '#C9CEC1', pick: () => this.setState({ shopOpt: { ...sel, [d.id]: k } }) }; }) } : null,
         closeDetail: () => { this.setState({ shopDetail: null }); window.scrollTo(0, 0); } }; })(),
       info: (() => { const x = this.INFO[this.state.shopDetail]; return x ? { headline: x.headline, body: x.body, spec: x.spec.map(([k, v]) => ({ k, v })), notice: x.notice } : { headline: '', body: [], spec: [], notice: [] }; })(),
       cartDisp, cartBtnDisp, toggleCart: () => { this.setState(s => ({ cartOpen: !s.cartOpen })); window.scrollTo(0, 0); }, isCartPage: !!this.state.cartOpen, cartPad: this.state.cartOpen ? 'clamp(20px,4vw,36px)' : '0',
       shopList: this.shopItems.filter(it => cat === 'all' || it.cat === cat).map(it => ({
-        ...it, ...this.imgVals(it), priceText: this.won(it.price + (it.opts ? it.opts.find(o => o[0] === (sel[it.id] || it.opts[0][0]))[1] : 0)), hasOpts: !!it.opts, add: () => this.addCart(it),
+        ...it, ...this.imgVals(it), priceText: this.won(it.price + (it.opts ? it.opts.find(o => o[0] === (sel[it.id] || it.opts[0][0]))[1] : 0)), ...this.pv(it.price + (it.opts ? it.opts.find(o => o[0] === (sel[it.id] || it.opts[0][0]))[1] : 0)), hasOpts: !!it.opts, add: () => this.addCart(it),
         open: () => { this.setState({ shopDetail: it.id, dQty: 1 }); window.scrollTo(0, 0); },
         optList: (it.opts || []).map(([k, plus]) => { const on = (sel[it.id] || it.opts[0][0]) === k; return { k, label: plus ? k + ' +' + plus.toLocaleString() : k, bg: on ? '#6a984e' : '#fff', fg: on ? '#fff' : '#37402F', bd: on ? '#6a984e' : '#C9CEC1', pick: () => this.setState({ shopOpt: { ...sel, [it.id]: k } }) }; })
       })),
@@ -1261,12 +1398,12 @@ class Component extends DCLogic {
         inc: () => this.setCart(cart.map(y => y.key === x.key ? { ...y, qty: Math.min(9, y.qty + 1) } : y)),
         dec: () => this.setCart(cart.map(y => y.key === x.key ? { ...y, qty: y.qty - 1 } : y).filter(y => y.qty > 0)) })),
       cartEmpty: !cart.length && !o, cartHas: cart.length > 0 && !o,
-      cartCount: String(cart.reduce((s, x) => s + x.qty, 0)), cartSub: this.won(sub), cartShip: ship ? this.won(ship) : '무료', cartTotal: this.won(sub + ship),
+      cartCount: String(cart.reduce((s, x) => s + x.qty, 0)), cartSub: this.won(sub), cartShip: ship ? this.won(ship) : '무료', cartTotal: this.won(pay), hasDisc: disc > 0, cartDisc: '-' + this.won(disc), noDiscNote: !disc && sub > 0, goPlusShop: () => this.goMembershipNow(),
       shipNote: sub > 0 && sub < 30000 ? this.won(30000 - sub) + ' 더 담으면 무료배송' : '30,000원 이상 무료배송',
       checkout: () => {
         if (!this.state.authed) { this.setState({ page: 'home', error: '로그인 후 주문할 수 있어요' }); window.scrollTo(0, 0); return; }
         const no = String(Math.floor(Math.random() * 90000) + 10000);
-        this.setState({ order: { no, total: this.won(sub + ship), items: cart.map(x => ({ t: x.name + (x.opt ? ' · ' + x.opt : '') + ' × ' + x.qty, p: this.won(x.price * x.qty) })) } });
+        this.setState({ order: { no, total: this.won(pay), items: cart.map(x => ({ t: x.name + (x.opt ? ' · ' + x.opt : '') + ' × ' + x.qty, p: this.won(x.price * x.qty) })) } });
         this.setCart([]);
       },
       hasOrder: !!o, orderNo: o ? o.no : '', orderTotal: o ? o.total : '', orderItems: o ? o.items : [],
@@ -1629,7 +1766,7 @@ class Component extends DCLogic {
       const ottItems = oList.map(p => ({ name: p.name, logoBg: p.logo ? 'url(' + p.logo + ')' : 'none', type: p.type, typeBg: p.type === '구독' ? '#EEF4E6' : p.type === '대여' ? '#FBE6EC' : '#F3EFE6', go: () => this.setState({ confirm: { name: p.name, url: this.ottUrl(p.name, m.title) } }) }));
       const exp = !!r.exp[m.id];
       return {
-        title: m.title, posterBg: 'url(https://image.tmdb.org/t/p/w500' + m.poster_path + ')',
+        title: m.title, plan: () => this.planCup(m), posterBg: 'url(https://image.tmdb.org/t/p/w500' + m.poster_path + ')',
         meta: [(m.release_date || '').slice(0, 4), (m.genre_ids || []).slice(0, 3).map(x => this.G[x]).filter(Boolean).join(' · ')].filter(Boolean).join('  |  '),
         pct: couple ? `${pc((it.sA + it.sB) / 2)}%` : `${pc(it.sA)}%`,
         pctSub: couple ? `${this.nameOf('A')} ${pc(it.sA)}% · ${this.nameOf('B')} ${pc(it.sB)}%` : '취향 일치',
@@ -1749,11 +1886,19 @@ class Component extends DCLogic {
     clearTimeout(this._giftT); this._giftT = setTimeout(() => this.setState({ giftOpen: true }), 1100);
   }
   isTestEnv() { return location.hostname !== 'nahyun2209.github.io'; }
+  setDay(n) {
+    try { localStorage.setItem('mm_day_' + n, this.today()); } catch (e) {}
+    clearTimeout(this.toastT);
+    this.setState({ payError: '', toast: `${n}님, 오늘 하루 PLUS 기능이 열렸어요! (테스트)` });
+    this.toastT = setTimeout(() => this.setState({ toast: '' }), 2600);
+    setTimeout(() => this.syncPlus(), 0);
+  }
   setPlus(n, on) {
-    try { on ? localStorage.setItem('mm_plus_' + n, '1') : localStorage.removeItem('mm_plus_' + n); } catch (e) {}
+    try { on ? localStorage.setItem('mm_plus_' + n, '1') : (localStorage.removeItem('mm_plus_' + n), localStorage.removeItem('mm_day_' + n)); } catch (e) {}
     clearTimeout(this.toastT);
     this.setState({ payError: '', toast: on ? `${n}님, PLUS 구독이 시작됐어요! (테스트)` : 'PLUS를 해지했어요 (테스트)' });
     this.toastT = setTimeout(() => this.setState({ toast: '' }), 2600);
+    setTimeout(() => this.syncPlus(), 0);
   }
   loadToss() {
     if (window.TossPayments) return Promise.resolve(window.TossPayments);
@@ -1764,10 +1909,11 @@ class Component extends DCLogic {
       document.head.appendChild(s);
     });
   }
-  async subscribePlus() {
+  async subscribePlus(kind) {
+    const day = kind === 'day';
     const n = this.state.authed ? this.state.user : '';
-    if (!n) { this.setState({ payError: '', error: '로그인 후 PLUS를 구독할 수 있어요', page: 'home' }); window.scrollTo(0, 0); return; }
-    if (this.isTestEnv()) { this.setPlus(n, true); return; }
+    if (!n) { this.setState({ payError: '', error: day ? '로그인 후 오늘 한 잔을 결제할 수 있어요' : '로그인 후 PLUS를 구독할 수 있어요', page: 'home' }); window.scrollTo(0, 0); return; }
+    if (this.isTestEnv()) { day ? this.setDay(n) : this.setPlus(n, true); return; }
     this.setState({ payError: '' });
     try {
       const TP = await this.loadToss();
@@ -1779,11 +1925,11 @@ class Component extends DCLogic {
       try { localStorage.setItem('mm_pending_plus', n); } catch (e) {}
       await payment.requestPayment({
         method: 'CARD',
-        amount: { currency: 'KRW', value: 2900 },
+        amount: { currency: 'KRW', value: day ? 990 : 2900 },
         orderId: 'mm' + Date.now() + Math.random().toString(36).slice(2, 8),
-        orderName: 'Movie Matcha PLUS 1개월',
+        orderName: day ? 'Movie Matcha 오늘 한 잔' : 'Movie Matcha PLUS 1개월',
         customerName: n,
-        successUrl: base + '?plus=success',
+        successUrl: base + (day ? '?plus=success&kind=day' : '?plus=success'),
         failUrl: base + '?plus=fail'
       });
     } catch (e) {
@@ -1797,8 +1943,9 @@ class Component extends DCLogic {
     if (!r) return;
     let n = ''; try { n = localStorage.getItem('mm_pending_plus') || ''; } catch (e) {}
     if (r === 'success' && q.get('paymentKey') && n) {
-      try { localStorage.setItem('mm_plus_' + n, '1'); localStorage.removeItem('mm_pending_plus'); } catch (e) {}
-      this.setState({ user: n, nick: n, page: 'about', toast: `${n}님, PLUS 구독이 시작됐어요!` });
+      const day = q.get('kind') === 'day';
+      try { day ? localStorage.setItem('mm_day_' + n, this.today()) : localStorage.setItem('mm_plus_' + n, '1'); localStorage.removeItem('mm_pending_plus'); } catch (e) {}
+      this.setState({ user: n, nick: n, page: 'about', toast: day ? `${n}님, 오늘 하루 PLUS 기능이 열렸어요!` : `${n}님, PLUS 구독이 시작됐어요!` });
     } else if (r === 'fail') {
       const msg = q.get('message');
       this.setState({ page: 'about', toast: '결제가 완료되지 않았어요', payError: msg ? `${msg}${q.get('code') ? ` (${q.get('code')})` : ''}` : '' });
@@ -1806,23 +1953,185 @@ class Component extends DCLogic {
     clearTimeout(this.toastT); this.toastT = setTimeout(() => this.setState({ toast: '' }), 3000);
     history.replaceState(null, '', location.pathname);
   }
+  flash(msg) { clearTimeout(this.toastT); this.setState({ toast: msg }); this.toastT = setTimeout(() => this.setState({ toast: '' }), 2400); }
+  iso(d) { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  db() {
+    if (this._dbOff) return null;
+    if (this._db) return this._db;
+    try { if (this.fb() && window.firebase && firebase.firestore) this._db = firebase.firestore(); } catch (e) { this._db = null; }
+    return this._db || null;
+  }
+  myUid() { const a = this.fb(); return a && a.currentUser ? a.currentUser.uid : null; }
+  localKey() { return 'mm_cups_' + (this.state.user || ''); }
+  localCups() { try { return JSON.parse(localStorage.getItem(this.localKey()) || '[]'); } catch (e) { return []; } }
+  saveLocal(list) { try { localStorage.setItem(this.localKey(), JSON.stringify(list)); } catch (e) {} this.setState({ cups: list }); }
+  cupsStop() { [...(this._cupUnsubs || []), ...(this._cupWatch || [])].forEach(f => { try { f(); } catch (e) {} }); this._cupUnsubs = []; this._cupWatch = []; this._cid = null; }
+  cupsOff(msg) { console.warn('[OUR CUPS] 클라우드 저장 대신 이 기기에 저장해요:', msg); this._dbOff = true; this.cupsStop(); this.setState({ couple: null, myCode: '', cupsCloud: false, cups: this.localCups() }); }
+  async cupsInit() {
+    this.cupsStop();
+    const db = this.db(), uid = this.myUid(), me = this.state.authed ? this.state.user : '';
+    if (!me) { this.setState({ cups: [], couple: null, myCode: '' }); return; }
+    if (!db || !uid) { this.setState({ cups: this.localCups(), cupsCloud: false }); return; }
+    try {
+      const uref = db.collection('users').doc(uid);
+      let u = (await uref.get()).data();
+      if (!u || !u.code) { u = { ...(u || {}), nick: me, code: Math.random().toString(36).slice(2, 8).toUpperCase().padEnd(6, '7') }; await uref.set(u, { merge: true }); }
+      else if (u.nick !== me) uref.set({ nick: me }, { merge: true });
+      this.setState({ myCode: u.code, cupsCloud: true });
+      this._cupUnsubs.push(uref.onSnapshot(s => { const d = s.data() || {}, cid = d.coupleId || ('solo_' + uid); if (cid !== this._cid) this.watchCouple(cid, uid); }, e => this.cupsOff(e.message)));
+    } catch (e) { this.cupsOff(e.message); }
+  }
+  async watchCouple(cid, uid) {
+    const db = this.db(); if (!db) return;
+    const prev = this._cid; this._cid = cid;
+    (this._cupWatch || []).forEach(f => f()); this._cupWatch = [];
+    const cref = db.collection('couples').doc(cid);
+    try {
+      if (cid.startsWith('solo_')) await cref.set({ members: [uid], names: { [uid]: this.state.user } }, { merge: true });
+      else if (prev && prev.startsWith('solo_')) {
+        const old = await db.collection('couples').doc(prev).collection('cups').get();
+        if (!old.empty) { const b = db.batch(); old.forEach(d => { b.set(cref.collection('cups').doc(d.id), d.data()); b.delete(d.ref); }); await b.commit(); }
+      }
+      this.syncPlus();
+      this._cupWatch.push(cref.onSnapshot(s => this.setState({ couple: { id: cid, ...(s.data() || {}) } }), e => this.cupsOff(e.message)));
+      this._cupWatch.push(cref.collection('cups').onSnapshot(q => { const list = []; q.forEach(d => list.push({ id: d.id, ...d.data() })); this.setState({ cups: list }); }, e => this.cupsOff(e.message)));
+    } catch (e) { this.cupsOff(e.message); }
+  }
+  syncPlus() {
+    const db = this.db(), uid = this.myUid(), me = this.state.user;
+    if (!db || !uid || !this._cid) return;
+    db.collection('couples').doc(this._cid).set({ plus: { [uid]: { m: this.monthlyFor(me), d: this.dayFor(me) ? this.today() : '' } } }, { merge: true }).catch(() => {});
+  }
+  couplePlus() { const c = this.state.couple; if (!c || !c.plus) return false; const t = this.today(); return Object.values(c.plus).some(p => p && (p.m || p.d === t)); }
+  partnerName() { const c = this.state.couple, uid = this.myUid(); if (c && c.members && c.members.length > 1) { const o = c.members.find(x => x !== uid); return (c.names || {})[o] || '상대방'; } return ''; }
+  async linkPartner() {
+    const db = this.db(), uid = this.myUid(), code = (this.state.linkInput || '').trim().toUpperCase();
+    if (!db || !uid || !this.state.cupsCloud) { this.setState({ linkError: '지금은 연결할 수 없어요. 실제 사이트에서 로그인한 뒤 다시 해주세요' }); return; }
+    if (code.length !== 6) { this.setState({ linkError: '초대 코드 6자리를 입력해주세요' }); return; }
+    if (code === this.state.myCode) { this.setState({ linkError: '내 코드 말고 상대방 코드를 입력해주세요' }); return; }
+    try {
+      const q = await db.collection('users').where('code', '==', code).limit(1).get();
+      if (q.empty) { this.setState({ linkError: '코드를 찾을 수 없어요' }); return; }
+      const p = q.docs[0], pd = p.data();
+      if (pd.coupleId) { this.setState({ linkError: '이미 다른 사람과 연결된 코드예요' }); return; }
+      const cid = [uid, p.id].sort().join('_');
+      await db.collection('couples').doc(cid).set({ members: [uid, p.id], names: { [uid]: this.state.user, [p.id]: pd.nick || '상대방' } }, { merge: true });
+      await db.collection('users').doc(p.id).set({ coupleId: cid }, { merge: true });
+      await db.collection('users').doc(uid).set({ coupleId: cid }, { merge: true });
+      this.setState({ linkInput: '', linkError: '' }); this.flash(`${pd.nick || '상대방'}님과 연결됐어요`);
+    } catch (e) { this.setState({ linkError: '연결하지 못했어요 (' + (e.code || e.message) + ')' }); }
+  }
+  async unlinkPartner() {
+    const db = this.db(), c = this.state.couple;
+    if (!db || !c || !c.members || c.members.length < 2) return;
+    if (!window.confirm('연결을 끊을까요? 둘이 남긴 티켓은 다시 연결하면 돌아와요.')) return;
+    try { for (const m of c.members) await db.collection('users').doc(m).set({ coupleId: null }, { merge: true }); this.flash('연결을 끊었어요'); } catch (e) { this.flash('연결을 끊지 못했어요'); }
+  }
+  async putCup(id, data) {
+    const db = this.db();
+    if (db && this._cid && this.state.cupsCloud) {
+      const col = db.collection('couples').doc(this._cid).collection('cups');
+      try { id ? await col.doc(id).set(data, { merge: true }) : await col.add(data); } catch (e) { this.flash('저장하지 못했어요'); }
+      return;
+    }
+    const list = this.localCups();
+    if (id) { const i = list.findIndex(c => c.id === id); if (i >= 0) list[i] = { ...list[i], ...data }; } else list.push({ id: 'c' + Date.now(), ...data });
+    this.saveLocal(list);
+  }
+  async delCup(id) {
+    const db = this.db();
+    if (db && this._cid && this.state.cupsCloud) { try { await db.collection('couples').doc(this._cid).collection('cups').doc(id).delete(); } catch (e) { this.flash('지우지 못했어요'); } return; }
+    this.saveLocal(this.localCups().filter(c => c.id !== id));
+  }
+  planCup(m) {
+    if (!this.state.authed) { this.flash('로그인 후 담을 수 있어요'); return; }
+    if ((this.state.cups || []).some(c => c.movieId === m.id && c.status === 'planned')) { this.flash('이미 볼 예정에 담겨 있어요'); return; }
+    this.putCup(null, { movieId: m.id, title: m.title, poster: m.poster_path || '', genres: m.genre_ids || [], status: 'planned', plannedAt: this.iso(), by: this.state.user });
+    this.flash(`〈${m.title}〉 볼 예정에 담았어요 · OUR CUPS에서 확인해요`);
+  }
+  openRec(cup) {
+    if (!this.plusOn()) { this.flash('함께 본 영화 기록은 PLUS 전용이에요'); this.goMembershipNow(); return; }
+    const c = cup || {};
+    this.setState({ rec: { id: c.status === 'watched' || c.status === 'planned' ? c.id : null, movie: c.movieId ? { movieId: c.movieId, title: c.title, poster: c.poster, genres: c.genres || [] } : null, date: c.date || this.iso(), where: c.where || '', a: (c.ratings || {}).a || 0, b: (c.ratings || {}).b || 0, note: c.note || '', nameA: (c.names || {}).a || this.state.user, nameB: (c.names || {}).b || this.partnerName() || '함께 본 사람', q: '', results: [], err: '' } });
+  }
+  setRec(p) { this.setState(s => ({ rec: s.rec ? { ...s.rec, ...p } : s.rec })); }
+  recSearch(v) {
+    this.setRec({ q: v }); clearTimeout(this.rqT);
+    const q = v.trim(); if (!q) { this.setRec({ results: [] }); return; }
+    this.rqT = setTimeout(() => this.api('/search/movie', '&include_adult=false&query=' + encodeURIComponent(q)).then(d => { if (this.state.rec && this.state.rec.q.trim() === q) this.setRec({ results: (d.results || []).slice(0, 8) }); }).catch(() => {}), 300);
+  }
+  saveRec() {
+    const r = this.state.rec; if (!r) return;
+    if (!r.movie) { this.setRec({ err: '영화를 먼저 골라주세요' }); return; }
+    if (!r.a || !r.b) { this.setRec({ err: '두 분 모두 별점을 남겨주세요' }); return; }
+    this.putCup(r.id, { movieId: r.movie.movieId, title: r.movie.title, poster: r.movie.poster || '', genres: r.movie.genres || [], status: 'watched', date: r.date || this.iso(), where: r.where || '기타', ratings: { a: r.a, b: r.b }, names: { a: r.nameA, b: (r.nameB || '').trim() || '함께 본 사람' }, note: (r.note || '').trim(), savedAt: Date.now() });
+    this.setState({ rec: null }); this.flash('티켓으로 남겼어요');
+  }
+  GC = { 10749: ['#FFB2C5', '#37402F'], 28: ['#4E5138', '#FFFBF5'], 53: ['#4E5138', '#FFFBF5'], 80: ['#4E5138', '#FFFBF5'], 35: ['#E5DCB1', '#37402F'], 14: ['#B9A0DC', '#37402F'], 878: ['#8C6BBE', '#FFFBF5'], 27: ['#3E2723', '#FFFBF5'], 16: ['#B5DB6A', '#37402F'], 10751: ['#B5DB6A', '#37402F'], 18: ['#EEF4E6', '#37402F'], 10402: ['#F6D2DC', '#37402F'] };
+  WHERE = ['넷플릭스', '티빙', '왓챠', '디즈니+', '쿠팡플레이', '웨이브', '영화관', '기타'];
+  cupsVals() {
+    const cups = this.state.cups || [], plus = this.plusOn(), t = this.iso(), page = this.state.page || 'home';
+    const planned = cups.filter(c => c.status === 'planned').sort((a, b) => (b.plannedAt || '').localeCompare(a.plannedAt || ''));
+    const watched = cups.filter(c => c.status === 'watched');
+    const sort = this.state.cupSort || 'recent';
+    const avg = c => (((c.ratings || {}).a || 0) + ((c.ratings || {}).b || 0)) / 2;
+    const byDate = (a, b) => (b.date || '').localeCompare(a.date || '') || (b.savedAt || 0) - (a.savedAt || 0);
+    const sorted = [...watched].sort((a, b) => sort === 'rating' ? (avg(b) - avg(a)) || byDate(a, b) : byDate(a, b));
+    const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+    const gc = {}; watched.forEach(c => (c.genres || []).slice(0, 2).forEach(g => gc[g] = (gc[g] || 0) + 1));
+    const topG = Object.keys(gc).sort((a, b) => gc[b] - gc[a])[0];
+    const best = [...watched].sort((a, b) => avg(b) - avg(a))[0];
+    const fmt = d => d ? d.slice(0, 4) + '.' + d.slice(5, 7) + '.' + d.slice(8, 10) : '';
+    const poster = (p, w) => p ? 'url(https://image.tmdb.org/t/p/' + w + p + ')' : 'none';
+    const remind = this.state.authed ? planned.find(c => (c.plannedAt || t) < t && c.skip !== t) : null;
+    const r = this.state.rec, partner = this.partnerName();
+    const sb = k => ({ bg: sort === k ? '#37402F' : 'transparent', fg: sort === k ? '#FFFBF5' : '#37402F' });
+    const starRow = k => [1, 2, 3, 4, 5].map(n => ({ ch: r && r[k] >= n ? '★' : '☆', pick: () => this.setRec({ [k]: n, err: '' }) }));
+    return {
+      isCups: page === 'cups', cupsNeedLogin: !this.state.authed, cupsReady: !!this.state.authed, goLoginCups: () => { this.setState({ page: 'home', loginOpen: true }); window.scrollTo(0, 0); },
+      cupsLinked: !!partner, cupsUnlinked: !partner, cupsLocal: !!this.state.authed && !this.state.cupsCloud,
+      cupsPair: partner ? `${this.state.user} ♥ ${partner}` : '', myCode: this.state.myCode || '------',
+      linkInput: this.state.linkInput || '', onLinkInput: e => this.setState({ linkInput: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6), linkError: '' }),
+      doLink: () => this.linkPartner(), unlink: () => this.unlinkPartner(), linkError: this.state.linkError || '',
+      copyCode: () => { try { navigator.clipboard.writeText(this.state.myCode || ''); this.flash('초대 코드를 복사했어요'); } catch (e) {} },
+      plannedList: planned.map(c => ({ title: c.title, posterBg: poster(c.poster, 'w185'), sub: '담은 날 ' + fmt(c.plannedAt), record: () => this.openRec(c), remove: () => this.delCup(c.id) })),
+      plannedEmpty: !planned.length, plannedHas: planned.length > 0,
+      cupsPlus: plus, cupsLocked: !plus,
+      statCount: String(watched.length), statGenre: topG ? (this.G[topG] || '-') : '-', statBest: best ? best.title : '-',
+      sortRecentBg: sb('recent').bg, sortRecentFg: sb('recent').fg, sortRatingBg: sb('rating').bg, sortRatingFg: sb('rating').fg,
+      sortRecent: () => this.setState({ cupSort: 'recent' }), sortRating: () => this.setState({ cupSort: 'rating' }),
+      tickets: sorted.map(c => { const g = (c.genres || [])[0], col = this.GC[g] || ['#F3EBDD', '#37402F']; return { title: c.title, bg: col[0], fg: col[1], genre: this.G[g] || 'MOVIE', posterBg: poster(c.poster, 'w185'), dateText: fmt(c.date), where: c.where || '기타', nameA: (c.names || {}).a || '', nameB: (c.names || {}).b || '', starsA: stars((c.ratings || {}).a || 0), starsB: stars((c.ratings || {}).b || 0), note: c.note || '', hasNote: !!c.note, edit: () => this.openRec(c), remove: () => { if (window.confirm('이 티켓을 지울까요?')) this.delCup(c.id); } }; }),
+      ticketsEmpty: !watched.length, ticketsHas: watched.length > 0, addDirect: () => this.openRec(null), goPlusCups: () => this.goMembershipNow(),
+      hasRemind: !!remind && page === 'home', remindTitle: remind ? remind.title : '',
+      remindRecord: () => remind && this.openRec(remind), remindLater: () => remind && this.putCup(remind.id, { skip: t }), remindDrop: () => remind && this.delCup(remind.id),
+      recOpen: !!r, recClose: () => this.setState({ rec: null }), recTitle: r && r.id ? '함께 본 영화 기록' : '직접 추가하기',
+      recNoMovie: !!r && !r.movie, recHasMovie: !!r && !!r.movie, recMovieTitle: r && r.movie ? r.movie.title : '', recChange: () => this.setRec({ movie: null }),
+      recQ: r ? r.q : '', onRecQ: e => this.recSearch(e.target.value),
+      recResults: r ? r.results.map(m => ({ label: m.title + (m.release_date ? ' (' + m.release_date.slice(0, 4) + ')' : ''), pick: () => this.setRec({ movie: { movieId: m.id, title: m.title, poster: m.poster_path || '', genres: m.genre_ids || [] }, results: [], q: '', err: '' }) })) : [],
+      recDate: r ? r.date : '', onRecDate: e => this.setRec({ date: e.target.value }),
+      recWhere: this.WHERE.map(w => { const on = !!r && r.where === w; return { label: w, bg: on ? '#6a984e' : '#fff', fg: on ? '#fff' : '#37402F', bd: on ? '#6a984e' : '#C9CEC1', pick: () => this.setRec({ where: w }) }; }),
+      recNameA: r ? r.nameA : '', recNameB: r ? r.nameB : '', onRecNameB: e => this.setRec({ nameB: e.target.value.slice(0, 12) }),
+      recStarsA: starRow('a'), recStarsB: starRow('b'),
+      recNote: r ? r.note : '', onRecNote: e => this.setRec({ note: e.target.value.slice(0, 60) }), recErr: (r && r.err) || '', recSave: () => this.saveRec()
+    };
+  }
   pageVals() {
     const p = this.state.page || 'home';
     const go = pg => () => { this.setState({ page: pg, shopDetail: null, cartOpen: false }); window.scrollTo(0, 0); };
     return {
       isHome: p === 'home', isHow: p === 'how', isAbout: p === 'about', goHome: go('home'),
-      navLinks: [['home', 'home'], ['about', 'about'], ['how', 'how to blend'], ['shop', 'shop'], ['tour', 'cine-walk']].map(([k, label], i) => ({ label, anim: this.state.menu ? 'mmDrop .3s ' + (i * .05) + 's both' : 'none', go: () => { this.setState({ menu: false }); go(k)(); }, line: p === k ? '#37402F' : 'transparent' })),
-      navLinks2: [['faq', 'faq'], ['contact', 'contact us']].map(([k, label], i) => ({ label, anim: this.state.menu ? 'mmDrop .3s ' + ((i + 5) * .05) + 's both' : 'none', go: () => { this.setState({ menu: false }); go(k)(); }, line: p === k ? '#37402F' : 'transparent' })),
+      navLinks: [['home', 'home'], ['about', 'about'], ['how', 'how to blend'], ['shop', 'shop'], ['cups', 'our cups'], ['tour', 'cine-walk']].map(([k, label], i) => ({ label, anim: this.state.menu ? 'mmDrop .3s ' + (i * .05) + 's both' : 'none', go: () => { this.setState({ menu: false }); go(k)(); }, line: p === k ? '#37402F' : 'transparent' })),
+      navLinks2: [['faq', 'faq'], ['contact', 'contact us']].map(([k, label], i) => ({ label, anim: this.state.menu ? 'mmDrop .3s ' + ((i + 6) * .05) + 's both' : 'none', go: () => { this.setState({ menu: false }); go(k)(); }, line: p === k ? '#37402F' : 'transparent' })),
       isFaq: p === 'faq', isTour: p === 'tour', ...this.tourVals(), isContact: p === 'contact', goContact: go('contact'),
       howCols: [
         { k: 'ONE CUP', t: '한 잔 · 혼자', items: ['오늘의 기분 고르기', '재밌게 본 영화 5~10편 고르기', '이런 영화는 빼주세요', '추천 결과 확인'], note: '많이 고를수록 정확도가 높아져요.' },
         { k: 'TWO CUPS BLEND', t: '두 잔 블렌딩 · 둘이', items: ['한 명씩 번갈아 좋아하는 장르 고르기', '한 명씩 재밌게 본 영화 고르기', '함께 오늘 볼 장르 고르기', '두 사람 각각의 일치율과 취향 궁합 확인'], note: '한 기기에서 번갈아 고르면 돼요.' },
         { k: 'PLUS', t: '기념일 모드', items: ['기념일 날짜 입력', '국가 고르기', '계절 분위기 로맨스 영화 추천'], note: '3~5월 봄, 6~8월 여름, 9~10월 가을, 11~2월 겨울 분위기로 골라요.' }
       ].map(c => ({ ...c, items: c.items.map((t, i) => ({ n: i + 1, t })) })),
-      ...(() => { const n = this.state.user || this.state.nick.trim(); let on = false; try { on = !!n && localStorage.getItem('mm_plus_' + n) === '1'; } catch (e) {} return { isPlus: on, notPlus: !on, plusName: n }; })(),
-      subscribePlus: () => this.subscribePlus(), payError: this.state.payError || '',
+      ...(() => { const n = this.state.user || this.state.nick.trim(); const mo = this.monthlyFor(n), dy = !mo && this.dayFor(n), on = mo || dy; return { isPlus: on, notPlus: !on, plusStatus: mo ? 'PLUS 이용 중이에요' : '오늘 한 잔 이용 중이에요 (오늘 밤 12시까지)', dayOnly: dy, buyDay: () => this.subscribePlus('day'), plusName: n }; })(),
+      subscribePlus: () => this.subscribePlus('month'), payError: this.state.payError || '',
       testCancel: this.isTestEnv(), cancelPlus: () => this.setPlus(this.state.user, false),
-      plusPerks: ['추천 다시 뽑기 · 더 보기 무제한', '둘 취향 궁합 리포트', '커플 공동 찜 목록', '내 구독 OTT만 추천', '다른 메뉴 4편 공개', '기념일 영화 추천']
+      plusPerks: ['굿즈 SHOP 10% 할인', '추천 다시 뽑기 · 더 보기 무제한', '둘 취향 궁합 리포트', '커플 공동 찜 목록', '내 구독 OTT만 추천', '다른 메뉴 4편 공개', '기념일 영화 추천']
     };
   }
   renderVals() {
@@ -1855,6 +2164,7 @@ class Component extends DCLogic {
       stop: e => e.stopPropagation(),
       ...this.authVals(),
       ...this.pageVals(),
+      ...this.cupsVals(),
       ...this.shopVals(),
       ...this.helpVals(),
       openInsta: () => this.openSocial(this.props.instaUrl || 'https://www.instagram.com/movie_matcha', '인스타그램'), openYoutube: () => this.openSocial(this.props.youtubeUrl || 'https://www.youtube.com/@movie_matcha', '유튜브'),
