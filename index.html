@@ -1139,7 +1139,7 @@ class Component extends DCLogic {
     if (auth) {
       this._unsubAuth = auth.onAuthStateChanged(u => {
         if (this._signingUp) return;
-        if (u) { const n = u.displayName || (u.email || '').split('@')[0]; this.setState({ authed: true, user: n, nick: n }); }
+        if (u) { const n = u.displayName || (u.email || '').split('@')[0]; this.setState({ authed: true, user: n, nick: n }, () => { this._cupRetry = 0; this.cupsInit(); }); }
         else if (this.state.authed) this.setState({ authed: false, user: '', nick: '' });
       });
     } else {
@@ -2039,13 +2039,20 @@ class Component extends DCLogic {
     this.cupsStop();
     const db = this.db(), uid = this.myUid(), me = this.state.authed ? this.state.user : '';
     if (!me) { this.setState({ cups: [], couple: null, myCode: '' }); return; }
-    if (!db || !uid) { this.setState({ cups: this.localCups(), cupsCloud: false }); return; }
+    if (!db || !uid) {
+      this.setState({ cups: this.localCups(), cupsCloud: false, cupsErr: !db ? 'Firestore를 불러오지 못했어요' : '로그인 정보를 확인하는 중이에요' });
+      if (db && !uid && (this._cupRetry = (this._cupRetry || 0) + 1) <= 8) setTimeout(() => this.cupsInit(), 1500);
+      else if (db && !uid) this.setState({ cupsErr: 'Firebase 로그인이 아니에요. 로그아웃 후 다시 로그인해 주세요' });
+      return;
+    }
+    this._cupRetry = 0;
     try {
       const uref = db.collection('users').doc(uid);
-      let u = (await uref.get()).data();
+      const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('서버 응답 없음 – Firestore 데이터베이스가 만들어졌는지 확인해 주세요')), 9000));
+      let u = (await Promise.race([uref.get(), timeout])).data();
       if (!u || !u.code) { u = { ...(u || {}), nick: me, code: Math.random().toString(36).slice(2, 8).toUpperCase().padEnd(6, '7') }; await uref.set(u, { merge: true }); }
       else if (u.nick !== me) uref.set({ nick: me }, { merge: true });
-      this.setState({ myCode: u.code, cupsCloud: true });
+      this.setState({ myCode: u.code, cupsCloud: true, cupsErr: '' });
       this._cupUnsubs.push(uref.onSnapshot(s => { const d = s.data() || {}, cid = d.coupleId || ('solo_' + uid); if (cid !== this._cid) this.watchCouple(cid, uid); }, e => this.cupsOff(e.message)));
     } catch (e) { this.cupsOff(e.message); }
   }
