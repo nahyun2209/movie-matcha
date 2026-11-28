@@ -136,6 +136,7 @@ input::placeholder{color:#9aa293}
   </sc-if>
   <section style="position:relative;background:#FFFDF8;padding:clamp(10px,2vw,20px) clamp(10px,2vw,20px) 0;min-height:{{ heroMinH }};display:flex;flex-direction:column;justify-content:center;box-sizing:border-box">
     <div style="position:relative;width:100%;box-sizing:border-box;max-width:1160px;margin:0 auto;padding:clamp(16px,3vw,32px) clamp(8px,3vw,32px) clamp(16px,3vw,28px);overflow:hidden">
+      <sc-if value="{{ heroSticker }}" hint-placeholder-val="{{ false }}"><img src="assets/mm-logo-art.png" alt="" aria-hidden="true" style="position:absolute;z-index:3;right:6px;bottom:6px;width:112px;transform:rotate(9deg);filter:drop-shadow(3px 3px 0 rgba(55,64,47,.18));pointer-events:none"></sc-if>
       <div style="position:relative;z-index:2;display:flex;flex-direction:column;gap:clamp(12px,2vw,20px)">
         <div style="position:relative;display:flex;align-items:flex-end;justify-content:{{ heroTitleJustify }};gap:clamp(8px,1.4vw,20px);flex-wrap:nowrap;padding-bottom:clamp(4px,1vw,10px)">
           <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(56px,12.5vw,210px);line-height:.82;letter-spacing:-.04em;color:#4E8C2A;white-space:nowrap;min-width:0"><span style="font-size:.42em;letter-spacing:-.01em;color:#37402F;vertical-align:.95em;margin-right:.12em">MOVIE</span>MATCH<span style="font-size:.62em;letter-spacing:0">A</span></h1>
@@ -406,21 +407,21 @@ input::placeholder{color:#9aa293}
       <div style="padding:clamp(18px,4vw,32px)">
         <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(26px,3.4vw,36px);letter-spacing:-.01em;color:#4E8C2A">Scenes</h2>
         <p style="margin:4px 0 20px;font-size:14px;color:#6b7363">화면 속 그 장소, 실제로 걸어 보기</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px">
+        <div style="display:grid;grid-template-columns:{{ tpCols }};gap:{{ tpGap }}">
           <sc-for list="{{ tourPlaces }}" as="pl" hint-placeholder-count="3">
-            <div style="display:flex;flex-direction:column;gap:10px;padding:14px;border:1.5px solid #37402F;border-radius:14px;background:#FFFDF8;min-width:0">
-              <div style="position:relative;aspect-ratio:16/9;border:1.5px solid #37402F;border-radius:10px;overflow:hidden;background:#EEF4E6">
+            <div style="display:flex;flex-direction:column;gap:{{ tpInGap }};padding:{{ tpPad }};border:1.5px solid #37402F;border-radius:{{ tpRad }};background:#FFFDF8;min-width:0">
+              <div style="position:relative;aspect-ratio:{{ tpRatio }};border:1.5px solid #37402F;border-radius:{{ tpImgRad }};overflow:hidden;background:#EEF4E6">
                 {{ pl.imgEl }}
-                <span style="position:absolute;left:8px;bottom:8px;padding:1px 8px;border-radius:4px;background:rgba(55,64,47,.85);color:#fff;font-size:11px;font-weight:700">{{ pl.cap }}</span>
+                <span style="display:{{ tpFullDisp }};position:absolute;left:8px;bottom:8px;padding:1px 8px;border-radius:4px;background:rgba(55,64,47,.85);color:#fff;font-size:11px;font-weight:700">{{ pl.cap }}</span>
               </div>
-              <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:26px;color:#F4A9BC;line-height:1">{{ pl.n }}</span>
-              <h3 style="margin:0;font-size:18px;font-weight:700;color:#37402F">{{ pl.name }}</h3>
-              <div style="display:flex;flex-wrap:wrap;gap:6px">
-                <sc-for list="{{ pl.works }}" as="w" hint-placeholder-count="1"><span style="padding:2px 10px;border-radius:999px;background:#FBE6EC;color:#B8475F;font-size:12px;font-weight:700">{{ w }}</span></sc-for>
+              <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:{{ tpNumFs }};color:#F4A9BC;line-height:1">{{ pl.n }}</span>
+              <h3 style="margin:0;font-size:{{ tpNameFs }};line-height:1.3;font-weight:700;color:#37402F;overflow-wrap:anywhere">{{ pl.name }}</h3>
+              <div style="display:flex;flex-wrap:wrap;gap:4px">
+                <sc-for list="{{ pl.works }}" as="w" hint-placeholder-count="1"><span style="padding:{{ tpChipPad }};border-radius:999px;background:#FBE6EC;color:#B8475F;font-size:{{ tpChipFs }};font-weight:700">{{ w }}</span></sc-for>
               </div>
-              <p style="margin:0;font-size:14px;line-height:1.7;color:#4a4a46;text-wrap:pretty">{{ pl.desc }}</p>
-              <p style="margin:0;font-size:13px;color:#6b7363">추천 시간대 <b style="color:#37402F">{{ pl.when }}</b></p>
-              <a href="{{ pl.map }}" target="_blank" rel="noopener" style="margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:44px;border:1.5px solid #37402F;border-radius:999px;background:#4E8C2A;color:#FFFDF8;font-size:14px;font-weight:700;text-decoration:none;box-shadow:3px 3px 0 #37402F" style-hover="background:#2F6B1F">View on Map (지도 보기) ↗</a>
+              <p style="display:{{ tpFullDisp }};margin:0;font-size:14px;line-height:1.7;color:#4a4a46;text-wrap:pretty">{{ pl.desc }}</p>
+              <p style="display:{{ tpFullDisp }};margin:0;font-size:13px;color:#6b7363">추천 시간대 <b style="color:#37402F">{{ pl.when }}</b></p>
+              <a href="{{ pl.map }}" target="_blank" rel="noopener" style="margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:{{ tpBtnH }};border:1.5px solid #37402F;border-radius:999px;background:#4E8C2A;color:#FFFDF8;font-size:{{ tpBtnFs }};font-weight:700;text-decoration:none;box-shadow:{{ tpBtnShadow }};white-space:nowrap" style-hover="background:#2F6B1F">{{ tpBtnLabel }}</a>
             </div>
           </sc-for>
         </div>
@@ -431,11 +432,21 @@ input::placeholder{color:#9aa293}
       <div style="padding:clamp(18px,4vw,32px)">
         <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(26px,3.4vw,36px);letter-spacing:-.01em;color:#4E8C2A">Route</h2>
         <p style="margin:4px 0 20px;font-size:14px;color:#6b7363">반나절 도보 일정표</p>
+        <sc-if value="{{ tpFull }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;flex-direction:column">
           <sc-for list="{{ tourRoute }}" as="r" hint-placeholder-count="5">
             <div style="display:flex;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1.5px dashed rgba(55,64,47,.3);font-size:15px;line-height:1.6;color:#37402F"><span style="flex:none;font-family:'Space Mono',monospace;font-weight:700;color:#4E8C2A">{{ r.t }}</span><span style="min-width:0">{{ r.d }}</span></div>
           </sc-for>
         </div>
+        </sc-if>
+        <sc-if value="{{ tpCompact }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:10px;overflow-x:auto;margin:0 -4px;padding:4px 4px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch">
+          <sc-for list="{{ tourRoute }}" as="r" hint-placeholder-count="5">
+            <div style="flex:none;width:68%;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1.5px solid #37402F;border-radius:12px;background:#FFFDF8;font-size:13px;line-height:1.55;color:#37402F"><span style="font-family:'Space Mono',monospace;font-weight:700;font-size:14px;color:#4E8C2A">{{ r.t }}</span><span style="min-width:0">{{ r.d }}</span></div>
+          </sc-for>
+        </div>
+        <span style="display:block;font-size:11px;color:#8a8f86">옆으로 밀어서 다음 일정 보기 →</span>
+        </sc-if>
         <p style="margin:14px 0 0;font-size:13px;color:#6b7363">Tip. 각 동네 안에서는 걸어서, 동네와 동네 사이는 지하철로 이동하는 코스예요.</p>
       </div>
     </div>
@@ -1517,10 +1528,10 @@ class Component extends DCLogic {
         navCols: xs ? '44px minmax(0,1fr) auto' : 'minmax(0,1fr) auto minmax(0,1fr)', navAreas: xs ? '"burger logo side" "links links links"' : '"social logo side" "links links links"',
         socialDisp: xs ? 'none' : 'flex', footSocialDisp: xs ? 'flex' : 'none', sideFullDisp: xs ? 'none' : 'flex', sideLabelDisp: xs ? 'none' : 'inline', xsMenu: xs && !!this.state.menu,
         sideGap: xs ? '2px 16px' : 'clamp(10px,2vw,24px)', loginOrder: xs ? 3 : 0, xsUserColor: this.plusOn() ? '#4E8C2A' : '#37402F', loginPad: xs ? '0 2px' : '4px 0', loginW: xs ? '100%' : 'auto', loginFs: xs ? '11px' : '14px', loginDeco: xs ? 'underline' : 'none',
-        tasteDisp: xs ? 'none' : 'flex', mintDisp: xs ? 'none' : 'flex', xsUserLine: xs && !!this.state.authed, heroMinH: xs ? Math.round((this._heroVh || (this._heroVh = window.innerHeight || 700)) * 0.5) + 'px' : 'auto', heroTitleJustify: xs ? 'flex-start' : 'center', startAlign: 'flex-start', startGap: xs ? '10px' : '14px', startPad: xs ? '10px 18px 10px 24px' : '16px 30px 16px 34px', startFs: xs ? '17px' : 'clamp(20px,2.2vw,24px)', startDot: xs ? '28px' : '36px', startArrow: xs ? '16px' : '20px', startShadow: xs ? '4px 4px 0 #2F6B1F' : '5px 5px 0 #2F6B1F',
+        tasteDisp: xs ? 'none' : 'flex', mintDisp: xs ? 'none' : 'flex', xsUserLine: xs && !!this.state.authed, heroMinH: 'auto', heroSticker: xs, heroTitleJustify: xs ? 'flex-start' : 'center', startAlign: 'flex-start', startGap: xs ? '10px' : '14px', startPad: xs ? '10px 18px 10px 24px' : '16px 30px 16px 34px', startFs: xs ? '17px' : 'clamp(20px,2.2vw,24px)', startDot: xs ? '28px' : '36px', startArrow: xs ? '16px' : '20px', startShadow: xs ? '4px 4px 0 #2F6B1F' : '5px 5px 0 #2F6B1F',
         shopCompact: xs, shopFull: !xs, shopCols: xs ? 'repeat(3,minmax(0,1fr))' : 'repeat(auto-fill,minmax(min(100%,220px),1fr))', shopGap: xs ? '12px 8px' : '20px', shopRad: xs ? '10px' : '16px', shopShadow: xs ? '3px 3px 0 #B5DB6A' : '8px 8px 0 #B5DB6A',
         latteDisp: xs ? 'none' : 'flex', startW: xs ? '100%' : 'auto', latteBoxW: xs ? '220px' : '320px', latteBoxH: xs ? '240px' : '360px', latteSize: xs ? '200px' : '300px',
-        navGap: n ? '12px 12px' : '14px 16px', navPad: n ? '14px 16px 12px' : '18px clamp(16px,4vw,48px) 14px', linkGap: xs ? '0' : n ? '8px 22px' : 'clamp(24px,4.2vw,64px)' }; })(),
+        navGap: xs ? (this.state.menu ? '10px 12px' : '0 12px') : n ? '12px 12px' : '14px 16px', navPad: xs ? '10px 16px 8px' : n ? '14px 16px 12px' : '18px clamp(16px,4vw,48px) 14px', linkGap: xs ? '0' : n ? '8px 22px' : 'clamp(24px,4.2vw,64px)' }; })(),
       isShop: (this.state.page || 'home') === 'shop', dotsDisplay: 'none',
       shopCats: [['all', 'ALL · 전체'], ['mm', 'MOVIE MATCHA'], ['poster', 'POSTER'], ['tee', 'T-SHIRT']].map(([k, label]) => ({ label, bg: cat === k ? '#37402F' : '#FFFBF5', fg: cat === k ? '#FFFBF5' : '#37402F', pick: () => this.setState({ shopCat: k }) })),
       ...(() => { const d = this.shopItems.find(it => it.id === this.state.shopDetail); return {
@@ -2396,7 +2407,10 @@ class Component extends DCLogic {
           { icon: I.shop, title: 'SHOP', desc: '영화 볼 때 함께할 굿즈', bg: '#F3EBDD', plus: false, go: nav('shop') },
           { icon: I.tour, title: 'CINE-WALK', desc: '촬영지를 걷는 데이트 코스', bg: '#E7EEF6', plus: false, go: nav('tour') }
         ];
-        return { xsTab: xs, xsHomeCards: xs && p === 'home', tabs, homeCards };
+        return { xsTab: xs, xsHomeCards: xs && p === 'home', tabs, homeCards,
+          tpCols: xs ? 'repeat(3,minmax(0,1fr))' : 'repeat(auto-fit,minmax(min(100%,260px),1fr))', tpGap: xs ? '8px' : '20px', tpInGap: xs ? '5px' : '10px', tpPad: xs ? '6px' : '14px', tpRad: xs ? '10px' : '14px', tpImgRad: xs ? '6px' : '10px', tpRatio: xs ? '1/1' : '16/9',
+          tpFullDisp: xs ? 'none' : 'block', tpNumFs: xs ? '15px' : '26px', tpNameFs: xs ? '12px' : '18px', tpChipPad: xs ? '1px 6px' : '2px 10px', tpChipFs: xs ? '10px' : '12px',
+          tpBtnH: xs ? '30px' : '44px', tpBtnFs: xs ? '11px' : '14px', tpBtnShadow: xs ? '2px 2px 0 #37402F' : '3px 3px 0 #37402F', tpBtnLabel: xs ? '지도 ↗' : 'View on Map (지도 보기) ↗', tpFull: !xs, tpCompact: xs };
       })(),
       isFaq: p === 'faq', goCupsNav: () => { this.setState({ page: 'cups', shopDetail: null, cartOpen: false, menu: false, wishOpen: false }); window.scrollTo(0, 0); }, isTour: p === 'tour', ...this.tourVals(), isContact: p === 'contact', goContact: go('contact'),
       howCols: [
