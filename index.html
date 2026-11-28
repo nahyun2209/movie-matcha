@@ -103,7 +103,8 @@ input::placeholder{color:#9aa293}
         <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#B8475F">{{ error }}</span></sc-if>
       </div>
       <button onClick="{{ onStart }}" style="position:relative;width:100%;max-width:340px;height:52px;margin-top:4px;padding:0;border:none;background:none;cursor:pointer;filter:drop-shadow(1.5px 0 0 #37402F) drop-shadow(-1.5px 0 0 #37402F) drop-shadow(0 1.5px 0 #37402F) drop-shadow(0 -1.5px 0 #37402F) drop-shadow(3px 3px 0 #37402F);transition:transform .12s" style-active="transform:translate(2px,2px)">
-        <span style="position:absolute;inset:0;border-radius:6px;background:#F4A9BC;-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000 100%) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000 100%) right/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000 100%) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000 100%) right/51% 100% no-repeat;display:flex;align-items:center;justify-content:space-between;padding:0 26px;color:#37402F">
+        <sc-if value="{{ tearing }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position:absolute;inset:0;clip-path:inset(0 calc(100% - 84px) 0 0);transform:{{ stubT }};opacity:{{ stubOp }};transform-origin:84px 0;transition:{{ stubTr }}"><span style="position:absolute;inset:0;border-radius:6px;background:#F4A9BC;-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000 100%) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000 100%) right/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000 100%) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000 100%) right/51% 100% no-repeat;display:flex;align-items:center;padding:0 26px;color:#37402F"><span style="width:58px;text-align:left;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:11px;letter-spacing:1px">No.{{ receiptNo }}</span></span></span></sc-if>
+        <span style="position:absolute;inset:0;border-radius:6px;background:#F4A9BC;-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000 100%) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000 100%) right/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000 100%) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000 100%) right/51% 100% no-repeat;display:flex;align-items:center;justify-content:space-between;padding:0 26px;color:#37402F;clip-path:{{ mainClip }};transform:{{ mainT }};opacity:{{ mainOp }};transform-origin:100% 0;transition:{{ mainTr }}">
           <span aria-hidden="true" style="position:absolute;left:84px;top:8px;bottom:8px;border-left:1.5px dashed rgba(55,64,47,.5)"></span>
           <span style="width:58px;text-align:left;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:11px;letter-spacing:1px">No.{{ receiptNo }}</span>
           <span style="flex:1;text-align:center;font-family:'Bricolage Grotesque','Noto Sans KR',sans-serif;font-weight:800;font-size:18px;letter-spacing:1.5px">{{ startLabel }}</span>
@@ -146,9 +147,9 @@ input::placeholder{color:#9aa293}
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(28px,5vw,56px);align-items:center">
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:clamp(18px,2.6vw,26px);min-width:0">
-            <span style="display:flex;align-items:center;gap:8px;padding:5px 12px;border:1.5px solid #37402F;border-radius:999px;background:#FBE6EC;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2px;color:#B8475F">YOUR TASTE + MY TASTE = OUR MOVIE</span>
+            <span style="display:{{ tasteDisp }};align-items:center;gap:8px;padding:5px 12px;border:1.5px solid #37402F;border-radius:999px;background:#FBE6EC;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2px;color:#B8475F">YOUR TASTE + MY TASTE = OUR MOVIE</span>
             <p style="margin:0;max-width:420px;font-size:clamp(15px,1.6vw,17px);line-height:1.7;color:#37402F">서로 다른 두 취향을 한 잔에 블렌딩해, 오늘 함께 볼 영화를 내려드려요.</p>
-            <button onClick="{{ openLogin }}" style="display:flex;align-items:center;justify-content:center;width:{{ startW }};gap:14px;margin-top:6px;padding:16px 30px 16px 34px;border:2px solid #37402F;border-radius:999px;background:#FFFDF8;color:#37402F;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(20px,2.2vw,24px);letter-spacing:2px;cursor:pointer;box-shadow:5px 5px 0 #2F6B1F;transition:transform .12s,box-shadow .12s" style-hover="background:#F4A9BC" style-active="transform:translate(3px,3px);box-shadow:2px 2px 0 #2F6B1F">START <span style="display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#4E8C2A;color:#FFFDF8;font-size:20px">→</span></button>
+            <button onClick="{{ openLogin }}" style="display:flex;align-items:center;justify-content:center;align-self:{{ startAlign }};width:auto;gap:{{ startGap }};margin-top:6px;padding:{{ startPad }};border:2px solid #37402F;border-radius:999px;background:#FFFDF8;color:#37402F;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:{{ startFs }};letter-spacing:2px;cursor:pointer;box-shadow:{{ startShadow }};transition:transform .12s,box-shadow .12s" style-hover="background:#F4A9BC" style-active="transform:translate(3px,3px);box-shadow:2px 2px 0 #2F6B1F">START <span style="display:flex;align-items:center;justify-content:center;width:{{ startDot }};height:{{ startDot }};border-radius:50%;background:#4E8C2A;color:#FFFDF8;font-size:{{ startArrow }}">→</span></button>
           </div>
           <div aria-hidden="true" style="display:{{ latteDisp }};justify-content:center;align-items:center">
             <div style="position:relative;flex:none;width:{{ latteBoxW }};height:{{ latteBoxH }}">
@@ -321,7 +322,7 @@ input::placeholder{color:#9aa293}
       </sc-if>
       </sc-if>
       <sc-if value="{{ boothStepPick }}" hint-placeholder-val="{{ false }}">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><button onClick="{{ boothToIntro }}" style="min-height:36px;border:none;background:none;padding:4px 0;font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#37402F;cursor:pointer;text-decoration:underline;text-underline-offset:3px">← 처음으로</button><span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;font-weight:700;color:#B8475F">STEP 1 · 프레임 고르기</span></div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px"><button onClick="{{ boothToIntro }}" style="justify-self:start;min-height:36px;border:none;background:none;padding:4px 0;font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#37402F;cursor:pointer;text-decoration:underline;text-underline-offset:3px">← 처음으로</button><span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;font-weight:700;color:#B8475F">STEP 1 · 프레임 고르기</span></div>
       <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.6vw,16px);max-width:680px;width:100%;margin:0 auto">
         <sc-for list="{{ boothFrames }}" as="f" hint-placeholder-count="4">
           <button onClick="{{ f.pick }}" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px;border:2px solid {{ f.bd }};border-radius:12px;background:#fff;cursor:pointer;opacity:{{ f.op }}"><img src="{{ f.src }}" alt="" style="display:block;width:100%;aspect-ratio:1/2.6;object-fit:cover;object-position:top;border-radius:6px"><span style="font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1px;color:#37402F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">{{ f.name }}</span></button>
@@ -333,9 +334,9 @@ input::placeholder{color:#9aa293}
       </sc-if>
       </sc-if>
       <sc-if value="{{ boothStepShoot }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><button onClick="{{ boothBack }}" style="min-height:36px;border:none;background:none;padding:4px 0;font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#37402F;cursor:pointer;text-decoration:underline;text-underline-offset:3px">← 프레임 다시 고르기</button><span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;font-weight:700;color:#B8475F">STEP 2 · 촬영</span></div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px"><button onClick="{{ boothBack }}" style="justify-self:start;min-height:36px;border:none;background:none;padding:4px 0;font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#37402F;cursor:pointer;text-decoration:underline;text-underline-offset:3px">← 프레임 다시 고르기</button><span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;font-weight:700;color:#B8475F">STEP 2 · 촬영</span></div>
         <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(24px,5vw,56px)">
-          <div style="position:relative;width:min(300px,78vw);aspect-ratio:{{ boothRatio }};flex:none;border-radius:6px;overflow:hidden;background:#fff">
+          <div id="boothFrameBox" style="position:relative;width:{{ boothPrevW }};aspect-ratio:{{ boothRatio }};flex:none;border-radius:6px;overflow:hidden;background:#fff">
             <sc-for list="{{ boothSlots }}" as="s" hint-placeholder-count="4">
               <div style="position:absolute;left:{{ s.l }};top:{{ s.t }};width:{{ s.w }};height:{{ s.h }};background:#E6E6EA;overflow:hidden"><sc-if value="{{ s.has }}" hint-placeholder-val="{{ false }}"><img src="{{ s.src }}" alt="" style="display:block;width:100%;height:100%;object-fit:cover;filter:{{ boothFilter }}"></sc-if></div>
             </sc-for>
@@ -700,9 +701,17 @@ input::placeholder{color:#9aa293}
       </sc-if>
       <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;padding-top:{{ cartPad }}">
         <sc-if value="{{ noDetail }}" hint-placeholder-val="{{ true }}">
-        <div style="flex:1 1 520px;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:20px">
+        <div style="flex:1 1 520px;min-width:0;display:grid;grid-template-columns:{{ shopCols }};gap:{{ shopGap }}">
           <sc-for list="{{ shopList }}" as="p" hint-placeholder-count="4">
-            <div style="background:#FFFBF5;border:1.5px solid #37402F;border-radius:16px;box-shadow:8px 8px 0 #B5DB6A;overflow:hidden;display:flex;flex-direction:column">
+            <div style="background:#FFFBF5;border:1.5px solid #37402F;border-radius:{{ shopRad }};box-shadow:{{ shopShadow }};overflow:hidden;display:flex;flex-direction:column;min-width:0">
+              <sc-if value="{{ shopCompact }}" hint-placeholder-val="{{ false }}">
+                <div onClick="{{ p.open }}" style="position:relative;overflow:hidden;cursor:pointer;aspect-ratio:1;background:#EEF4E6;border-bottom:1.5px solid #37402F">{{ p.imgEl }}</div>
+                <button onClick="{{ p.open }}" style="display:flex;flex-direction:column;gap:3px;padding:7px 8px 9px;border:none;background:none;text-align:left;cursor:pointer;min-width:0">
+                  <span style="font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:700;line-height:1.3;color:#37402F;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ p.name }}</span>
+                  <strong style="font-family:'Space Mono','Noto Sans KR',monospace;font-size:12px;color:{{ p.priceColor }}">{{ p.priceText }}</strong>
+                </button>
+              </sc-if>
+              <sc-if value="{{ shopFull }}" hint-placeholder-val="{{ true }}">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 16px;border-bottom:1.5px dashed #37402F;font-size:11px;letter-spacing:2px;font-weight:700;color:#37402F"><span>{{ p.tag }}</span><svg width="13" height="12" viewBox="0 0 24 22" fill="#B8475F" stroke="#B8475F" stroke-width="2" stroke-linejoin="round" style="flex:none"><path d="M12 20.5C6 16.6 1.5 12.8 1.5 7.6 1.5 4.2 4 1.5 7.2 1.5c2 0 3.7 1.1 4.8 2.8 1.1-1.7 2.8-2.8 4.8-2.8 3.2 0 5.7 2.7 5.7 6.1 0 5.2-4.5 9-10.5 12.9z"></path></svg></div>
               
               <div onClick="{{ p.open }}" style="position:relative;overflow:hidden;cursor:pointer;aspect-ratio:1;background:#EEF4E6;border-bottom:1.5px solid #37402F;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1.5px;color:#58803f">
@@ -725,6 +734,7 @@ input::placeholder{color:#9aa293}
                 <div style="display:flex;flex-direction:column;gap:4px;padding-top:8px;border-top:1.5px dashed rgba(55,64,47,.35)"><div style="display:flex;align-items:baseline;gap:8px;font-family:'Space Mono','Noto Sans KR',monospace;font-size:13px"><span>PRICE</span><span style="flex:1;border-bottom:1.5px dotted rgba(55,64,47,.4)"></span><sc-if value="{{ p.isDisc }}" hint-placeholder-val="{{ false }}"><s style="font-size:12px;color:#8a8f86">{{ p.origText }}</s></sc-if><strong style="font-size:15px;color:{{ p.priceColor }}">{{ p.priceText }}</strong></div><sc-if value="{{ p.isDisc }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-end;padding:2px 8px;border-radius:999px;background:#FBE6EC;color:#B8475F;font-size:11px;font-weight:700">PLUS 구독자 10% 할인</span></sc-if><sc-if value="{{ p.noDisc }}" hint-placeholder-val="{{ true }}"><span style="align-self:flex-end;font-size:11px;color:#6b7363">PLUS 구독자는 10% 할인</span></sc-if></div>
                 <button onClick="{{ p.add }}" style="margin-top:4px;padding:4px;border:none;border-radius:4px;background:#4E8C2A;cursor:pointer;box-shadow:3px 3px 0 #37402F" style-hover="background:#2F6B1F" style-active="transform:translate(2px,2px);box-shadow:1px 1px 0 #37402F"><span style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border:1.5px dashed rgba(255,251,245,.75);border-radius:2px;color:#FFFBF5;font-family:'Space Mono','Noto Sans KR',monospace;font-size:13px;font-weight:700;letter-spacing:1px"><span>+ 담기</span><span>→</span></span></button>
               </div>
+              </sc-if>
             </div>
           </sc-for>
         </div>
@@ -1483,6 +1493,8 @@ class Component extends DCLogic {
         toggleMenu: () => this.setState(s => ({ menu: !s.menu })),
         navCols: xs ? '44px minmax(0,1fr) auto' : 'minmax(0,1fr) auto minmax(0,1fr)', navAreas: xs ? '"burger logo side" "links links links"' : '"social logo side" "links links links"',
         socialDisp: xs ? 'none' : 'flex', sideFullDisp: xs ? 'none' : 'flex', sideLabelDisp: xs ? 'none' : 'inline', xsMenu: xs && !!this.state.menu,
+        tasteDisp: xs ? 'none' : 'flex', startAlign: xs ? 'center' : 'flex-start', startGap: xs ? '10px' : '14px', startPad: xs ? '10px 18px 10px 24px' : '16px 30px 16px 34px', startFs: xs ? '17px' : 'clamp(20px,2.2vw,24px)', startDot: xs ? '28px' : '36px', startArrow: xs ? '16px' : '20px', startShadow: xs ? '4px 4px 0 #2F6B1F' : '5px 5px 0 #2F6B1F',
+        shopCompact: xs, shopFull: !xs, shopCols: xs ? 'repeat(3,minmax(0,1fr))' : 'repeat(auto-fill,minmax(min(100%,220px),1fr))', shopGap: xs ? '12px 8px' : '20px', shopRad: xs ? '10px' : '16px', shopShadow: xs ? '3px 3px 0 #B5DB6A' : '8px 8px 0 #B5DB6A',
         latteDisp: xs ? 'none' : 'flex', startW: xs ? '100%' : 'auto', latteBoxW: xs ? '220px' : '320px', latteBoxH: xs ? '240px' : '360px', latteSize: xs ? '200px' : '300px',
         navGap: n ? '12px 12px' : '14px 16px', navPad: n ? '14px 16px 12px' : '18px clamp(16px,4vw,48px) 14px', linkGap: xs ? '0' : n ? '8px 22px' : 'clamp(24px,4.2vw,64px)' }; })(),
       isShop: (this.state.page || 'home') === 'shop', dotsDisplay: 'none',
@@ -1628,6 +1640,14 @@ class Component extends DCLogic {
   start() {
     const n = this.state.nick.trim();
     if (!n) { this.setState({ error: '닉네임 입력 후 이용 가능합니다' }); return; }
+    if (this._tearNext && this.state.loginOpen) {
+      this._tearNext = false;
+      this.setState({ tear: 1 });
+      requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ tear: 2 })));
+      setTimeout(() => { this.start(); setTimeout(() => this.setState({ tear: 0 }), 400); }, 800);
+      return;
+    }
+    this._tearNext = false;
     const key = 'mm_wish_' + n; let msg;
     try {
       const raw = localStorage.getItem(key);
@@ -2260,6 +2280,7 @@ class Component extends DCLogic {
   async startShoot() {
     if (this._shootRun) return;
     if (!(await this.startCam())) return;
+    if (!this._snd) { this._snd = new Audio('assets/sfx/shutter.mp3'); this._snd.preload = 'auto'; }
     this._shootRun = true; this.setBooth({ shots: [], result: '', running: true });
     const wait = ms => new Promise(r => setTimeout(r, ms)), fk = (this.state.booth || {}).frame || 'ticket';
     await wait(400);
@@ -2267,6 +2288,7 @@ class Component extends DCLogic {
       for (let n = 3; n > 0; n--) { if (!this._shootRun) return; this.setBooth({ count: n }); await wait(1000); }
       const v = this.vidRef.current; if (!v || !this._shootRun) return;
       const shot = this.cropTo(v, v.videoWidth || 640, v.videoHeight || 480, this.slotAspect(fk, i), true);
+      try { if (!this._snd) { this._snd = new Audio('assets/sfx/shutter.mp3'); this._snd.preload = 'auto'; } const a = this._snd.cloneNode(); a.volume = 0.8; a.currentTime = 0.03; a.play().catch(() => {}); } catch (e) {}
       this.setState(s => ({ booth: { ...s.booth, count: 0, flash: true, shots: [...(s.booth.shots || []), shot] } }));
       await wait(180); this.setBooth({ flash: false }); await wait(500);
     }
@@ -2310,7 +2332,7 @@ class Component extends DCLogic {
       isBooth: (this.state.page || 'home') === 'booth', boothPlus: plus, boothLocked: !plus, goPlusBooth: () => this.goMembershipNow(),
       boothFrames: Object.keys(this.FRAMES).map(k => ({ src: 'assets/booth/' + k + '.png', name: this.FRAMES[k].name, bd: k === fk ? '#B8475F' : 'transparent', op: k === fk ? 1 : .7, pick: () => { if (b.running) return; this.setBooth({ frame: k, shots: [], result: '' }); } })),
       boothDateText: F.time ? this.boothDate() : this.boothDate() + ' ' + this.boothTime(), boothTimeText: this.boothTime(), hasTimeCell: !!F.time, timeL: pct(F.time ? F.time[0] : 0), timeT: pct(F.time ? F.time[1] : 0), timeW: pct(F.time ? F.time[2] : 0), timeH: pct(F.time ? F.time[3] : 0), dateL: pct(dt[0]), dateT: pct(dt[1]), dateW: pct(dt[2]), dateH: pct(dt[3]), dateFg: dt[4], dateBg: dt[5] || 'transparent', dateRad: dt[6] ? '999px' : '0', dateShadow: dt[5] ? 'none' : '0 1px 2px rgba(0,0,0,.4)',
-      boothFrameSrc: 'assets/booth/' + fk + '.png', boothRatio: F.w + ' / ' + F.h, boothName: F.name,
+      boothFrameSrc: 'assets/booth/' + fk + '.png', boothRatio: F.w + ' / ' + F.h, boothPrevW: 'min(300px,78vw,calc((100svh - 150px) * ' + (F.w / F.h).toFixed(4) + '))', boothName: F.name,
       boothSlots: F.slots.map((r, i) => ({ l: pct(r[0]), t: pct(r[1]), w: pct(r[2]), h: pct(r[3]), src: shots[i] || '', has: !!shots[i] })),
       camDisp: b.cam && cur >= 0 ? 'block' : 'none', camL: pct(s[0]), camT: pct(s[1]), camW: pct(s[2]), camH: pct(s[3]), vidRef: this.vidRef, upRef: this.upRef,
       boothFilter: this.BFILT[fl], boothCount: b.count ? String(b.count) : '', boothCounting: !!b.count, boothFlash: b.flash ? 1 : 0,
@@ -2320,7 +2342,7 @@ class Component extends DCLogic {
       boothHasResult: !!b.result, boothResult: b.result || '', boothFile: 'moviematcha-' + fk + '.png', boothErr: b.err || '',
       boothStepIntro: !plus || !['pick', 'shoot', 'print'].includes(b.step), boothStepPick: plus && b.step === 'pick',
       boothStart: () => { this.setBooth({ step: 'pick' }); window.scrollTo(0, 0); }, boothToIntro: () => this.setBooth({ step: 'intro' }), boothStepShoot: b.step === 'shoot' && plus, boothStepPrint: b.step === 'print' && plus, boothDone: shots.length === 4 && !b.running,
-      boothNext: () => { this.setBooth({ step: 'shoot', shots: [], result: '', printed: false }); window.scrollTo(0, 0); },
+      boothNext: () => { this.setBooth({ step: 'shoot', shots: [], result: '', printed: false }); window.scrollTo(0, 0); setTimeout(() => { const el = document.getElementById('boothFrameBox'); if (el && (this.state.vw || 1200) < 900) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' }); }, 120); },
       boothBack: () => { this.stopCam(); this.setBooth({ step: 'pick', shots: [], result: '' }); },
       boothConfirm: async () => { await this.composeBooth(); this.setBooth({ step: 'print', printed: false }); window.scrollTo(0, 0); setTimeout(() => this.setBooth({ printed: true }), 80); },
       boothRestart: () => { this.stopCam(); this.setBooth({ step: 'pick', shots: [], result: '', printed: false }); window.scrollTo(0, 0); },
@@ -2368,7 +2390,15 @@ class Component extends DCLogic {
       nick: this.state.nick, error: this.state.error, toast: this.state.toast, user: this.state.user, noUser: !this.state.user,
       onNick: e => this.setState({ nick: e.target.value, error: '' }),
       onKey: e => { if (e.key === 'Enter') this.submit(); },
-      onStart: () => this.submit(),
+      onStart: () => { if (this.state.tear) return; this._tearNext = true; this.submit(); },
+      tearing: !!this.state.tear,
+      mainClip: this.state.tear ? 'inset(0 0 0 84px)' : 'none',
+      mainT: this.state.tear === 2 ? 'translateX(3px) rotate(1deg)' : 'none',
+      mainOp: 1,
+      mainTr: this.state.tear === 2 ? 'transform .2s ease' : 'none',
+      stubT: this.state.tear === 2 ? 'translate(-10px,140px) rotate(-24deg)' : 'none',
+      stubOp: this.state.tear === 2 ? 0 : 1,
+      stubTr: this.state.tear === 2 ? 'transform .7s cubic-bezier(.5,0,.8,.3) .05s,opacity .35s ease .4s' : 'none',
       loginOpen: !!this.state.loginOpen,
       blendHost: this._blendRef || (this._blendRef = el => {
         if (this._blendStop) { this._blendStop(); this._blendStop = null; }
