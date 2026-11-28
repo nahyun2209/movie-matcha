@@ -10,20 +10,30 @@
   var MATCHA = { a: '#5f8f3e', b: '#9cc25a' };
   var TOPPINGS = {
     romance: { a: '#ffb2c5', b: '#ffd3df' },
+    drama: { a: '#C98E64', b: '#E6C2A4' },
     action: { a: '#4E5138', b: '#3e2723' },
+    thriller: { a: '#34404F', b: '#5C6A7C' },
     comedy: { a: '#E5DCB1', b: '#f3ecc9' },
+    family: { a: '#F6C453', b: '#FBE1A0' },
+    adventure: { a: '#EE8E4A', b: '#F7BE92' },
+    scifi: { a: '#6FB8D6', b: '#B6DDEC' },
+    horror: { a: '#8E2C3A', b: '#5A1A24' },
+    music: { a: '#6FC1A0', b: '#B5E0CD' },
+    mystery: { a: '#5E4B8B', b: '#8C78B8' },
     other: { a: '#B9A0DC', b: '#8C6BBE' }
   };
-  var IDS = { 10749: 'romance', 18: 'romance', 28: 'action', 53: 'action', 80: 'action', 35: 'comedy', 10751: 'comedy' };
-  var NAMES = [[/로맨스|멜로|romance/i, 'romance'], [/액션|스릴러|범죄|action|thriller/i, 'action'], [/코미디|가족|comedy|family/i, 'comedy']];
-  function pick(g) {
-    var list = Array.isArray(g) ? g : [g];
-    for (var i = 0; i < list.length; i++) {
-      var v = list[i];
-      if (typeof v === 'number' && IDS[v]) return IDS[v];
-      if (typeof v === 'string') for (var j = 0; j < NAMES.length; j++) if (NAMES[j][0].test(v)) return NAMES[j][1];
-    }
+  var IDS = { 10749: 'romance', 18: 'drama', 28: 'action', 53: 'thriller', 80: 'thriller', 35: 'comedy', 10751: 'family', 16: 'family', 12: 'adventure', 878: 'scifi', 27: 'horror', 10402: 'music', 9648: 'mystery', 14: 'other' };
+  var NAMES = [[/로맨스|멜로|romance/i, 'romance'], [/드라마|drama/i, 'drama'], [/액션|action/i, 'action'], [/스릴러|범죄|thriller|crime/i, 'thriller'], [/코미디|comedy/i, 'comedy'], [/가족|애니|family|animation/i, 'family'], [/모험|adventure/i, 'adventure'], [/SF|과학|sci/i, 'scifi'], [/공포|호러|horror/i, 'horror'], [/음악|뮤지컬|music/i, 'music'], [/미스터리|mystery/i, 'mystery']];
+  function pick1(v) {
+    if (typeof v === 'number' && IDS[v]) return IDS[v];
+    if (typeof v === 'string') for (var j = 0; j < NAMES.length; j++) if (NAMES[j][0].test(v)) return NAMES[j][1];
     return 'other';
+  }
+  function pick(g) {
+    var list = Array.isArray(g) ? g : [g], cnt = {}, order = [], best = 'other', bn = 0;
+    for (var i = 0; i < list.length; i++) { var k = pick1(list[i]); if (!cnt[k]) { cnt[k] = 0; order.push(k); } cnt[k]++; }
+    for (var o = 0; o < order.length; o++) if (cnt[order[o]] > bn) { bn = cnt[order[o]]; best = order[o]; }
+    return best;
   }
   var W = 120, H = 180, BASE = 16, SKY = 130, LIQ = H - BASE;
   var css = '@keyframes mbBob{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-3px) rotate(calc(var(--r) + 4deg))}}' +
@@ -103,25 +113,27 @@
     var layer = node('<div style="position:absolute;left:0;right:0;bottom:calc(' + from + '% - ' + BL + 'px);height:0;background:linear-gradient(to top,' + col.a + '00 0,' + col.a + '55 ' + (BL * .45) + 'px,' + col.a + 'cc ' + (BL * .8) + 'px,' + col.a + ' ' + BL + 'px,' + col.a + ' calc(100% - 10px),' + col.b + ' 100%)"></div>');
     layers.appendChild(layer);
     var fin = (px(to - from) + BL) + 'px';
-    layer.animate([{ height: BL + 'px', opacity: 0 }, { height: BL + 'px', opacity: 0, offset: .13 }, { height: (BL + 4) + 'px', opacity: 1, offset: .2 }, { height: fin, opacity: 1, offset: .82, easing: rise }, { height: fin, opacity: 1 }], { duration: D, easing: 'linear', fill: 'forwards' });
+    layer.animate([{ height: BL + 'px', opacity: 0 }, { height: BL + 'px', opacity: 0, offset: .24 }, { height: (BL + 4) + 'px', opacity: 1, offset: .3 }, { height: fin, opacity: 1, offset: .82, easing: rise }, { height: fin, opacity: 1 }], { duration: D, easing: 'linear', fill: 'forwards' });
     var mix = node('<span style="position:absolute;left:0;right:0;bottom:calc(' + from + '% - 46px);height:46px;background:linear-gradient(to top,' + col.a + '00,' + col.a + '33);opacity:0"></span>');
     layers.insertBefore(mix, layer);
-    mix.animate([{ opacity: 0 }, { opacity: 0, offset: .3 }, { opacity: 1 }], { duration: D * 1.4, fill: 'forwards' });
-    surf.animate([{ bottom: from + '%' }, { bottom: from + '%', offset: .13 }, { bottom: (from + 1) + '%', offset: .2 }, { bottom: to + '%', offset: .82, easing: rise }, { bottom: to + '%' }], { duration: D, easing: 'linear', fill: 'forwards' });
-    setTimeout(function () { men.style.background = col.b; }, D * .3);
+    mix.animate([{ opacity: 0 }, { opacity: 0, offset: .36 }, { opacity: 1 }], { duration: D * 1.4, fill: 'forwards' });
+    surf.animate([{ bottom: from + '%' }, { bottom: from + '%', offset: .24 }, { bottom: (from + 1) + '%', offset: .3 }, { bottom: to + '%', offset: .82, easing: rise }, { bottom: to + '%' }], { duration: D, easing: 'linear', fill: 'forwards' });
+    setTimeout(function () { men.style.background = col.b; }, D * .36);
 
     var pitcher = buildBeaker(col, side); wrap.appendChild(pitcher);
     var bk = pitcher.querySelector('[data-bk]');
     bk.animate([
       { opacity: 0, transform: 'translate(36px,-14px) rotate(0deg)' },
-      { opacity: 1, transform: 'translate(0,0) rotate(-48deg)', offset: .12 },
+      { opacity: 1, transform: 'translate(0,0) rotate(-18deg)', offset: .12 },
+      { opacity: 1, transform: 'translate(0,0) rotate(-50deg)', offset: .2 },
       { opacity: 1, transform: 'translate(-2px,2px) rotate(-70deg)', offset: .78 },
       { opacity: 1, transform: 'translate(6px,-6px) rotate(-12deg)', offset: .9 },
       { opacity: 0, transform: 'translate(36px,-14px) rotate(0deg)' }
     ], { duration: D, easing: 'ease-in-out', fill: 'forwards' });
     pitcher.querySelector('[data-bl]').animate([
       { transform: 'rotate(0deg)', top: '30%' },
-      { transform: 'rotate(48deg)', top: '24%', offset: .12 },
+      { transform: 'rotate(18deg)', top: '26%', offset: .12 },
+      { transform: 'rotate(50deg)', top: '26%', offset: .2 },
       { transform: 'rotate(70deg)', top: '62%', offset: .78 },
       { transform: 'rotate(12deg)', top: '82%', offset: .9 },
       { transform: 'rotate(0deg)', top: '84%' }
@@ -147,7 +159,7 @@
       function frame(now) {
         var p = (now - t0) / D;
         var surfY = SKY + (H - BASE) - parseFloat(getComputedStyle(surf).bottom || 0);
-        var head = clamp((p - .1) / .08), tail = clamp((p - .78) / .1);
+        var head = clamp((p - .21) / .08), tail = clamp((p - .78) / .1);
         ripple.style.bottom = (H - surfY + SKY) + 'px';
         ripple.style.opacity = head >= 1 && tail <= 0 ? 1 : 0;
         if (head > tail) {
@@ -178,7 +190,7 @@
     opts = opts || {};
     var D = opts.phaseMs || 3300, names = opts.names || [];
     ensureStyle();
-    var top = TOPPINGS[pick(genre)];
+    var top = opts.secondGenre != null ? TOPPINGS[pick(opts.secondGenre)] : TOPPINGS[pick(genre)];
     var first = opts.firstGenre != null ? TOPPINGS[pick(opts.firstGenre)] : MATCHA;
     var labels = opts.labels || [];
     var l1 = labels[0] || (names[0] ? names[0] + '님의 취향을 붓는 중' : '취향을 붓는 중');

@@ -103,9 +103,9 @@ input::placeholder{color:#9aa293}
         <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#B8475F">{{ error }}</span></sc-if>
       </div>
       <button onClick="{{ onStart }}" style="position:relative;width:100%;max-width:340px;height:52px;margin-top:4px;padding:0;border:none;background:none;cursor:pointer;filter:drop-shadow(1.5px 0 0 #37402F) drop-shadow(-1.5px 0 0 #37402F) drop-shadow(0 1.5px 0 #37402F) drop-shadow(0 -1.5px 0 #37402F) drop-shadow(3px 3px 0 #37402F);transition:transform .12s" style-active="transform:translate(2px,2px)">
-        <sc-if value="{{ tearing }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position:absolute;inset:0;clip-path:inset(0 calc(100% - 84px) 0 0);transform:{{ stubT }};opacity:{{ stubOp }};transform-origin:84px 0;transition:{{ stubTr }}"><span style="position:absolute;inset:0;border-radius:6px;background:#F4A9BC;-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000 100%) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000 100%) right/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000 100%) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000 100%) right/51% 100% no-repeat;display:flex;align-items:center;padding:0 26px;color:#37402F"><span style="width:58px;text-align:left;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:11px;letter-spacing:1px">No.{{ receiptNo }}</span></span></span></sc-if>
+        <sc-if value="{{ tearing }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position:absolute;inset:0;clip-path:inset(0 0 0 calc(100% - 64px));transform:{{ stubT }};opacity:{{ stubOp }};transform-origin:calc(100% - 64px) 0;transition:{{ stubTr }}"><span style="position:absolute;inset:0;border-radius:6px;background:#F4A9BC;-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000 100%) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000 100%) right/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000 100%) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000 100%) right/51% 100% no-repeat;display:flex;align-items:center;justify-content:flex-end;padding:0 26px;color:#37402F"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:18px">→</span></span></span></sc-if>
         <span style="position:absolute;inset:0;border-radius:6px;background:#F4A9BC;-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000 100%) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000 100%) right/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000 100%) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000 100%) right/51% 100% no-repeat;display:flex;align-items:center;justify-content:space-between;padding:0 26px;color:#37402F;clip-path:{{ mainClip }};transform:{{ mainT }};opacity:{{ mainOp }};transform-origin:100% 0;transition:{{ mainTr }}">
-          <span aria-hidden="true" style="position:absolute;left:84px;top:8px;bottom:8px;border-left:1.5px dashed rgba(55,64,47,.5)"></span>
+          <span aria-hidden="true" style="position:absolute;right:64px;top:8px;bottom:8px;border-left:1.5px dashed rgba(55,64,47,.5)"></span>
           <span style="width:58px;text-align:left;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:11px;letter-spacing:1px">No.{{ receiptNo }}</span>
           <span style="flex:1;text-align:center;font-family:'Bricolage Grotesque','Noto Sans KR',sans-serif;font-weight:800;font-size:18px;letter-spacing:1.5px">{{ startLabel }}</span>
           <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:18px">→</span>
@@ -1383,13 +1383,13 @@ class Component extends DCLogic {
   monthlyOn() { return this.monthlyFor(this.state.authed ? this.state.user : ''); }
   goMembershipNow() { this.setState({ page: 'about' }); setTimeout(() => { const el = document.getElementById('membership'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 20, behavior: 'smooth' }); }, 80); }
   shopItems = [
-    { id: 'MM-01', en: 'Matcha Cup Clicker', cat: 'mm', tag: 'MOVIE MATCHA', name: '무비 맛차 컵 클리커', desc: '하트 라떼아트가 올라간 말차라떼 컵 클리커 키링', price: 9900, opts: null, img: 'assets/shop/clicker.png' },
-    { id: 'MM-02', en: 'Latte Cushion', cat: 'mm', tag: 'MOVIE MATCHA', name: '말차라떼 쿠션', desc: '소파에서 영화 볼 때 안고 보는 라떼 컵 쿠션', price: 24900, opts: null, img: 'assets/shop/cushion.png' },
-    { id: 'MM-03', en: 'Matcha Glass', cat: 'mm', tag: 'MOVIE MATCHA', name: '무비 맛차 유리컵', desc: 'Movie Matcha 로고를 새긴 투명 유리컵', price: 14900, opts: null, img: 'assets/shop/glass.png' },
-    { id: 'MM-04', en: 'Matcha Powder', cat: 'mm', tag: 'MOVIE MATCHA', name: '무비 맛차 말차가루', desc: '집에서 영화 볼 때 타 마시는 말차라떼용 가루', price: 12900, opts: [['50g', 0], ['100g', 9000]], img: 'assets/shop/matcha-powder.png' },
-    { id: 'MM-05', en: 'Microwave Popcorn', cat: 'mm', tag: 'MOVIE MATCHA', name: '무비 맛차 전자레인지 팝콘', desc: '전자레인지에 2~3분 돌려 먹는 영화관 팝콘', price: 3900, opts: [['1봉', 0], ['3봉 세트', 6900]], img: 'assets/shop/popcorn.png' },
-    { id: 'PO-01', en: 'Original Movie Poster', cat: 'poster', tag: 'POSTER', name: '오리지널 영화 포스터', desc: '두꺼운 무광지에 인쇄한 영화 포스터', price: 15000, opts: [['A3', 0], ['A2', 7000]], movies: ['탑건','어 굿 이어','나폴레옹'], imgs: ['assets/shop/poster-1.png', 'assets/shop/poster-2.png', 'assets/shop/poster-3.png'] },
-    { id: 'TS-01', en: 'Poster T-shirt', cat: 'tee', tag: 'T-SHIRT', name: '영화 포스터 티셔츠', desc: '포스터 그림을 앞면에 프린트한 반팔 티셔츠', price: 29000, opts: [['S', 0], ['M', 0], ['L', 0], ['XL', 0]], movies: ['노팅 힐','클루리스','맘마미아!','원스'], imgs: ['assets/shop/tee-1.png', 'assets/shop/tee-2.png', 'assets/shop/tee-3.png', 'assets/shop/tee-4.png'] }
+    { id: 'MM-01', en: 'Matcha Cup Clicker', cat: 'mm', tag: 'MOVIE MATCHA', name: '무비 맛차 컵 클리커', desc: '하트 라떼아트가 올라간 말차라떼 컵 클리커 키링', price: 9900, opts: null, img: 'assets/shop/clicker.webp' },
+    { id: 'MM-02', en: 'Latte Cushion', cat: 'mm', tag: 'MOVIE MATCHA', name: '말차라떼 쿠션', desc: '소파에서 영화 볼 때 안고 보는 라떼 컵 쿠션', price: 24900, opts: null, img: 'assets/shop/cushion.webp' },
+    { id: 'MM-03', en: 'Matcha Glass', cat: 'mm', tag: 'MOVIE MATCHA', name: '무비 맛차 유리컵', desc: 'Movie Matcha 로고를 새긴 투명 유리컵', price: 14900, opts: null, img: 'assets/shop/glass.webp' },
+    { id: 'MM-04', en: 'Matcha Powder', cat: 'mm', tag: 'MOVIE MATCHA', name: '무비 맛차 말차가루', desc: '집에서 영화 볼 때 타 마시는 말차라떼용 가루', price: 12900, opts: [['50g', 0], ['100g', 9000]], img: 'assets/shop/matcha-powder.webp' },
+    { id: 'MM-05', en: 'Microwave Popcorn', cat: 'mm', tag: 'MOVIE MATCHA', name: '무비 맛차 전자레인지 팝콘', desc: '전자레인지에 2~3분 돌려 먹는 영화관 팝콘', price: 3900, opts: [['1봉', 0], ['3봉 세트', 6900]], img: 'assets/shop/popcorn.webp' },
+    { id: 'PO-01', en: 'Original Movie Poster', cat: 'poster', tag: 'POSTER', name: '오리지널 영화 포스터', desc: '두꺼운 무광지에 인쇄한 영화 포스터', price: 15000, opts: [['A3', 0], ['A2', 7000]], movies: ['탑건','어 굿 이어','나폴레옹'], imgs: ['assets/shop/poster-1.webp', 'assets/shop/poster-2.webp', 'assets/shop/poster-3.webp'] },
+    { id: 'TS-01', en: 'Poster T-shirt', cat: 'tee', tag: 'T-SHIRT', name: '영화 포스터 티셔츠', desc: '포스터 그림을 앞면에 프린트한 반팔 티셔츠', price: 29000, opts: [['S', 0], ['M', 0], ['L', 0], ['XL', 0]], movies: ['노팅 힐','클루리스','맘마미아!','원스'], imgs: ['assets/shop/tee-1.webp', 'assets/shop/tee-2.webp', 'assets/shop/tee-3.webp', 'assets/shop/tee-4.webp'] }
   ];
   won(n) { return n.toLocaleString('ko-KR') + '원'; }
   pv(base) { const on = this.monthlyOn(), d = on ? Math.round(base * 0.1 / 10) * 10 : 0; return { priceText: this.won(base - d), origText: this.won(base), isDisc: on, noDisc: !on, priceColor: on ? '#B8475F' : '#37402F' }; }
@@ -1640,14 +1640,7 @@ class Component extends DCLogic {
   start() {
     const n = this.state.nick.trim();
     if (!n) { this.setState({ error: '닉네임 입력 후 이용 가능합니다' }); return; }
-    if (this._tearNext && this.state.loginOpen) {
-      this._tearNext = false;
-      this.setState({ tear: 1 });
-      requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ tear: 2 })));
-      setTimeout(() => { this.start(); setTimeout(() => this.setState({ tear: 0 }), 400); }, 800);
-      return;
-    }
-    this._tearNext = false;
+
     const key = 'mm_wish_' + n; let msg;
     try {
       const raw = localStorage.getItem(key);
@@ -1717,7 +1710,7 @@ class Component extends DCLogic {
     this.setState({ loading: true, res: null });
     const couple = f.mode === 'couple';
     const target = couple ? f.today : this.MOODS[f.mood].g;
-    const blend = window.MatchaBlend ? window.MatchaBlend.play(target, { names: couple ? [this.nameOf('A'), this.nameOf('B')] : [this.nameOf('A')], firstGenre: (f.like && f.like.A && f.like.A.length) ? f.like.A : undefined }).catch(() => {}) : Promise.resolve();
+    const blend = window.MatchaBlend ? window.MatchaBlend.play(target, { names: couple ? [this.nameOf('A'), this.nameOf('B')] : [this.nameOf('A')], firstGenre: (f.like && f.like.A && f.like.A.length) ? f.like.A : undefined, secondGenre: (couple && f.like && f.like.B && f.like.B.length) ? f.like.B : undefined }).catch(() => {}) : Promise.resolve();
     const seeds = couple ? [...f.movies.A.map(m => ({ ...m, who: 'A' })), ...f.movies.B.map(m => ({ ...m, who: 'B' }))] : f.movies.A.map(m => ({ ...m, who: 'A' }));
     const cand = new Map();
     const add = (m, s) => {
@@ -2305,7 +2298,7 @@ class Component extends DCLogic {
     const b = this.state.booth || {}, fk = b.frame || 'ticket', F = this.FRAMES[fk], shots = b.shots || [];
     if (shots.length < 4) return;
     const load = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
-    const fr = await load('assets/booth/' + fk + '.png'), S = 3, W = F.w * S, H = F.h * S;
+    const fr = await load('assets/booth/' + fk + '.webp'), S = 3, W = F.w * S, H = F.h * S;
     const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
     x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
     x.filter = this.BFILT[b.filter || 'none'];
@@ -2330,9 +2323,9 @@ class Component extends DCLogic {
     const fl = b.filter || 'none';
     return {
       isBooth: (this.state.page || 'home') === 'booth', boothPlus: plus, boothLocked: !plus, goPlusBooth: () => this.goMembershipNow(),
-      boothFrames: Object.keys(this.FRAMES).map(k => ({ src: 'assets/booth/' + k + '.png', name: this.FRAMES[k].name, bd: k === fk ? '#B8475F' : 'transparent', op: k === fk ? 1 : .7, pick: () => { if (b.running) return; this.setBooth({ frame: k, shots: [], result: '' }); } })),
+      boothFrames: Object.keys(this.FRAMES).map(k => ({ src: 'assets/booth/' + k + '.webp', name: this.FRAMES[k].name, bd: k === fk ? '#B8475F' : 'transparent', op: k === fk ? 1 : .7, pick: () => { if (b.running) return; this.setBooth({ frame: k, shots: [], result: '' }); } })),
       boothDateText: F.time ? this.boothDate() : this.boothDate() + ' ' + this.boothTime(), boothTimeText: this.boothTime(), hasTimeCell: !!F.time, timeL: pct(F.time ? F.time[0] : 0), timeT: pct(F.time ? F.time[1] : 0), timeW: pct(F.time ? F.time[2] : 0), timeH: pct(F.time ? F.time[3] : 0), dateL: pct(dt[0]), dateT: pct(dt[1]), dateW: pct(dt[2]), dateH: pct(dt[3]), dateFg: dt[4], dateBg: dt[5] || 'transparent', dateRad: dt[6] ? '999px' : '0', dateShadow: dt[5] ? 'none' : '0 1px 2px rgba(0,0,0,.4)',
-      boothFrameSrc: 'assets/booth/' + fk + '.png', boothRatio: F.w + ' / ' + F.h, boothPrevW: 'min(300px,78vw,calc((100svh - 150px) * ' + (F.w / F.h).toFixed(4) + '))', boothName: F.name,
+      boothFrameSrc: 'assets/booth/' + fk + '.webp', boothRatio: F.w + ' / ' + F.h, boothPrevW: 'min(300px,78vw,calc((100svh - 150px) * ' + (F.w / F.h).toFixed(4) + '))', boothName: F.name,
       boothSlots: F.slots.map((r, i) => ({ l: pct(r[0]), t: pct(r[1]), w: pct(r[2]), h: pct(r[3]), src: shots[i] || '', has: !!shots[i] })),
       camDisp: b.cam && cur >= 0 ? 'block' : 'none', camL: pct(s[0]), camT: pct(s[1]), camW: pct(s[2]), camH: pct(s[3]), vidRef: this.vidRef, upRef: this.upRef,
       boothFilter: this.BFILT[fl], boothCount: b.count ? String(b.count) : '', boothCounting: !!b.count, boothFlash: b.flash ? 1 : 0,
@@ -2390,13 +2383,20 @@ class Component extends DCLogic {
       nick: this.state.nick, error: this.state.error, toast: this.state.toast, user: this.state.user, noUser: !this.state.user,
       onNick: e => this.setState({ nick: e.target.value, error: '' }),
       onKey: e => { if (e.key === 'Enter') this.submit(); },
-      onStart: () => { if (this.state.tear) return; this._tearNext = true; this.submit(); },
+      onStart: () => {
+        if (this.state.tear) return;
+        const filled = this.state.authed || ((this.state.loginId || '').trim() && (this.state.loginPw || '') && (this.state.authMode !== 'signup' || (this.state.nick || '').trim()));
+        if (!filled) { this.submit(); return; }
+        this.setState({ tear: 1 });
+        requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ tear: 2 })));
+        setTimeout(async () => { try { await this.submit(); } finally { setTimeout(() => this.setState({ tear: 0 }), 300); } }, 800);
+      },
       tearing: !!this.state.tear,
-      mainClip: this.state.tear ? 'inset(0 0 0 84px)' : 'none',
-      mainT: this.state.tear === 2 ? 'translateX(3px) rotate(1deg)' : 'none',
+      mainClip: this.state.tear ? 'inset(0 64px 0 0)' : 'none',
+      mainT: this.state.tear === 2 ? 'translateX(-3px) rotate(-1deg)' : 'none',
       mainOp: 1,
       mainTr: this.state.tear === 2 ? 'transform .2s ease' : 'none',
-      stubT: this.state.tear === 2 ? 'translate(-10px,140px) rotate(-24deg)' : 'none',
+      stubT: this.state.tear === 2 ? 'translate(10px,140px) rotate(24deg)' : 'none',
       stubOp: this.state.tear === 2 ? 0 : 1,
       stubTr: this.state.tear === 2 ? 'transform .7s cubic-bezier(.5,0,.8,.3) .05s,opacity .35s ease .4s' : 'none',
       loginOpen: !!this.state.loginOpen,
