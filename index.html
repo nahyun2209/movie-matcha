@@ -309,8 +309,19 @@ input::placeholder{color:#9aa293}
         <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(34px,5vw,60px);line-height:1;letter-spacing:-.02em;color:#4E8C2A">PHOTO BOOTH</h1>
         <p style="margin:0;max-width:460px;font-size:14px;line-height:1.7;color:#37402F;text-wrap:pretty">좋아하는 영화 프레임을 고르고 둘이 네컷을 찍어요. 3초 카운트 뒤 4장을 자동으로 찍어요.</p>
       </div>
-      <sc-if value="{{ boothStepPick }}" hint-placeholder-val="{{ true }}">
-      <span style="align-self:center;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;font-weight:700;color:#B8475F">STEP 1 · 프레임 고르기</span>
+      <sc-if value="{{ boothStepIntro }}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.6vw,16px);max-width:680px;width:100%;margin:0 auto">
+        <sc-for list="{{ boothFrames }}" as="f" hint-placeholder-count="5">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px;border-radius:12px;background:#fff"><img src="{{ f.src }}" alt="" style="display:block;width:100%;aspect-ratio:1/2.6;object-fit:cover;object-position:top;border-radius:6px"><span style="font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1px;color:#37402F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">{{ f.name }}</span></div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ boothPlus }}" hint-placeholder-val="{{ false }}"><button onClick="{{ boothStart }}" style="align-self:center;min-width:220px;min-height:52px;padding:0 28px;border:none;border-radius:12px;background:#B8475F;color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:16px;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 #37402F" style-hover="background:#a23d53">네컷 찍기</button></sc-if>
+      <sc-if value="{{ boothLocked }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:32px 20px;background:#FBE6EC;border:1.5px solid #37402F;border-radius:16px;text-align:center;max-width:560px;width:100%;margin:0 auto"><span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;font-weight:700;color:#B8475F">PLUS ONLY</span><strong style="font-size:17px;line-height:1.5">영화 네컷은 PLUS 회원만 찍을 수 있어요</strong><span style="font-size:13px">오늘 한 잔(990원)으로도 오늘 하루 찍을 수 있어요.</span><button onClick="{{ goPlusBooth }}" style="padding:12px 24px;border:none;border-radius:12px;background:#B8475F;color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:700;cursor:pointer">PLUS 알아보기</button></div>
+      </sc-if>
+      </sc-if>
+      <sc-if value="{{ boothStepPick }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><button onClick="{{ boothToIntro }}" style="min-height:36px;border:none;background:none;padding:4px 0;font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#37402F;cursor:pointer;text-decoration:underline;text-underline-offset:3px">← 처음으로</button><span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;font-weight:700;color:#B8475F">STEP 1 · 프레임 고르기</span></div>
       <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.6vw,16px);max-width:680px;width:100%;margin:0 auto">
         <sc-for list="{{ boothFrames }}" as="f" hint-placeholder-count="4">
           <button onClick="{{ f.pick }}" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px;border:2px solid {{ f.bd }};border-radius:12px;background:#fff;cursor:pointer;opacity:{{ f.op }}"><img src="{{ f.src }}" alt="" style="display:block;width:100%;aspect-ratio:1/2.6;object-fit:cover;object-position:top;border-radius:6px"><span style="font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1px;color:#37402F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">{{ f.name }}</span></button>
@@ -2307,7 +2318,8 @@ class Component extends DCLogic {
       boothIdle: !b.running, boothRunning: !!b.running, startShoot: () => this.startShoot(), openUpload: () => this.upRef.current && this.upRef.current.click(), onBoothUpload: e => this.onBoothUpload(e),
       boothRetake: () => this.setBooth({ shots: [], result: '' }), boothShotLabel: b.running ? `${Math.min(shots.length + 1, 4)} / 4 촬영 중` : '',
       boothHasResult: !!b.result, boothResult: b.result || '', boothFile: 'moviematcha-' + fk + '.png', boothErr: b.err || '',
-      boothStepPick: (b.step || 'pick') === 'pick', boothStepShoot: b.step === 'shoot' && plus, boothStepPrint: b.step === 'print' && plus, boothDone: shots.length === 4 && !b.running,
+      boothStepIntro: !plus || (b.step || 'intro') === 'intro', boothStepPick: plus && b.step === 'pick',
+      boothStart: () => { this.setBooth({ step: 'pick' }); window.scrollTo(0, 0); }, boothToIntro: () => this.setBooth({ step: 'intro' }), boothStepShoot: b.step === 'shoot' && plus, boothStepPrint: b.step === 'print' && plus, boothDone: shots.length === 4 && !b.running,
       boothNext: () => { this.setBooth({ step: 'shoot', shots: [], result: '', printed: false }); window.scrollTo(0, 0); },
       boothBack: () => { this.stopCam(); this.setBooth({ step: 'pick', shots: [], result: '' }); },
       boothConfirm: async () => { await this.composeBooth(); this.setBooth({ step: 'print', printed: false }); window.scrollTo(0, 0); setTimeout(() => this.setBooth({ printed: true }), 80); },
