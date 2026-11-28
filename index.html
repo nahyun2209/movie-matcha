@@ -142,7 +142,7 @@ input::placeholder{color:#9aa293}
   <section style="position:relative;background:#FFFDF8;padding:clamp(10px,2vw,20px) clamp(10px,2vw,20px) 0">
     <div style="position:relative;max-width:1160px;margin:0 auto;padding:clamp(16px,3vw,32px) clamp(8px,3vw,32px) clamp(16px,3vw,28px);overflow:hidden">
       <div style="position:relative;z-index:2;display:flex;flex-direction:column;gap:clamp(12px,2vw,20px)">
-        <div style="position:relative;display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,1.4vw,20px);flex-wrap:nowrap;padding-bottom:clamp(4px,1vw,10px)">
+        <div style="position:relative;display:flex;align-items:flex-end;justify-content:{{ heroTitleJustify }};gap:clamp(8px,1.4vw,20px);flex-wrap:nowrap;padding-bottom:clamp(4px,1vw,10px)">
           <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(56px,12.5vw,210px);line-height:.82;letter-spacing:-.04em;color:#4E8C2A;white-space:nowrap;min-width:0"><span style="font-size:.42em;letter-spacing:-.01em;color:#37402F;vertical-align:.95em;margin-right:.12em">MOVIE</span>MATCH<span style="font-size:.62em;letter-spacing:0">A</span></h1>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(28px,5vw,56px);align-items:center">
@@ -161,8 +161,8 @@ input::placeholder{color:#9aa293}
     </div>
   </section>
 
-  <div aria-hidden="true" style="height:28px;border-top:clamp(24px,4vw,40px) solid #FFFDF8;box-sizing:content-box;background-color:#FFFDF8;background-image:radial-gradient(62% 100% at 50% 100%,#EEF4E6 98%,transparent 100%);background-size:clamp(64px,7vw,84px) 28px;background-repeat:repeat-x;background-position:0 100%"></div>
-  <section style="position:relative;z-index:2;background:#EEF4E6;padding:clamp(36px,6vw,60px) clamp(16px,4vw,20px) clamp(44px,7vw,72px);display:flex;justify-content:center;overflow:hidden">
+  <div aria-hidden="true" style="display:{{ mintDisp }};height:28px;border-top:clamp(24px,4vw,40px) solid #FFFDF8;box-sizing:content-box;background-color:#FFFDF8;background-image:radial-gradient(62% 100% at 50% 100%,#EEF4E6 98%,transparent 100%);background-size:clamp(64px,7vw,84px) 28px;background-repeat:repeat-x;background-position:0 100%"></div>
+  <section style="position:relative;z-index:2;background:#EEF4E6;padding:clamp(36px,6vw,60px) clamp(16px,4vw,20px) clamp(44px,7vw,72px);display:{{ mintDisp }};justify-content:center;overflow:hidden">
     <img src="assets/popcorn/p1.png" alt="" aria-hidden="true" style="position:absolute;width:clamp(44px,6vw,72px);left:clamp(8px,6vw,90px);top:22%;transform:rotate(-12deg);pointer-events:none">
     <img src="assets/popcorn/p5.png" alt="" aria-hidden="true" style="position:absolute;width:clamp(36px,4.6vw,56px);right:clamp(10px,7vw,110px);top:16%;transform:rotate(10deg);pointer-events:none">
     <img src="assets/popcorn/p9.png" alt="" aria-hidden="true" style="position:absolute;width:clamp(30px,4vw,48px);right:clamp(40px,14vw,220px);bottom:14%;transform:rotate(-6deg);pointer-events:none">
@@ -954,9 +954,9 @@ input::placeholder{color:#9aa293}
                   <div style="position:absolute;inset:0;border-radius:50%;background:#FFFBF5;border:1.5px solid #37402F;box-shadow:10px 12px 0 #A9C78A"></div>
                   <div style="position:absolute;inset:9%;border-radius:50%;border:1.5px dashed rgba(55,64,47,.3)"></div>
                   <div style="position:absolute;left:83.5%;top:43%;width:11%;height:14%;border-radius:0 999px 999px 0;background:#FFFBF5;border:1.5px solid #37402F;box-shadow:4px 4px 0 rgba(55,64,47,.12)"><span style="position:absolute;left:18%;top:28%;bottom:28%;right:30%;border-radius:0 999px 999px 0;border:1.5px solid #37402F;border-left:none;background:#F3EBDD"></span></div>
-                  <div style="position:absolute;left:15%;top:15%;width:70%;aspect-ratio:1;border-radius:50%;padding:4.5%;background:#FFFBF5;border:1.5px solid #37402F;box-shadow:6px 7px 0 rgba(55,64,47,.12)">
-                    <div style="width:100%;height:100%;border-radius:50%;padding:4%;background:#6a984e;border:1.5px solid #37402F">
-                      <div style="width:100%;height:100%;border-radius:50%;padding:3%;background:radial-gradient(circle,#F3EBDD 0 70%,#E6D7BF 100%)">
+                  <div style="position:absolute;inset:15%;box-sizing:border-box;border-radius:50%;padding:4.5%;background:#FFFBF5;border:1.5px solid #37402F;box-shadow:6px 7px 0 rgba(55,64,47,.12)">
+                    <div style="box-sizing:border-box;width:100%;height:100%;border-radius:50%;padding:4%;background:#6a984e;border:1.5px solid #37402F">
+                      <div style="box-sizing:border-box;width:100%;height:100%;border-radius:50%;padding:3%;background:radial-gradient(circle,#F3EBDD 0 70%,#E6D7BF 100%)">
                         <div style="width:100%;height:100%;border-radius:50%;background-color:#37402F;background-image:{{ top.posterBg }};background-size:cover;background-position:center 20%;box-shadow:0 0 0 2px rgba(255,251,245,.7),inset 0 0 18px rgba(243,235,221,.55)"></div>
                       </div>
                     </div>
@@ -1000,7 +1000,8 @@ input::placeholder{color:#9aa293}
                 </div>
                 <span style="font-size:12px;color:#6b7363">{{ top.meta }} · {{ top.pctSub }}</span>
                 <span style="font-size:12px;line-height:1.5;background:#6a984e;color:#fff;padding:5px 11px;border-radius:8px;max-width:420px">{{ top.reason }}</span>
-                <button onClick="{{ top.toggleExp }}" style="max-width:480px;border:none;background:none;padding:0;cursor:pointer;font-family:'Noto Sans KR',sans-serif;font-size:13px;line-height:1.75;color:#37402F;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:{{ top.clamp }};overflow:hidden;margin-top:4px">{{ top.overview }}</button>
+                <div style="max-width:480px;font-family:'Noto Sans KR',sans-serif;font-size:13px;line-height:1.75;color:#37402F;overflow:hidden;max-height:{{ top.ovMaxTop }};margin-top:4px">{{ top.overview }}</div>
+                <button onClick="{{ top.toggleExp }}" style="border:none;background:none;padding:0;cursor:pointer;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:700;color:#58803f;text-decoration:underline;text-underline-offset:3px">{{ top.expLabel }}</button>
                 <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px"><button onClick="{{ top.plan }}" style="padding:9px 18px;border:none;border-radius:999px;background:#B8475F;color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:#a23d53">오늘 볼 영화로 담기</button><button onClick="{{ top.toggleOtt }}" style="padding:9px 18px;border:1.5px solid #37402F;border-radius:999px;background:#FFFBF5;color:#37402F;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:#EEF4E6">{{ top.ottBtn }}</button></div>
                 <sc-if value="{{ top.ottOpen }}" hint-placeholder-val="{{ false }}">
                   <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:520px">
@@ -1039,23 +1040,24 @@ input::placeholder{color:#9aa293}
             </sc-if>
             <div style="display:grid;grid-template-columns:{{ restCols }};justify-content:center;gap:{{ restGap }};text-align:left">
               <sc-for list="{{ restRecs }}" as="m" hint-placeholder-count="4">
-                <div style="display:flex;flex-direction:column;gap:10px">
-                  <div style="position:relative;aspect-ratio:2/3;border:1.5px solid #37402F;border-radius:14px;overflow:hidden;background:#37402F">
+                <div style="display:flex;flex-direction:column;gap:{{ restInnerGap }};min-width:0">
+                  <div style="position:relative;aspect-ratio:2/3;border:1.5px solid #37402F;border-radius:{{ restRad }};overflow:hidden;background:#37402F">
                     <div style="position:absolute;inset:0;background-image:{{ m.posterBg }};background-size:cover;background-position:center"></div>
                     <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,34,26,.78) 0%,rgba(30,34,26,0) 34%,rgba(30,34,26,0) 52%,rgba(30,34,26,.9) 100%)"></div>
-                    <div style="position:absolute;top:10px;left:10px;max-width:calc(100% - 66px);overflow-wrap:anywhere;color:#fff;display:flex;flex-direction:column;gap:2px;padding:8px 11px;border-radius:12px;background:rgba(30,34,26,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,.25);text-shadow:0 1px 2px rgba(0,0,0,.35)">
-                      <span style="font-size:10px;letter-spacing:1.5px;font-weight:700">농도</span><strong style="font-family:'Playfair Display',serif;font-size:24px;line-height:1">{{ m.pct }}</strong>
-                      <span style="font-size:11px;letter-spacing:1px;opacity:.9">{{ m.pctSub }}</span>
+                    <div style="position:absolute;top:{{ restBadgePos }};left:{{ restBadgePos }};max-width:calc(100% - {{ restBadgeGap }});overflow-wrap:anywhere;color:#fff;display:flex;flex-direction:column;gap:2px;padding:{{ restBadgePad }};border-radius:{{ restBadgeRad }};background:rgba(30,34,26,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,.25);text-shadow:0 1px 2px rgba(0,0,0,.35)">
+                      <span style="display:{{ restFullDisp }};font-size:10px;letter-spacing:1.5px;font-weight:700">농도</span><strong style="font-family:'Playfair Display',serif;font-size:{{ restPctFs }};line-height:1">{{ m.pct }}</strong>
+                      <span style="display:{{ restFullDisp }};font-size:11px;letter-spacing:1px;opacity:.9">{{ m.pctSub }}</span>
                     </div>
-                    <button onClick="{{ m.toggleLike }}" aria-label="찜하기" style="position:absolute;top:8px;right:8px;width:44px;height:44px;border:none;background:none;padding:0;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55));color:{{ m.heartOnPoster }};cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="26" height="24" viewBox="0 0 24 22" fill="{{ m.heartFill }}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5C6 16.6 1.5 12.8 1.5 7.6 1.5 4.2 4 1.5 7.2 1.5c2 0 3.7 1.1 4.8 2.8 1.1-1.7 2.8-2.8 4.8-2.8 3.2 0 5.7 2.7 5.7 6.1 0 5.2-4.5 9-10.5 12.9z"></path></svg></button>
-                    <div style="position:absolute;left:12px;right:12px;bottom:12px;color:#fff;display:flex;flex-direction:column;gap:6px">
-                      <strong style="font-family:'S-CoreDream','Noto Sans KR',sans-serif;font-size:16px;font-weight:500;letter-spacing:-.3px;line-height:1.3">{{ m.title }}</strong>
-                      <span style="font-size:11px;opacity:.85">{{ m.meta }}</span>
-                      <span style="align-self:flex-start;font-size:11px;line-height:1.45;background:#6a984e;padding:4px 9px;border-radius:8px">{{ m.reason }}</span>
+                    <button onClick="{{ m.toggleLike }}" aria-label="찜하기" style="position:absolute;top:{{ restHeartPos }};right:{{ restHeartPos }};width:{{ restHeartSize }};height:{{ restHeartSize }};border:none;background:none;padding:0;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55));color:{{ m.heartOnPoster }};cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="26" height="24" viewBox="0 0 24 22" fill="{{ m.heartFill }}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5C6 16.6 1.5 12.8 1.5 7.6 1.5 4.2 4 1.5 7.2 1.5c2 0 3.7 1.1 4.8 2.8 1.1-1.7 2.8-2.8 4.8-2.8 3.2 0 5.7 2.7 5.7 6.1 0 5.2-4.5 9-10.5 12.9z"></path></svg></button>
+                    <div style="position:absolute;left:{{ restBadgePos }};right:{{ restBadgePos }};bottom:{{ restBadgePos }};color:#fff;display:flex;flex-direction:column;gap:{{ restTitleGap }}">
+                      <strong style="font-family:'S-CoreDream','Noto Sans KR',sans-serif;font-size:{{ restTitleFs }};font-weight:500;letter-spacing:-.3px;line-height:1.3;overflow-wrap:anywhere">{{ m.title }}</strong>
+                      <span style="display:{{ restFullDisp }};font-size:11px;opacity:.85">{{ m.meta }}</span>
+                      <span style="display:{{ restFullDisp }};align-self:flex-start;font-size:11px;line-height:1.45;background:#6a984e;padding:4px 9px;border-radius:8px">{{ m.reason }}</span>
                     </div>
                   </div>
-                  <button onClick="{{ m.toggleExp }}" style="border:none;background:none;padding:0 2px;text-align:left;cursor:pointer;font-family:'Noto Sans KR',sans-serif;font-size:12px;line-height:1.6;color:#37402F;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:{{ m.clamp }};overflow:hidden">{{ m.overview }}</button>
-                  <button onClick="{{ m.toggleOtt }}" style="align-self:flex-start;padding:7px 12px;border:1.5px solid #37402F;border-radius:999px;background:#FFFBF5;color:#37402F;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:#EEF4E6">{{ m.ottBtn }}</button>
+                  <div style="padding:0 2px;font-family:'Noto Sans KR',sans-serif;font-size:{{ restOvFs }};line-height:1.6;color:#37402F;overflow:hidden;max-height:{{ m.ovMax }};overflow-wrap:anywhere">{{ m.overview }}</div>
+                  <button onClick="{{ m.toggleExp }}" style="align-self:flex-start;border:none;background:none;padding:0 2px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;font-size:{{ restOvFs }};font-weight:700;color:#58803f;text-decoration:underline;text-underline-offset:3px">{{ m.expLabel }}</button>
+                  <button onClick="{{ m.toggleOtt }}" style="align-self:flex-start;padding:{{ restOttPad }};border:1.5px solid #37402F;border-radius:999px;background:#FFFBF5;color:#37402F;font-family:'Noto Sans KR',sans-serif;font-size:{{ restOvFs }};font-weight:700;cursor:pointer;white-space:nowrap" style-hover="background:#EEF4E6">{{ m.ottBtn }}</button>
                   <sc-if value="{{ m.ottOpen }}" hint-placeholder-val="{{ false }}">
                     <div style="display:flex;flex-direction:column;gap:6px">
                       <sc-if value="{{ m.ottLoading }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#8a8f86">불러오는 중…</span></sc-if>
@@ -1493,7 +1495,7 @@ class Component extends DCLogic {
         toggleMenu: () => this.setState(s => ({ menu: !s.menu })),
         navCols: xs ? '44px minmax(0,1fr) auto' : 'minmax(0,1fr) auto minmax(0,1fr)', navAreas: xs ? '"burger logo side" "links links links"' : '"social logo side" "links links links"',
         socialDisp: xs ? 'none' : 'flex', sideFullDisp: xs ? 'none' : 'flex', sideLabelDisp: xs ? 'none' : 'inline', xsMenu: xs && !!this.state.menu,
-        tasteDisp: xs ? 'none' : 'flex', startAlign: xs ? 'center' : 'flex-start', startGap: xs ? '10px' : '14px', startPad: xs ? '10px 18px 10px 24px' : '16px 30px 16px 34px', startFs: xs ? '17px' : 'clamp(20px,2.2vw,24px)', startDot: xs ? '28px' : '36px', startArrow: xs ? '16px' : '20px', startShadow: xs ? '4px 4px 0 #2F6B1F' : '5px 5px 0 #2F6B1F',
+        tasteDisp: xs ? 'none' : 'flex', mintDisp: xs ? 'none' : 'flex', heroTitleJustify: xs ? 'flex-start' : 'center', startAlign: 'flex-start', startGap: xs ? '10px' : '14px', startPad: xs ? '10px 18px 10px 24px' : '16px 30px 16px 34px', startFs: xs ? '17px' : 'clamp(20px,2.2vw,24px)', startDot: xs ? '28px' : '36px', startArrow: xs ? '16px' : '20px', startShadow: xs ? '4px 4px 0 #2F6B1F' : '5px 5px 0 #2F6B1F',
         shopCompact: xs, shopFull: !xs, shopCols: xs ? 'repeat(3,minmax(0,1fr))' : 'repeat(auto-fill,minmax(min(100%,220px),1fr))', shopGap: xs ? '12px 8px' : '20px', shopRad: xs ? '10px' : '16px', shopShadow: xs ? '3px 3px 0 #B5DB6A' : '8px 8px 0 #B5DB6A',
         latteDisp: xs ? 'none' : 'flex', startW: xs ? '100%' : 'auto', latteBoxW: xs ? '220px' : '320px', latteBoxH: xs ? '240px' : '360px', latteSize: xs ? '200px' : '300px',
         navGap: n ? '12px 12px' : '14px 16px', navPad: n ? '14px 16px 12px' : '18px clamp(16px,4vw,48px) 14px', linkGap: xs ? '0' : n ? '8px 22px' : 'clamp(24px,4.2vw,64px)' }; })(),
@@ -1890,6 +1892,7 @@ class Component extends DCLogic {
         pct: couple ? `${pc((it.sA + it.sB) / 2)}%` : `${pc(it.sA)}%`,
         pctSub: couple ? `${this.nameOf('A')} ${pc(it.sA)}% · ${this.nameOf('B')} ${pc(it.sB)}%` : '취향 일치',
         reason, overview: m.overview || '줄거리 정보가 없어요.', clamp: exp ? 'unset' : '3',
+        ovMax: exp ? 'none' : ((this.state.vw || 1200) < 600 ? '3.2em' : '4.8em'), expLabel: exp ? '접기' : '더보기', ovMaxTop: exp ? 'none' : '5.25em',
         toggleExp: () => this.setState(s => ({ res: { ...s.res, exp: { ...s.res.exp, [m.id]: !exp } } })),
         ottOpen: !!(o && o.open), ottLoading: !!(o && o.loading), ottItems, ottEmpty: !!(o && !o.loading && !o.list.length),
         ottMore: !!(o && !o.all && o.list.length > 6), ottBtn: o && o.open ? '볼 수 있는 곳 접기' : '볼 수 있는 곳 보기',
@@ -1929,8 +1932,12 @@ class Component extends DCLogic {
       isLoading: loading, loadingText: couple ? '말차와 우유를 휘젓는 중…' : '오늘의 한 잔을 내리는 중…',
       isResult: isResult && !loading, showReport: couple && !f.anniv && this.plusOn(), showStrength: !f.anniv,
       isAnnivResult: !!f.anniv, notAnnivResult: !f.anniv,
-      restCols: f.anniv ? 'repeat(auto-fit,minmax(min(100%,180px),230px))' : 'repeat(auto-fill,minmax(min(100%,max(150px,calc((100% - 48px) / 4))),1fr))',
-      restGap: f.anniv ? '20px' : '16px',
+      restCols: f.anniv ? 'repeat(auto-fit,minmax(min(100%,180px),230px))' : (this.state.vw || 1200) < 600 ? 'repeat(3,minmax(0,1fr))' : 'repeat(auto-fill,minmax(min(100%,max(150px,calc((100% - 48px) / 4))),1fr))',
+      restGap: f.anniv ? '20px' : ((this.state.vw || 1200) < 600 ? '14px 8px' : '16px'),
+      ...(() => { const xs = (this.state.vw || 1200) < 600; return {
+        restInnerGap: xs ? '6px' : '10px', restRad: xs ? '10px' : '14px', restBadgePos: xs ? '6px' : '10px', restBadgeGap: xs ? '40px' : '66px', restBadgePad: xs ? '4px 6px' : '8px 11px', restBadgeRad: xs ? '8px' : '12px',
+        restFullDisp: xs ? 'none' : 'inline', restPctFs: xs ? '14px' : '24px', restHeartPos: xs ? '2px' : '8px', restHeartSize: xs ? '32px' : '44px',
+        restTitleGap: xs ? '2px' : '6px', restTitleFs: xs ? '12px' : '16px', restOvFs: xs ? '11px' : '12px', restOttPad: xs ? '5px 8px' : '7px 12px' }; })(),
       giftClosed: !this.state.giftOpen,
       giftShift: this.state.giftOpen ? 'translateX(-44%)' : 'none',
       lidT: this.state.giftOpen ? 'translate(86%,-4%) rotate(10deg) scale(.72)' : 'none',
@@ -2325,7 +2332,7 @@ class Component extends DCLogic {
       isBooth: (this.state.page || 'home') === 'booth', boothPlus: plus, boothLocked: !plus, goPlusBooth: () => this.goMembershipNow(),
       boothFrames: Object.keys(this.FRAMES).map(k => ({ src: 'assets/booth/' + k + '.webp', name: this.FRAMES[k].name, bd: k === fk ? '#B8475F' : 'transparent', op: k === fk ? 1 : .7, pick: () => { if (b.running) return; this.setBooth({ frame: k, shots: [], result: '' }); } })),
       boothDateText: F.time ? this.boothDate() : this.boothDate() + ' ' + this.boothTime(), boothTimeText: this.boothTime(), hasTimeCell: !!F.time, timeL: pct(F.time ? F.time[0] : 0), timeT: pct(F.time ? F.time[1] : 0), timeW: pct(F.time ? F.time[2] : 0), timeH: pct(F.time ? F.time[3] : 0), dateL: pct(dt[0]), dateT: pct(dt[1]), dateW: pct(dt[2]), dateH: pct(dt[3]), dateFg: dt[4], dateBg: dt[5] || 'transparent', dateRad: dt[6] ? '999px' : '0', dateShadow: dt[5] ? 'none' : '0 1px 2px rgba(0,0,0,.4)',
-      boothFrameSrc: 'assets/booth/' + fk + '.webp', boothRatio: F.w + ' / ' + F.h, boothPrevW: 'min(300px,78vw,calc((100svh - 150px) * ' + (F.w / F.h).toFixed(4) + '))', boothName: F.name,
+      boothFrameSrc: 'assets/booth/' + fk + '.webp', boothRatio: F.w + ' / ' + F.h, boothPrevW: Math.round(Math.min(300, (this.state.vw || 1200) * 0.78, Math.max(160, ((this._boothVh || window.innerHeight || 800) - 170) * F.w / F.h))) + 'px', boothName: F.name,
       boothSlots: F.slots.map((r, i) => ({ l: pct(r[0]), t: pct(r[1]), w: pct(r[2]), h: pct(r[3]), src: shots[i] || '', has: !!shots[i] })),
       camDisp: b.cam && cur >= 0 ? 'block' : 'none', camL: pct(s[0]), camT: pct(s[1]), camW: pct(s[2]), camH: pct(s[3]), vidRef: this.vidRef, upRef: this.upRef,
       boothFilter: this.BFILT[fl], boothCount: b.count ? String(b.count) : '', boothCounting: !!b.count, boothFlash: b.flash ? 1 : 0,
@@ -2335,7 +2342,7 @@ class Component extends DCLogic {
       boothHasResult: !!b.result, boothResult: b.result || '', boothFile: 'moviematcha-' + fk + '.png', boothErr: b.err || '',
       boothStepIntro: !plus || !['pick', 'shoot', 'print'].includes(b.step), boothStepPick: plus && b.step === 'pick',
       boothStart: () => { this.setBooth({ step: 'pick' }); window.scrollTo(0, 0); }, boothToIntro: () => this.setBooth({ step: 'intro' }), boothStepShoot: b.step === 'shoot' && plus, boothStepPrint: b.step === 'print' && plus, boothDone: shots.length === 4 && !b.running,
-      boothNext: () => { this.setBooth({ step: 'shoot', shots: [], result: '', printed: false }); window.scrollTo(0, 0); setTimeout(() => { const el = document.getElementById('boothFrameBox'); if (el && (this.state.vw || 1200) < 900) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' }); }, 120); },
+      boothNext: () => { this._boothVh = window.innerHeight; this.setBooth({ step: 'shoot', shots: [], result: '', printed: false }); window.scrollTo(0, 0); setTimeout(() => { const el = document.getElementById('boothFrameBox'); if (el && (this.state.vw || 1200) < 900) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' }); }, 120); },
       boothBack: () => { this.stopCam(); this.setBooth({ step: 'pick', shots: [], result: '' }); },
       boothConfirm: async () => { await this.composeBooth(); this.setBooth({ step: 'print', printed: false }); window.scrollTo(0, 0); setTimeout(() => this.setBooth({ printed: true }), 80); },
       boothRestart: () => { this.stopCam(); this.setBooth({ step: 'pick', shots: [], result: '', printed: false }); window.scrollTo(0, 0); },
