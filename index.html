@@ -2318,7 +2318,7 @@ class Component extends DCLogic {
       boothIdle: !b.running, boothRunning: !!b.running, startShoot: () => this.startShoot(), openUpload: () => this.upRef.current && this.upRef.current.click(), onBoothUpload: e => this.onBoothUpload(e),
       boothRetake: () => this.setBooth({ shots: [], result: '' }), boothShotLabel: b.running ? `${Math.min(shots.length + 1, 4)} / 4 촬영 중` : '',
       boothHasResult: !!b.result, boothResult: b.result || '', boothFile: 'moviematcha-' + fk + '.png', boothErr: b.err || '',
-      boothStepIntro: !plus || (b.step || 'intro') === 'intro', boothStepPick: plus && b.step === 'pick',
+      boothStepIntro: !plus || !['pick', 'shoot', 'print'].includes(b.step), boothStepPick: plus && b.step === 'pick',
       boothStart: () => { this.setBooth({ step: 'pick' }); window.scrollTo(0, 0); }, boothToIntro: () => this.setBooth({ step: 'intro' }), boothStepShoot: b.step === 'shoot' && plus, boothStepPrint: b.step === 'print' && plus, boothDone: shots.length === 4 && !b.running,
       boothNext: () => { this.setBooth({ step: 'shoot', shots: [], result: '', printed: false }); window.scrollTo(0, 0); },
       boothBack: () => { this.stopCam(); this.setBooth({ step: 'pick', shots: [], result: '' }); },
