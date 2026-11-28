@@ -49,14 +49,22 @@ input::placeholder{color:#9aa293}
       <sc-for list="{{ navLinks2 }}" as="l" hint-placeholder-count="2">
         <button onClick="{{ l.go }}" style="border:none;background:none;padding:{{ linkBtnPad }};font-family:'Bricolage Grotesque','Noto Sans KR',sans-serif;font-weight:600;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:#B8475F;cursor:pointer;border-bottom:1.5px solid {{ l.line }};white-space:nowrap;text-align:left;animation:{{ l.anim }}" style-hover="color:#6a984e">{{ l.label }}</button>
       </sc-for>
+      <sc-if value="{{ xsMenu }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 4px 4px;margin-top:4px;border-top:1px dashed rgba(55,64,47,.3)">
+          <sc-if value="{{ loggedIn }}" hint-placeholder-val="{{ false }}"><strong style="font-size:14px">{{ userName }}님</strong><button onClick="{{ goMembership }}" style="padding:3px 10px;border-radius:999px;border:1.5px solid {{ badgeBorder }};background:{{ badgeBg }};color:{{ badgeFg }};font-family:'Playfair Display',serif;font-size:10px;font-weight:700;letter-spacing:1.5px;cursor:pointer">{{ badgeLabel }}</button><button onClick="{{ logout }}" style="min-height:36px;border:none;background:none;padding:4px 2px;font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#6b7363;text-decoration:underline;text-underline-offset:3px;cursor:pointer">로그아웃</button></sc-if>
+          <span style="flex:1"></span>
+          <a href="https://www.instagram.com/movie_matcha" target="_blank" rel="noopener" aria-label="인스타그램" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#B8475F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"></circle></svg></a>
+          <a href="https://www.youtube.com/@movie_matcha" target="_blank" rel="noopener" aria-label="유튜브" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#B8475F"><svg width="22" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="2" width="23" height="16" rx="5"></rect><path d="M11 7v6l5-3z" fill="currentColor" stroke="none"></path></svg></a>
+        </div>
+      </sc-if>
     </div>
-    <div style="grid-area:social;display:flex;align-items:center;gap:4px;justify-self:start"><a href="https://www.instagram.com/movie_matcha" target="_blank" rel="noopener" aria-label="Movie Matcha 인스타그램" title="Movie Matcha 인스타그램" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:none;border-radius:50%;background:none;color:#B8475F;cursor:pointer;text-decoration:none" style-hover="background:#FBE6EC;color:#6a984e"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"></circle></svg></a><a href="https://www.youtube.com/@movie_matcha" target="_blank" rel="noopener" aria-label="Movie Matcha 유튜브" title="Movie Matcha 유튜브" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:none;border-radius:50%;background:none;color:#B8475F;cursor:pointer;text-decoration:none" style-hover="background:#FBE6EC;color:#6a984e"><svg width="22" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="2" width="23" height="16" rx="5"></rect><path d="M11 7v6l5-3z" fill="currentColor" stroke="none"></path></svg></a></div>
+    <div style="grid-area:social;display:{{ socialDisp }};align-items:center;gap:4px;justify-self:start"><a href="https://www.instagram.com/movie_matcha" target="_blank" rel="noopener" aria-label="Movie Matcha 인스타그램" title="Movie Matcha 인스타그램" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:none;border-radius:50%;background:none;color:#B8475F;cursor:pointer;text-decoration:none" style-hover="background:#FBE6EC;color:#6a984e"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"></circle></svg></a><a href="https://www.youtube.com/@movie_matcha" target="_blank" rel="noopener" aria-label="Movie Matcha 유튜브" title="Movie Matcha 유튜브" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:none;border-radius:50%;background:none;color:#B8475F;cursor:pointer;text-decoration:none" style-hover="background:#FBE6EC;color:#6a984e"><svg width="22" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="2" width="23" height="16" rx="5"></rect><path d="M11 7v6l5-3z" fill="currentColor" stroke="none"></path></svg></a></div>
     <button onClick="{{ goHome }}" style="grid-area:logo;justify-self:center;border:none;background:none;padding:0;cursor:pointer;font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(22px,3.4vw,32px);letter-spacing:1px;color:#37402F;white-space:nowrap">Movie Matcha</button>
     <div style="grid-area:side;justify-self:{{ sideJustify }};display:flex;align-items:center;gap:clamp(10px,2vw,24px);font-size:13px;flex-wrap:wrap;justify-content:{{ sideJustify }};min-width:0">
-      <sc-if value="{{ loggedIn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:8px"><strong style="white-space:nowrap">{{ userName }}님</strong><button onClick="{{ goMembership }}" title="멤버십 안내 보기" style="padding:3px 10px;border-radius:999px;border:1.5px solid {{ badgeBorder }};background:{{ badgeBg }};color:{{ badgeFg }};box-shadow:{{ badgeShadow }};font-family:'Playfair Display',serif;font-size:10px;font-weight:700;letter-spacing:1.5px;white-space:nowrap;cursor:pointer" style-hover="transform:translateY(-1px)">{{ badgeLabel }}</button><button onClick="{{ logout }}" style="border:none;background:none;padding:4px 2px;font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#6b7363;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap" style-hover="color:#B8475F">로그아웃</button></div></sc-if>
+      <sc-if value="{{ loggedIn }}" hint-placeholder-val="{{ false }}"><div style="display:{{ sideFullDisp }};align-items:center;gap:8px"><strong style="white-space:nowrap">{{ userName }}님</strong><button onClick="{{ goMembership }}" title="멤버십 안내 보기" style="padding:3px 10px;border-radius:999px;border:1.5px solid {{ badgeBorder }};background:{{ badgeBg }};color:{{ badgeFg }};box-shadow:{{ badgeShadow }};font-family:'Playfair Display',serif;font-size:10px;font-weight:700;letter-spacing:1.5px;white-space:nowrap;cursor:pointer" style-hover="transform:translateY(-1px)">{{ badgeLabel }}</button><button onClick="{{ logout }}" style="border:none;background:none;padding:4px 2px;font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#6b7363;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap" style-hover="color:#B8475F">로그아웃</button></div></sc-if>
       <sc-if value="{{ loggedOut }}" hint-placeholder-val="{{ true }}"><button onClick="{{ openLogin }}" style="border:none;background:none;padding:4px 0;font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:500;color:#37402F;cursor:pointer;white-space:nowrap" style-hover="color:#B8475F">로그인</button></sc-if>
-      <button onClick="{{ openWish }}" style="border:none;background:none;padding:4px 0;color:#37402F;font-family:'Noto Sans KR',sans-serif;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:5px;white-space:nowrap" style-hover="color:#B8475F"><svg width="17" height="16" viewBox="0 0 24 22" fill="#B8475F" stroke="#B8475F" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5C6 16.6 1.5 12.8 1.5 7.6 1.5 4.2 4 1.5 7.2 1.5c2 0 3.7 1.1 4.8 2.8 1.1-1.7 2.8-2.8 4.8-2.8 3.2 0 5.7 2.7 5.7 6.1 0 5.2-4.5 9-10.5 12.9z"></path></svg>찜</button>
-      <sc-if value="{{ loggedIn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ goCupsNav }}" style="border:none;background:none;padding:4px 0;color:#37402F;font-family:'Noto Sans KR',sans-serif;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:5px;white-space:nowrap" style-hover="color:#B8475F"><svg width="17" height="16" viewBox="0 0 24 24" fill="none" stroke="#6a984e" stroke-width="2" stroke-linejoin="round"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"></path><path d="M9 7v10" stroke-dasharray="2 2"></path></svg>OUR CUPS</button></sc-if>
+      <button onClick="{{ openWish }}" style="border:none;background:none;padding:4px 0;color:#37402F;font-family:'Noto Sans KR',sans-serif;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:5px;white-space:nowrap" style-hover="color:#B8475F"><svg width="17" height="16" viewBox="0 0 24 22" fill="#B8475F" stroke="#B8475F" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5C6 16.6 1.5 12.8 1.5 7.6 1.5 4.2 4 1.5 7.2 1.5c2 0 3.7 1.1 4.8 2.8 1.1-1.7 2.8-2.8 4.8-2.8 3.2 0 5.7 2.7 5.7 6.1 0 5.2-4.5 9-10.5 12.9z"></path></svg><span style="display:{{ sideLabelDisp }}">찜</span></button>
+      <sc-if value="{{ loggedIn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ goCupsNav }}" style="border:none;background:none;padding:4px 0;color:#37402F;font-family:'Noto Sans KR',sans-serif;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:5px;white-space:nowrap" style-hover="color:#B8475F"><svg width="17" height="16" viewBox="0 0 24 24" fill="none" stroke="#6a984e" stroke-width="2" stroke-linejoin="round"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"></path><path d="M9 7v10" stroke-dasharray="2 2"></path></svg><span style="display:{{ sideLabelDisp }}">OUR CUPS</span></button></sc-if>
     </div>
   </nav>
 
@@ -140,11 +148,11 @@ input::placeholder{color:#9aa293}
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:clamp(18px,2.6vw,26px);min-width:0">
             <span style="display:flex;align-items:center;gap:8px;padding:5px 12px;border:1.5px solid #37402F;border-radius:999px;background:#FBE6EC;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2px;color:#B8475F">YOUR TASTE + MY TASTE = OUR MOVIE</span>
             <p style="margin:0;max-width:420px;font-size:clamp(15px,1.6vw,17px);line-height:1.7;color:#37402F">서로 다른 두 취향을 한 잔에 블렌딩해, 오늘 함께 볼 영화를 내려드려요.</p>
-            <button onClick="{{ openLogin }}" style="display:flex;align-items:center;gap:14px;margin-top:6px;padding:16px 30px 16px 34px;border:2px solid #37402F;border-radius:999px;background:#FFFDF8;color:#37402F;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(20px,2.2vw,24px);letter-spacing:2px;cursor:pointer;box-shadow:5px 5px 0 #2F6B1F;transition:transform .12s,box-shadow .12s" style-hover="background:#F4A9BC" style-active="transform:translate(3px,3px);box-shadow:2px 2px 0 #2F6B1F">START <span style="display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#4E8C2A;color:#FFFDF8;font-size:20px">→</span></button>
+            <button onClick="{{ openLogin }}" style="display:flex;align-items:center;justify-content:center;width:{{ startW }};gap:14px;margin-top:6px;padding:16px 30px 16px 34px;border:2px solid #37402F;border-radius:999px;background:#FFFDF8;color:#37402F;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(20px,2.2vw,24px);letter-spacing:2px;cursor:pointer;box-shadow:5px 5px 0 #2F6B1F;transition:transform .12s,box-shadow .12s" style-hover="background:#F4A9BC" style-active="transform:translate(3px,3px);box-shadow:2px 2px 0 #2F6B1F">START <span style="display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#4E8C2A;color:#FFFDF8;font-size:20px">→</span></button>
           </div>
-          <div aria-hidden="true" style="display:flex;justify-content:center;align-items:center">
-            <div style="position:relative;flex:none;width:320px;height:360px">
-              <div ref="{{ blendHost }}" style="position:absolute;left:50%;top:50%;width:300px;height:300px;transform:translate(-50%,-50%)"></div>
+          <div aria-hidden="true" style="display:{{ latteDisp }};justify-content:center;align-items:center">
+            <div style="position:relative;flex:none;width:{{ latteBoxW }};height:{{ latteBoxH }}">
+              <div ref="{{ blendHost }}" style="position:absolute;left:50%;top:50%;width:{{ latteSize }};height:{{ latteSize }};transform:translate(-50%,-50%)"></div>
             </div>
           </div>
         </div>
@@ -231,10 +239,10 @@ input::placeholder{color:#9aa293}
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 20px;border-bottom:1.5px dashed #37402F;font-size:11px;letter-spacing:2px;font-weight:700;color:#37402F"><span>PROMOTION FILM</span><svg width="13" height="12" viewBox="0 0 24 22" fill="#B8475F" stroke="#B8475F" stroke-width="2" stroke-linejoin="round" style="flex:none"><path d="M12 20.5C6 16.6 1.5 12.8 1.5 7.6 1.5 4.2 4 1.5 7.2 1.5c2 0 3.7 1.1 4.8 2.8 1.1-1.7 2.8-2.8 4.8-2.8 3.2 0 5.7 2.7 5.7 6.1 0 5.2-4.5 9-10.5 12.9z"></path></svg></div>
       <div style="padding:clamp(12px,3vw,20px)">
         <div style="width:100%;aspect-ratio:16/9;border:1.5px solid #37402F;border-radius:10px;overflow:hidden;background:#FBE6EC">
-          <iframe src="https://www.youtube-nocookie.com/embed/lyWjBwXCRys?rel=0" title="Movie Matcha 홍보 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" referrerpolicy="strict-origin-when-cross-origin" style="display:block;width:100%;height:100%;border:0"></iframe>
+          <iframe src="https://www.youtube-nocookie.com/embed/mvaZoSXI2RE?rel=0" title="Movie Matcha 홍보 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" referrerpolicy="strict-origin-when-cross-origin" style="display:block;width:100%;height:100%;border:0"></iframe>
         </div>
         <div style="display:flex;justify-content:center;margin-top:14px">
-          <a href="https://youtu.be/lyWjBwXCRys" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;padding:8px 16px;border:1.5px solid #37402F;border-radius:999px;background:#FFFBF5;color:#B8475F;font-family:'Bricolage Grotesque','Noto Sans KR',sans-serif;font-weight:600;font-size:14px;letter-spacing:1px;text-decoration:none" style-hover="background:#FBE6EC">유튜브에서 보기 ↗</a>
+          <a href="https://youtu.be/mvaZoSXI2RE" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;padding:8px 16px;border:1.5px solid #37402F;border-radius:999px;background:#FFFBF5;color:#B8475F;font-family:'Bricolage Grotesque','Noto Sans KR',sans-serif;font-weight:600;font-size:14px;letter-spacing:1px;text-decoration:none" style-hover="background:#FBE6EC">유튜브에서 보기 ↗</a>
         </div>
       </div>
     </div>
@@ -301,15 +309,20 @@ input::placeholder{color:#9aa293}
         <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(34px,5vw,60px);line-height:1;letter-spacing:-.02em;color:#4E8C2A">PHOTO BOOTH</h1>
         <p style="margin:0;max-width:460px;font-size:14px;line-height:1.7;color:#37402F;text-wrap:pretty">좋아하는 영화 프레임을 고르고 둘이 네컷을 찍어요. 3초 카운트 뒤 4장을 자동으로 찍어요.</p>
       </div>
+      <sc-if value="{{ boothStepPick }}" hint-placeholder-val="{{ true }}">
+      <span style="align-self:center;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;font-weight:700;color:#B8475F">STEP 1 · 프레임 고르기</span>
       <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.6vw,16px);max-width:680px;width:100%;margin:0 auto">
         <sc-for list="{{ boothFrames }}" as="f" hint-placeholder-count="4">
           <button onClick="{{ f.pick }}" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px;border:2px solid {{ f.bd }};border-radius:12px;background:#fff;cursor:pointer;opacity:{{ f.op }}"><img src="{{ f.src }}" alt="" style="display:block;width:100%;aspect-ratio:1/2.6;object-fit:cover;object-position:top;border-radius:6px"><span style="font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1px;color:#37402F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">{{ f.name }}</span></button>
         </sc-for>
       </div>
+      <sc-if value="{{ boothPlus }}" hint-placeholder-val="{{ false }}"><button onClick="{{ boothNext }}" style="align-self:center;min-width:220px;min-height:52px;padding:0 28px;border:none;border-radius:12px;background:#B8475F;color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:16px;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 #37402F" style-hover="background:#a23d53">{{ boothName }} 프레임으로 다음 →</button></sc-if>
       <sc-if value="{{ boothLocked }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:32px 20px;background:#FBE6EC;border:1.5px solid #37402F;border-radius:16px;text-align:center;max-width:560px;width:100%;margin:0 auto"><span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;font-weight:700;color:#B8475F">PLUS ONLY</span><strong style="font-size:17px;line-height:1.5">영화 네컷은 PLUS 회원만 찍을 수 있어요</strong><span style="font-size:13px">오늘 한 잔(990원)으로도 오늘 하루 찍을 수 있어요.</span><button onClick="{{ goPlusBooth }}" style="padding:12px 24px;border:none;border-radius:12px;background:#B8475F;color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:700;cursor:pointer">PLUS 알아보기</button></div>
       </sc-if>
-      <sc-if value="{{ boothPlus }}" hint-placeholder-val="{{ false }}">
+      </sc-if>
+      <sc-if value="{{ boothStepShoot }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><button onClick="{{ boothBack }}" style="min-height:36px;border:none;background:none;padding:4px 0;font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#37402F;cursor:pointer;text-decoration:underline;text-underline-offset:3px">← 프레임 다시 고르기</button><span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;font-weight:700;color:#B8475F">STEP 2 · 촬영</span></div>
         <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(24px,5vw,56px)">
           <div style="position:relative;width:min(300px,78vw);aspect-ratio:{{ boothRatio }};flex:none;border-radius:6px;overflow:hidden;background:#fff">
             <sc-for list="{{ boothSlots }}" as="s" hint-placeholder-count="4">
@@ -332,12 +345,25 @@ input::placeholder{color:#9aa293}
             </sc-if>
             <sc-if value="{{ boothRunning }}" hint-placeholder-val="{{ false }}"><div style="min-height:52px;display:flex;align-items:center;justify-content:center;border:1.5px dashed #37402F;border-radius:12px;font-size:15px;font-weight:700">{{ boothShotLabel }}</div></sc-if>
             <sc-if value="{{ boothErr }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#B8475F">{{ boothErr }}</span></sc-if>
-            <sc-if value="{{ boothHasResult }}" hint-placeholder-val="{{ false }}">
-              <a href="{{ boothResult }}" download="{{ boothFile }}" style="min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#4E8C2A;color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:700;text-decoration:none;box-shadow:3px 3px 0 #37402F">사진 저장하기</a>
+            <sc-if value="{{ boothDone }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ boothConfirm }}" style="min-height:52px;border:none;border-radius:12px;background:#4E8C2A;color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:16px;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 #37402F" style-hover="background:#2F6B1F">확인 · 인화하기</button>
               <button onClick="{{ boothRetake }}" style="min-height:36px;border:none;background:none;font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#6b7363;text-decoration:underline;text-underline-offset:3px;cursor:pointer">다시 찍기</button>
             </sc-if>
             <span style="font-size:12px;line-height:1.6;color:#8a8f86">사진은 이 기기에서만 만들어지고 서버에 올라가지 않아요. 맨 아래에 찍은 날짜와 시간이 들어가요.</span>
           </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ boothStepPrint }}" hint-placeholder-val="{{ false }}">
+        <span style="align-self:center;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;font-weight:700;color:#B8475F">STEP 3 · 인화</span>
+        <div style="align-self:center;width:min(420px,100%);padding:36px 20px 40px;background:#EDE8DF;border-radius:20px;display:flex;flex-direction:column;align-items:center">
+          <div style="position:relative;z-index:2;width:min(300px,86%);height:44px;border-radius:12px;background:#F7F5F1;border:1.5px solid #D8D3CA;display:flex;align-items:center;justify-content:center"><div style="width:84%;height:8px;border-radius:4px;background:#2F2F2F"></div></div>
+          <div style="position:relative;width:min(240px,70%);margin-top:-18px;overflow:hidden">
+            <img src="{{ boothResult }}" alt="완성된 네컷" style="display:block;width:100%;height:auto;transform:{{ printY }};transition:transform 3.6s cubic-bezier(.35,.75,.4,1)">
+          </div>
+        </div>
+        <div style="align-self:center;display:flex;flex-direction:column;align-items:center;gap:8px;width:min(320px,100%);opacity:{{ printDoneOp }};transition:opacity .5s ease 3.4s">
+          <a href="{{ boothResult }}" download="{{ boothFile }}" style="width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#4E8C2A;color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:16px;font-weight:700;text-decoration:none;box-shadow:3px 3px 0 #37402F">저장하기</a>
+          <button onClick="{{ boothRestart }}" style="min-height:36px;border:none;background:none;font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#6b7363;text-decoration:underline;text-underline-offset:3px;cursor:pointer">처음부터 다시 찍기</button>
         </div>
       </sc-if>
     </div>
@@ -1440,11 +1466,13 @@ class Component extends DCLogic {
     const o = this.state.order;
     return {
       ...(() => { const vw = this.state.vw || 1200, n = vw < 1040, xs = vw < 600; return {
-        sideJustify: xs ? 'center' : 'end', linksJustify: xs ? 'flex-start' : 'center', memCols: xs ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))',
+        sideJustify: 'end', linksJustify: xs ? 'flex-start' : 'center', memCols: xs ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))',
         burgerDisp: xs ? 'flex' : 'none', linksDisp: xs && !this.state.menu ? 'none' : 'flex', linksDir: xs ? 'column' : 'row', linksAlign: xs ? 'stretch' : 'center', linkBtnPad: xs ? '12px 4px' : '4px 0',
         bar1: this.state.menu ? 'translateY(7px) rotate(45deg)' : 'none', bar2: this.state.menu ? 0 : 1, bar3: this.state.menu ? 'translateY(-7px) rotate(-45deg)' : 'none',
         toggleMenu: () => this.setState(s => ({ menu: !s.menu })),
-        navCols: xs ? '44px minmax(0,1fr) auto' : 'minmax(0,1fr) auto minmax(0,1fr)', navAreas: xs ? '"burger logo social" "side side side" "links links links"' : '"social logo side" "links links links"',
+        navCols: xs ? '44px minmax(0,1fr) auto' : 'minmax(0,1fr) auto minmax(0,1fr)', navAreas: xs ? '"burger logo side" "links links links"' : '"social logo side" "links links links"',
+        socialDisp: xs ? 'none' : 'flex', sideFullDisp: xs ? 'none' : 'flex', sideLabelDisp: xs ? 'none' : 'inline', xsMenu: xs && !!this.state.menu,
+        latteDisp: xs ? 'none' : 'flex', startW: xs ? '100%' : 'auto', latteBoxW: xs ? '220px' : '320px', latteBoxH: xs ? '240px' : '360px', latteSize: xs ? '200px' : '300px',
         navGap: n ? '12px 12px' : '14px 16px', navPad: n ? '14px 16px 12px' : '18px clamp(16px,4vw,48px) 14px', linkGap: xs ? '0' : n ? '8px 22px' : 'clamp(24px,4.2vw,64px)' }; })(),
       isShop: (this.state.page || 'home') === 'shop', dotsDisplay: 'none',
       shopCats: [['all', 'ALL · 전체'], ['mm', 'MOVIE MATCHA'], ['poster', 'POSTER'], ['tee', 'T-SHIRT']].map(([k, label]) => ({ label, bg: cat === k ? '#37402F' : '#FFFBF5', fg: cat === k ? '#FFFBF5' : '#37402F', pick: () => this.setState({ shopCat: k }) })),
@@ -2231,13 +2259,13 @@ class Component extends DCLogic {
       this.setState(s => ({ booth: { ...s.booth, count: 0, flash: true, shots: [...(s.booth.shots || []), shot] } }));
       await wait(180); this.setBooth({ flash: false }); await wait(500);
     }
-    this._shootRun = false; this.setBooth({ running: false }); this.stopCam(); this.composeBooth();
+    this._shootRun = false; this.setBooth({ running: false }); this.stopCam();
   }
   onBoothUpload(e) {
     const files = Array.from(e.target.files || []).slice(0, 4); if (!files.length) return;
     const fk = (this.state.booth || {}).frame || 'ticket';
     Promise.all(files.map((f, i) => new Promise(res => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => res(this.cropTo(im, im.naturalWidth, im.naturalHeight, this.slotAspect(fk, i), false)); im.onerror = () => res(null); im.src = r.result; }; r.readAsDataURL(f); })))
-      .then(list => { const shots = list.filter(Boolean); while (shots.length < 4 && shots.length) shots.push(shots[shots.length - 1]); this.setBooth({ shots, result: '' }); setTimeout(() => this.composeBooth(), 0); });
+      .then(list => { const shots = list.filter(Boolean); while (shots.length < 4 && shots.length) shots.push(shots[shots.length - 1]); this.setBooth({ shots, result: '' }); });
     e.target.value = '';
   }
   async composeBooth() {
@@ -2275,10 +2303,16 @@ class Component extends DCLogic {
       boothSlots: F.slots.map((r, i) => ({ l: pct(r[0]), t: pct(r[1]), w: pct(r[2]), h: pct(r[3]), src: shots[i] || '', has: !!shots[i] })),
       camDisp: b.cam && cur >= 0 ? 'block' : 'none', camL: pct(s[0]), camT: pct(s[1]), camW: pct(s[2]), camH: pct(s[3]), vidRef: this.vidRef, upRef: this.upRef,
       boothFilter: this.BFILT[fl], boothCount: b.count ? String(b.count) : '', boothCounting: !!b.count, boothFlash: b.flash ? 1 : 0,
-      boothFilters: [['none', '기본'], ['bw', '흑백'], ['film', '필름']].map(([k, l]) => ({ label: l, bg: fl === k ? '#37402F' : '#fff', fg: fl === k ? '#FFFBF5' : '#37402F', pick: () => { this.setBooth({ filter: k }); if (shots.length === 4) setTimeout(() => this.composeBooth(), 0); } })),
+      boothFilters: [['none', '기본'], ['bw', '흑백'], ['film', '필름']].map(([k, l]) => ({ label: l, bg: fl === k ? '#37402F' : '#fff', fg: fl === k ? '#FFFBF5' : '#37402F', pick: () => { this.setBooth({ filter: k }); } })),
       boothIdle: !b.running, boothRunning: !!b.running, startShoot: () => this.startShoot(), openUpload: () => this.upRef.current && this.upRef.current.click(), onBoothUpload: e => this.onBoothUpload(e),
       boothRetake: () => this.setBooth({ shots: [], result: '' }), boothShotLabel: b.running ? `${Math.min(shots.length + 1, 4)} / 4 촬영 중` : '',
-      boothHasResult: !!b.result, boothResult: b.result || '', boothFile: 'moviematcha-' + fk + '.png', boothErr: b.err || ''
+      boothHasResult: !!b.result, boothResult: b.result || '', boothFile: 'moviematcha-' + fk + '.png', boothErr: b.err || '',
+      boothStepPick: (b.step || 'pick') === 'pick', boothStepShoot: b.step === 'shoot' && plus, boothStepPrint: b.step === 'print' && plus, boothDone: shots.length === 4 && !b.running,
+      boothNext: () => { this.setBooth({ step: 'shoot', shots: [], result: '', printed: false }); window.scrollTo(0, 0); },
+      boothBack: () => { this.stopCam(); this.setBooth({ step: 'pick', shots: [], result: '' }); },
+      boothConfirm: async () => { await this.composeBooth(); this.setBooth({ step: 'print', printed: false }); window.scrollTo(0, 0); setTimeout(() => this.setBooth({ printed: true }), 80); },
+      boothRestart: () => { this.stopCam(); this.setBooth({ step: 'pick', shots: [], result: '', printed: false }); window.scrollTo(0, 0); },
+      printY: b.printed ? 'translateY(0)' : 'translateY(-101%)', printDoneOp: b.printed ? 1 : 0
     };
   }
   pageVals() {
@@ -2327,7 +2361,7 @@ class Component extends DCLogic {
       blendHost: this._blendRef || (this._blendRef = el => {
         if (this._blendStop) { this._blendStop(); this._blendStop = null; }
         if (!el) return;
-        const go = () => { if (window.LatteArt) this._blendStop = window.LatteArt.embed(el, { size: 300 }); else setTimeout(go, 200); };
+        const go = () => { if (window.LatteArt) this._blendStop = window.LatteArt.embed(el, { size: (window.innerWidth || 1200) < 600 ? 200 : 300 }); else setTimeout(go, 200); };
         go();
       }),
       openLogin: () => { if (this.state.authed) this.submit(); else this.setState({ loginOpen: true, error: '' }); },
