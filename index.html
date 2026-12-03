@@ -147,7 +147,7 @@ input::placeholder{color:#9aa293}
             <p style="margin:0;max-width:420px;font-size:clamp(15px,1.6vw,17px);line-height:1.7;color:#37402F">서로 다른 두 취향을 한 잔에 블렌딩해, 오늘 함께 볼 영화를 내려드려요.</p>
             <div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:clamp(10px,1.4vw,14px)">
               <button onClick="{{ openLogin }}" style="display:flex;align-items:center;justify-content:center;align-self:{{ startAlign }};width:auto;gap:{{ startGap }};margin-top:6px;padding:{{ startPad }};border:2px solid #37402F;border-radius:999px;background:#FFFDF8;color:#37402F;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:{{ startFs }};letter-spacing:2px;cursor:pointer;box-shadow:{{ startShadow }};transition:transform .12s,box-shadow .12s" style-hover="background:#F4A9BC" style-active="transform:translate(3px,3px);box-shadow:2px 2px 0 #2F6B1F">START <span style="display:flex;align-items:center;justify-content:center;width:{{ startDot }};height:{{ startDot }};border-radius:50%;background:#4E8C2A;color:#FFFDF8;font-size:{{ startArrow }}">→</span></button>
-              <a href="game/" style="display:flex;align-self:center;align-items:center;gap:6px;margin-top:6px;padding:12px clamp(14px,1.8vw,22px);border:2px solid #37402F;border-radius:999px;background:#4E8C2A;color:#FFFDF8;font-family:'Bricolage Grotesque','Noto Sans KR',sans-serif;font-weight:800;font-size:clamp(14px,1.5vw,18px);letter-spacing:.3px;text-decoration:none;white-space:nowrap;box-shadow:4px 4px 0 #2F6B1F;transition:transform .12s,box-shadow .12s" style-hover="background:#2F6B1F" style-active="transform:translate(3px,3px);box-shadow:1px 1px 0 #2F6B1F"><span aria-hidden="true">🍵</span>말차컵 잡기 게임</a>
+              <a href="game/" style="display:{{ heroGameDisp }};align-self:center;align-items:center;gap:6px;margin-top:6px;padding:12px clamp(14px,1.8vw,22px);border:2px solid #37402F;border-radius:999px;background:#4E8C2A;color:#FFFDF8;font-family:'Bricolage Grotesque','Noto Sans KR',sans-serif;font-weight:800;font-size:clamp(14px,1.5vw,18px);letter-spacing:.3px;text-decoration:none;white-space:nowrap;box-shadow:4px 4px 0 #2F6B1F;transition:transform .12s,box-shadow .12s" style-hover="background:#2F6B1F" style-active="transform:translate(3px,3px);box-shadow:1px 1px 0 #2F6B1F"><span aria-hidden="true">🍵</span>말차컵 잡기 게임</a>
             </div>
           </div>
           <div aria-hidden="true" style="display:{{ latteDisp }};justify-content:center;align-items:center">
@@ -165,7 +165,7 @@ input::placeholder{color:#9aa293}
     <span style="display:block;margin:0 2px 10px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2px;color:#B8475F">MORE CUPS</span>
     <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
       <sc-for list="{{ homeCards }}" as="c" hint-placeholder-count="4">
-        <button onClick="{{ c.go }}" style="position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:128px;padding:14px 14px 12px;border:1.5px solid #37402F;border-radius:16px;background:{{ c.bg }};box-shadow:4px 4px 0 #37402F;text-align:left;cursor:pointer;color:#37402F;font-family:'Noto Sans KR',sans-serif" style-active="transform:translate(2px,2px);box-shadow:2px 2px 0 #37402F">
+        <button onClick="{{ c.go }}" style="position:relative;grid-column:{{ c.col }};display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:128px;padding:14px 14px 12px;border:1.5px solid #37402F;border-radius:16px;background:{{ c.bg }};box-shadow:4px 4px 0 #37402F;text-align:left;cursor:pointer;color:#37402F;font-family:'Noto Sans KR',sans-serif" style-active="transform:translate(2px,2px);box-shadow:2px 2px 0 #37402F">
           <span style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#FFFDF8;border:1.5px solid #37402F;font-size:16px;line-height:1">{{ c.icon }}</span>
           <strong style="margin-top:auto;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:15px;letter-spacing:.5px">{{ c.title }}</strong>
           <span style="font-size:11px;line-height:1.45;color:#4a4f44">{{ c.desc }}</span>
@@ -2404,16 +2404,18 @@ class Component extends DCLogic {
           cups: ic(['M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z', 'M9 7v10']),
           booth: ic(['M4 8h3l2-3h6l2 3h3v11H4z', 'M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z']),
           shop: ic(['M5 8h14l-1 12H6z', 'M9 8a3 3 0 0 1 6 0']),
-          tour: ic(['M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z', 'M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'])
+          tour: ic(['M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z', 'M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z']),
+          game: ic(['M7 6h10a4 4 0 0 1 4 4v3.5a3.5 3.5 0 0 1-6.2 2.2L14 15h-4l-.8.7A3.5 3.5 0 0 1 3 13.5V10a4 4 0 0 1 4-4z', 'M8 9.5v3', 'M6.5 11h3', 'M15.5 10.5h.01', 'M17.5 12h.01'])
         };
         const tabs = [['home', '홈'], ['cups', 'OUR CUPS'], ['booth', '네컷'], ['shop', 'SHOP'], ['tour', '촬영지']].map(([k, label]) => { const on = p === k; return { label, svg: I[k], go: nav(k), fg: on ? '#4E8C2A' : '#37402F', bg: on ? '#EEF4E6' : 'transparent' }; });
         const homeCards = [
           { icon: I.cups, title: 'OUR CUPS', desc: '함께 본 영화를 티켓으로 모아요', bg: '#FBE6EC', plus: true, go: nav('cups') },
           { icon: I.booth, title: 'PHOTO BOOTH', desc: '영화 프레임으로 둘이 네컷', bg: '#EEF4E6', plus: true, go: nav('booth') },
           { icon: I.shop, title: 'SHOP', desc: '영화 볼 때 함께할 굿즈', bg: '#F3EBDD', plus: false, go: nav('shop') },
-          { icon: I.tour, title: 'CINE-WALK', desc: '촬영지를 걷는 데이트 코스', bg: '#E7EEF6', plus: false, go: nav('tour') }
+          { icon: I.tour, title: 'CINE-WALK', desc: '촬영지를 걷는 데이트 코스', bg: '#E7EEF6', plus: false, go: nav('tour') },
+          { icon: I.game, title: 'MATCHA GAME', desc: '30초 동안 말차컵 잡기 게임', bg: '#FFF4D6', plus: false, col: '1 / -1', go: () => { window.location.href = 'game/'; } }
         ];
-        return { xsTab: xs, xsHomeCards: xs && p === 'home', tabs, homeCards,
+        return { xsTab: xs, xsHomeCards: xs && p === 'home', heroGameDisp: xs ? 'none' : 'flex', tabs, homeCards,
           tpCols: xs ? 'minmax(0,1fr)' : 'repeat(auto-fit,minmax(min(100%,260px),1fr))', tpGap: xs ? '12px' : '20px', tpInGap: xs ? '6px' : '10px', tpPad: xs ? '12px' : '14px', tpRad: '14px', tpImgRad: '10px', tpRatio: xs ? '3/4' : '16/9',
           tpDir: xs ? 'row' : 'column', tpImgW: xs ? '108px' : '100%', tpBtnAlign: xs ? 'flex-start' : 'stretch',
           tpFullDisp: 'block', tpNumFs: xs ? '18px' : '26px', tpNameFs: xs ? '16px' : '18px', tpChipPad: xs ? '2px 8px' : '2px 10px', tpBtnPad: xs ? '0 16px' : '0', tpChipFs: xs ? '11px' : '12px',
