@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <!-- 휴대폰에서 두 번 탭해도 화면이 확대되지 않게 -->
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>말차컵 잡기 · Movie Matcha</title>
   <!-- 홈페이지(index.html)와 같은 글꼴 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,6 @@
     :root {
       --ink: #37402F;        /* 진한 올리브 (글자·테두리) */
       --pink: #FBE6EC;       /* 홈페이지 배경 핑크 */
-      --pink-2: #F6D2DC;
       --cream: #FFFBF5;      /* 크림 카드 */
       --matcha: #6a984e;     /* 말차 그린 */
       --matcha-deep: #4E8C2A;
@@ -39,90 +38,120 @@
     .app {
       max-width: 480px; height: 100%; margin: 0 auto;
       display: flex; flex-direction: column;
-      padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+      padding: calc(10px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
     }
+    .app.shake { animation: shake .3s linear; }
+    @keyframes shake { 20% { transform: translate(-6px, 3px); } 40% { transform: translate(6px, -3px); } 60% { transform: translate(-4px, -2px); } 80% { transform: translate(4px, 2px); } }
 
-    /* 맨 위: 홈 링크 + 로고 */
-    .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .home {
-      font-family: 'Space Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 1px;
-      color: var(--ink); text-decoration: none;
-      background: var(--cream); border: 1.5px solid var(--ink); border-radius: 999px; padding: 4px 12px;
+    /* 맨 위: 홈 링크 + 로고 + 소리 버튼 */
+    .top { position: relative; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .pill {
+      flex: none; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 1px;
+      color: var(--ink); text-decoration: none; cursor: pointer;
+      background: var(--cream); border: 1.5px solid var(--ink); border-radius: 999px; padding: 5px 12px; white-space: nowrap;
     }
-    .logo { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 20px; }
+    .pill.off { background: #E3E6DD; color: var(--muted); }
+    .logo { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(16px, 5vw, 20px); white-space: nowrap; }
 
     /* 점수판 (티켓 모양) */
     .board {
-      display: grid; grid-template-columns: 1fr 1fr; background: var(--cream);
+      display: grid; grid-template-columns: repeat(3, 1fr); background: var(--cream);
       border: 1.5px solid var(--ink); border-radius: 14px; box-shadow: 6px 6px 0 #A9C78A;
-      margin-bottom: 14px; overflow: hidden;
+      margin-bottom: 12px; overflow: hidden;
     }
-    .board div { padding: 8px 14px; }
-    .board div + div { border-left: 1.5px dashed var(--ink); }
-    .board small { display: block; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--muted); }
-    .board b { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; line-height: 1.1; }
+    .board > div { padding: 6px 12px; min-width: 0; }
+    .board > div + div { border-left: 1.5px dashed var(--ink); }
+    .board small { display: block; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--muted); white-space: nowrap; }
+    .board b { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(22px, 7vw, 28px); line-height: 1.1; }
     #time.hurry { color: var(--berry); }
-    .timebar { height: 6px; background: var(--matcha-mist); grid-column: 1 / -1; padding: 0 !important; border-top: 1.5px solid var(--ink); }
+    #combo.hot { color: var(--matcha-deep); }
+    .board .x2 {
+      display: inline-block; margin-left: 4px; vertical-align: 4px;
+      font-family: 'Space Mono', monospace; font-weight: 700; font-size: 10px;
+      color: var(--cream); background: var(--matcha); border-radius: 6px; padding: 0 4px;
+    }
+    .board .x2[hidden] { display: none; }
+    .timebar { grid-column: 1 / -1; height: 6px; background: var(--matcha-mist); padding: 0 !important; border-top: 1.5px solid var(--ink); border-left: none !important; }
     .timebar span { display: block; height: 100%; width: 100%; background: var(--matcha); transition: width .2s linear; }
 
     /* 영화관 좌석 3×3 */
     .grid {
-      flex: 1; min-height: 0;
+      position: relative; flex: 1; min-height: 0;
       display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
       gap: 10px 12px; align-items: end;
       background: var(--ink); border-radius: 18px; padding: 16px 12px 12px;
       box-shadow: inset 0 -6px 0 rgba(0,0,0,.25);
     }
     .seat { position: relative; width: 100%; height: 100%; max-height: 170px; align-self: end; touch-action: none; cursor: pointer; }
-    /* 좌석 등받이 */
     .seat .back {
       position: absolute; left: 10%; right: 10%; top: 8%; bottom: 26%;
       background: linear-gradient(180deg, var(--berry), var(--berry-deep));
       border-radius: 22px 22px 8px 8px; border: 2px solid #5e1530;
     }
-    .seat .back::after { /* 등받이 박음질 */
+    .seat .back::after {
       content: ""; position: absolute; left: 16%; right: 16%; top: 14%; bottom: 18%;
       border: 2px dashed rgba(255,251,245,.25); border-radius: 14px 14px 6px 6px;
     }
-    /* 말차컵이 올라오는 자리 (아래쪽은 쿠션에 가려짐) */
+    /* 캐릭터가 올라오는 자리 (아래쪽은 쿠션에 가려짐) */
     .seat .slot { position: absolute; left: 0; right: 0; top: -12%; bottom: 24%; overflow: hidden; }
-    .cup {
+    .pop {
       position: absolute; left: 50%; bottom: 0; width: 72%; max-width: 100px;
       transform: translate(-50%, 105%); transition: transform .14s ease-out;
     }
-    .cup svg { display: block; width: 100%; height: auto; }
-    .seat.up .cup { transform: translate(-50%, 0); }
-    .seat.hit .cup { transform: translate(-50%, 8%) scale(1.06, .9); transition: transform .08s; }
-    .cup .happy, .seat.hit .cup .eyes { display: none; }
+    .pop svg { display: block; width: 100%; height: auto; }
+    .pop .popcorn { display: none; }
+    .seat.trap .pop .cup { display: none; }
+    .seat.trap .pop .popcorn { display: block; }
+    .seat.up .pop { transform: translate(-50%, 0); }
+    /* 맞혔을 때: 컵이 흔들림 */
+    .seat.hit .pop svg { animation: wiggle .32s ease-out; }
+    @keyframes wiggle {
+      0% { transform: rotate(0) scale(1); } 20% { transform: rotate(-14deg) scale(1.08, .92); }
+      45% { transform: rotate(11deg); } 70% { transform: rotate(-6deg); } 100% { transform: rotate(0); }
+    }
+    .happy { display: none; }
+    .seat.hit .cup .eyes { display: none; }
     .seat.hit .cup .happy { display: inline; }
-    /* 좌석 쿠션 + 팔걸이 (앞에서 컵을 가림) */
     .seat .cushion {
       position: absolute; left: 2%; right: 2%; bottom: 6%; height: 24%;
       background: linear-gradient(180deg, #D0566F, var(--berry));
       border: 2px solid #5e1530; border-radius: 12px 12px 16px 16px;
     }
-    .seat .cushion::before, .seat .cushion::after { /* 팔걸이 */
+    .seat .cushion::before, .seat .cushion::after {
       content: ""; position: absolute; bottom: -2px; width: 12%; height: 130%;
       background: #4a1a2a; border-radius: 6px 6px 4px 4px;
     }
     .seat .cushion::before { left: -6%; } .seat .cushion::after { right: -6%; }
     .seat .legs { position: absolute; left: 20%; right: 20%; bottom: 0; height: 7%; border-left: 5px solid #262b20; border-right: 5px solid #262b20; }
-    .plus {
-      position: absolute; left: 50%; top: 0; transform: translateX(-50%);
-      font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; color: var(--matcha-lime);
-      text-shadow: 0 2px 0 var(--ink); pointer-events: none; animation: float .6s ease-out forwards;
+    .float {
+      position: absolute; left: 50%; top: 0; transform: translateX(-50%); z-index: 3;
+      font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; white-space: nowrap;
+      color: var(--matcha-lime); text-shadow: 0 2px 0 var(--ink); pointer-events: none; animation: float .7s ease-out forwards;
     }
+    .float.bad { color: #FF8FA8; }
+    .float.miss { color: #E3E6DD; font-size: 14px; }
     @keyframes float { to { transform: translate(-50%, -40px); opacity: 0; } }
+    /* LEVEL UP 알림 */
+    .toast {
+      position: absolute; left: 50%; top: 42%; z-index: 5; transform: translate(-50%, -50%);
+      font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; white-space: nowrap;
+      color: var(--cream); background: var(--matcha); border: 2px solid var(--cream); border-radius: 14px; padding: 4px 16px;
+      pointer-events: none; opacity: 0;
+    }
+    .toast.show { animation: toast 1s ease-out; }
+    @keyframes toast { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.5); } 20% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); } 75% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -80%); } }
 
     /* 시작·결과 화면 */
     .overlay {
-      position: fixed; inset: 0; z-index: 20;
-      display: flex; align-items: center; justify-content: center; padding: 20px;
+      position: fixed; left: 0; right: 0; bottom: 0; top: calc(50px + env(safe-area-inset-top)); z-index: 20;
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 8px 16px calc(20px + env(safe-area-inset-bottom));
       background: rgba(55,64,47,.55);
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
     }
     .overlay[hidden] { display: none; }
     .card {
-      width: 100%; max-width: 360px; background: var(--cream); text-align: center;
+      width: 100%; max-width: 360px; margin: auto 0; background: var(--cream); text-align: center;
       border: 2px solid var(--ink); border-radius: 18px; box-shadow: 8px 8px 0 #A9C78A; overflow: hidden;
     }
     .card .head {
@@ -130,62 +159,93 @@
       font-family: 'Space Mono', monospace; font-weight: 700; font-size: 11px; letter-spacing: 2px;
     }
     .card .head span:last-child { color: var(--berry); }
-    .card .body { padding: 20px 20px 22px; }
-    .card h1 { font-family: 'Bricolage Grotesque', 'Noto Sans KR', sans-serif; font-weight: 800; font-size: 30px; line-height: 1.15; }
-    .card p { margin-top: 8px; font-size: 14px; color: var(--muted); line-height: 1.6; }
-    .card .big-score { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 64px; color: var(--matcha); line-height: 1; margin: 10px 0 4px; }
-    .card .cup-hero { width: 90px; margin: 0 auto 6px; }
+    .card .body { padding: 18px 18px 20px; }
+    .card h1 { font-family: 'Bricolage Grotesque', 'Noto Sans KR', sans-serif; font-weight: 800; font-size: 28px; line-height: 1.15; word-break: keep-all; }
+    .card p { margin-top: 8px; font-size: 14px; color: var(--muted); line-height: 1.6; word-break: keep-all; }
+    .rules { margin-top: 12px; text-align: left; font-size: 13px; line-height: 1.55; background: var(--matcha-mist); border-radius: 12px; padding: 10px 12px; }
+    .rules li { list-style: none; display: flex; gap: 8px; align-items: center; }
+    .rules li + li { margin-top: 4px; }
+    .rules svg { flex: none; width: 26px; height: 32px; }
+    .rules b { color: var(--berry); }
+    .best { margin-top: 10px; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 1px; }
+    .best b { color: var(--matcha-deep); font-size: 16px; }
+    .newbest { display: inline-block; margin-left: 6px; font-size: 11px; color: var(--cream); background: var(--berry); border-radius: 6px; padding: 1px 6px; }
+    .card .big-score { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 60px; color: var(--matcha); line-height: 1; margin: 8px 0 2px; }
+    .card .cup-hero { width: 84px; margin: 0 auto 6px; display: block; }
     .btn {
-      display: block; width: 100%; margin-top: 18px; cursor: pointer;
+      display: block; width: 100%; margin-top: 14px; cursor: pointer; text-decoration: none;
       font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 17px; letter-spacing: 1px;
       color: var(--cream); background: var(--matcha);
-      border: 2px solid var(--ink); border-radius: 14px; padding: 14px 0;
+      border: 2px solid var(--ink); border-radius: 14px; padding: 13px 0;
       box-shadow: 4px 4px 0 var(--ink);
     }
     .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn.light { background: var(--cream); color: var(--ink); }
     .btn small { display: block; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 3px; font-weight: 700; opacity: .85; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-row .btn { font-size: 15px; letter-spacing: 0; }
 
     /* 쿠폰 */
     .coupon {
-      position: relative; margin-top: 14px; padding: 16px 14px;
+      position: relative; margin-top: 12px; padding: 14px 14px;
       background: var(--pink); border: 2px dashed var(--berry); border-radius: 12px;
     }
-    .coupon::before, .coupon::after { /* 쿠폰 양옆 홈 */
+    .coupon::before, .coupon::after {
       content: ""; position: absolute; top: 50%; width: 18px; height: 18px; margin-top: -9px;
       background: var(--cream); border: 2px dashed var(--berry); border-radius: 50%;
     }
     .coupon::before { left: -11px; } .coupon::after { right: -11px; }
-    .coupon .pct { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; color: var(--berry); line-height: 1; }
-    .coupon .name { font-weight: 900; font-size: 17px; margin-top: 4px; }
-    .coupon .note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .coupon .tier { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 11px; letter-spacing: 2px; color: var(--berry); }
+    .coupon .pct { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px; color: var(--berry); line-height: 1.05; margin-top: 2px; }
+    .coupon .name { font-weight: 900; font-size: 16px; margin-top: 4px; word-break: keep-all; }
+    .coupon .note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .tryagain { margin-top: 12px; padding: 14px; border-radius: 12px; background: var(--matcha-mist); font-weight: 900; font-size: 17px; word-break: keep-all; }
+
+    /* 순위표 */
+    .rank { margin-top: 18px; padding-top: 14px; border-top: 2px dashed rgba(55,64,47,.45); text-align: left; }
+    .rank h2 { font-family: 'Space Mono', monospace; font-size: 13px; letter-spacing: 2px; text-align: center; }
+    .save-row { display: flex; gap: 8px; margin-top: 10px; }
+    .save-row input {
+      flex: 1; min-width: 0; font: 500 16px 'Noto Sans KR', sans-serif; color: var(--ink);
+      border: 2px solid var(--ink); border-radius: 12px; padding: 10px 12px; background: #fff;
+      user-select: text; -webkit-user-select: text;
+    }
+    .save-row button {
+      flex: none; font: 900 15px 'Noto Sans KR', sans-serif; color: var(--cream); background: var(--berry);
+      border: 2px solid var(--ink); border-radius: 12px; padding: 0 16px; cursor: pointer;
+    }
+    .save-row button:disabled { opacity: .5; }
+    .hint { margin-top: 6px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .rank-msg { margin-top: 8px; font-size: 13px; color: var(--berry); min-height: 1.2em; text-align: center; }
+    .rank ol { list-style: none; margin-top: 8px; }
+    .rank li {
+      display: flex; align-items: center; gap: 10px; padding: 7px 4px;
+      border-bottom: 1.5px dotted rgba(55,64,47,.35); font-size: 15px;
+    }
+    .rank li .no { flex: none; width: 26px; font-family: 'Space Mono', monospace; font-weight: 700; color: var(--muted); text-align: center; }
+    .rank li:nth-child(-n+3) .no { color: var(--cream); background: var(--berry); border-radius: 50%; height: 26px; line-height: 26px; }
+    .rank li .nick { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+    .rank li .pts { flex: none; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; color: var(--matcha-deep); }
+    .rank li.me { background: var(--matcha-mist); border-radius: 8px; }
   </style>
 </head>
 <body>
-  <!-- 말차컵 캐릭터 그림: 한 번 그려 두고 9개 좌석에서 재사용 -->
+  <!-- 캐릭터 그림: 한 번 그려 두고 9개 좌석에서 재사용 -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <linearGradient id="latte" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#B5DB6A"/>
-        <stop offset=".55" stop-color="#8DBB4F"/>
-        <stop offset="1" stop-color="#6a984e"/>
+        <stop offset="0" stop-color="#B5DB6A"/><stop offset=".55" stop-color="#8DBB4F"/><stop offset="1" stop-color="#6a984e"/>
       </linearGradient>
+      <!-- 말차컵: 투명한 원통형 유리잔 + 말차 라떼 + 얼음 + 빨대 + 동그란 눈, 웃는 입 -->
       <g id="matchaCup">
-        <!-- 빨대 -->
-        <rect x="58" y="-6" width="9" height="62" rx="4" fill="#B8475F" transform="rotate(14 62 30)"/>
-        <rect x="58" y="-6" width="9" height="62" rx="4" fill="none" stroke="#37402F" stroke-width="2.5" transform="rotate(14 62 30)"/>
-        <!-- 말차 라떼 (유리잔 안쪽) -->
+        <rect x="58" y="-6" width="9" height="62" rx="4" fill="#B8475F" stroke="#37402F" stroke-width="2.5" transform="rotate(14 62 30)"/>
         <path d="M14 34 L86 34 L83 118 Q50 126 17 118 Z" fill="url(#latte)"/>
-        <!-- 위쪽 우유 층 -->
         <path d="M14 34 L86 34 L85.5 44 Q50 50 14.5 44 Z" fill="#EEF4E6" opacity=".9"/>
-        <!-- 얼음 -->
         <rect x="22" y="28" width="20" height="18" rx="4" fill="#fff" opacity=".75" stroke="#fff" transform="rotate(-10 32 37)"/>
         <rect x="56" y="30" width="18" height="17" rx="4" fill="#fff" opacity=".7" stroke="#fff" transform="rotate(12 65 38)"/>
-        <!-- 투명한 원통형 유리잔 -->
         <path d="M10 22 L90 22 L86 120 Q50 130 14 120 Z" fill="rgba(255,255,255,.28)" stroke="#37402F" stroke-width="3.5" stroke-linejoin="round"/>
         <ellipse cx="50" cy="22" rx="40" ry="8" fill="rgba(255,255,255,.55)" stroke="#37402F" stroke-width="3.5"/>
-        <!-- 유리 반짝임 -->
         <path d="M18 34 L21 108" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
-        <!-- 얼굴: 동그란 눈 + 웃는 입 -->
         <g class="eyes">
           <circle cx="38" cy="74" r="6.5" fill="#37402F"/><circle cx="62" cy="74" r="6.5" fill="#37402F"/>
           <circle cx="40.5" cy="71.5" r="2.2" fill="#fff"/><circle cx="64.5" cy="71.5" r="2.2" fill="#fff"/>
@@ -196,22 +256,47 @@
         <path d="M41 86 Q50 96 59 86" stroke="#37402F" stroke-width="3.5" fill="none" stroke-linecap="round"/>
         <circle cx="30" cy="86" r="4" fill="#F4A9BC" opacity=".8"/><circle cx="70" cy="86" r="4" fill="#F4A9BC" opacity=".8"/>
       </g>
+      <!-- 탄 팝콘: 까맣게 탄 팝콘 통 + 찡그린 표정 + 연기 -->
+      <g id="burntPopcorn">
+        <g stroke="#7a7a72" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8">
+          <path d="M30 6 Q24 -2 30 -10"/><path d="M52 2 Q46 -6 52 -14"/><path d="M72 6 Q66 -2 72 -10"/>
+        </g>
+        <!-- 탄 팝콘 알갱이 -->
+        <g fill="#2b2622" stroke="#111" stroke-width="2">
+          <circle cx="24" cy="26" r="11"/><circle cx="40" cy="18" r="12"/><circle cx="58" cy="17" r="12"/>
+          <circle cx="75" cy="25" r="11"/><circle cx="50" cy="30" r="11"/><circle cx="32" cy="32" r="9"/><circle cx="68" cy="33" r="9"/>
+        </g>
+        <g fill="#5a4a3a"><circle cx="38" cy="14" r="3"/><circle cx="60" cy="13" r="3"/><circle cx="74" cy="21" r="2.5"/></g>
+        <!-- 그을린 줄무늬 통 -->
+        <path d="M12 34 L88 34 L80 122 Q50 128 20 122 Z" fill="#3d2f2a" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M30 34 L34 124 L44 125 L42 34 Z M58 34 L56 125 L66 124 L70 34 Z" fill="#6e3b3b"/>
+        <rect x="10" y="30" width="80" height="9" rx="3" fill="#2a2320" stroke="#111" stroke-width="3"/>
+        <!-- 찡그린 표정 -->
+        <rect x="26" y="58" width="48" height="44" rx="10" fill="#c9bfae" stroke="#111" stroke-width="2.5"/>
+        <g stroke="#111" stroke-width="3.5" stroke-linecap="round" fill="none">
+          <path d="M33 68 L44 73"/><path d="M67 68 L56 73"/>
+        </g>
+        <circle cx="40" cy="78" r="4" fill="#111"/><circle cx="60" cy="78" r="4" fill="#111"/>
+        <path d="M40 95 Q50 86 60 95" stroke="#111" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      </g>
     </defs>
   </svg>
 
-  <div class="app">
+  <div class="app" id="app">
     <div class="top">
-      <a class="home" href="../index.html">← HOME</a>
+      <a class="pill" href="../index.html">← HOME</a>
       <span class="logo">Movie Matcha</span>
+      <button class="pill" id="soundBtn" type="button" aria-label="소리 켜기/끄기">🔊 ON</button>
     </div>
 
     <div class="board">
       <div><small>SCORE</small><b id="score">0</b></div>
       <div><small>TIME</small><b id="time">30</b></div>
+      <div><small>COMBO</small><b id="combo">0</b><span class="x2" id="x2" hidden>×2</span></div>
       <div class="timebar"><span id="bar"></span></div>
     </div>
 
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="grid"><div class="toast" id="toast">LEVEL UP!</div></div>
   </div>
 
   <!-- 시작 화면 -->
@@ -221,7 +306,13 @@
       <div class="body">
         <svg class="cup-hero" viewBox="-4 -10 104 140"><use href="#matchaCup"/></svg>
         <h1>말차컵 잡기</h1>
-        <p>영화관 좌석에서 쏙 올라오는 말차컵을<br>30초 동안 최대한 많이 터치하세요!<br>20점 이상이면 쿠폰을 드려요.</p>
+        <ul class="rules">
+          <li><svg viewBox="-4 -10 104 140"><use href="#matchaCup"/></svg><span>말차컵을 터치하면 <b>+1점</b></span></li>
+          <li><svg viewBox="-4 -16 104 146"><use href="#burntPopcorn"/></svg><span>탄 팝콘을 누르면 <b>−3점</b></span></li>
+          <li><span style="width:26px;text-align:center">🔥</span><span>연속 3번 맞히면 그때부터 <b>2점씩</b></span></li>
+          <li><span style="width:26px;text-align:center">⏱</span><span>10초마다 점점 빨라져요</span></li>
+        </ul>
+        <div class="best">BEST <b id="bestStart">0</b>점</div>
         <button class="btn" id="startBtn" type="button"><small>MATCHA ORDER</small>START</button>
       </div>
     </div>
@@ -233,68 +324,153 @@
       <div class="head"><span>THE END</span><span>♥</span></div>
       <div class="body">
         <h1 id="endTitle">시간 종료!</h1>
-        <div class="big-score"><span id="finalScore">0</span><span style="font-size:24px">점</span></div>
-        <div id="couponBox" hidden>
-          <div class="coupon">
-            <div class="pct">10% OFF</div>
-            <div class="name">무비맛차 굿즈 10% 할인</div>
-            <div class="note">(수업용 가상 쿠폰)</div>
-          </div>
+        <div class="big-score"><span id="finalScore">0</span><span style="font-size:22px">점</span></div>
+        <div class="best">BEST <b id="bestEnd">0</b>점<span class="newbest" id="newBest" hidden>NEW!</span></div>
+
+        <div id="couponBox"></div>
+
+        <div class="btn-row">
+          <button class="btn" id="againBtn" type="button">다시 하기</button>
+          <a class="btn light" href="https://nahyun2209.github.io/movie-matcha/">무비맛차 홈으로</a>
         </div>
-        <p id="endMsg"></p>
-        <button class="btn" id="againBtn" type="button">다시 하기</button>
+
+        <!-- 모두가 함께 보는 순위표 -->
+        <div class="rank">
+          <h2>🏆 TOP 10</h2>
+          <form class="save-row" id="saveForm" autocomplete="off">
+            <input id="nick" type="text" maxlength="10" placeholder="별명 (10자 이내)" aria-label="별명">
+            <button id="saveBtn" type="submit">기록 저장</button>
+          </form>
+          <p class="hint">별명과 점수만 저장돼요. 실명·전화번호 같은 개인정보는 넣지 마세요.</p>
+          <p class="rank-msg" id="rankMsg"></p>
+          <ol id="rankList"></ol>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    const GAME_TIME = 30;      // 게임 시간(초)
-    const GOAL = 20;           // 쿠폰 받는 점수
+    /* ===================== 설정 ===================== */
+    const GAME_TIME = 30;           // 게임 시간(초)
+    const TRAP_CHANCE = 0.2;        // 탄 팝콘이 나올 확률
+    const TRAP_PENALTY = 3;         // 탄 팝콘 감점
+    const COMBO_BONUS_FROM = 3;     // 몇 번 연속부터 2점
+    const BEST_KEY = 'mm_game_best';
+    const SOUND_KEY = 'mm_game_sound';
+    // 10초마다 단계가 올라가요: [올라와 있는 시간(ms), 다음 캐릭터까지 간격(ms)]
+    const LEVELS = [
+      { stay: 1100, gap: 780 },     // 0~10초
+      { stay: 850,  gap: 600 },     // 10~20초
+      { stay: 640,  gap: 440 }      // 20~30초
+    ];
+    // 등급별 쿠폰 (높은 점수부터 확인)
+    const COUPONS = [
+      { min: 40, tier: 'GOLD',   big: '50% OFF',  name: 'MATCHA PLUS 첫 달 50% 할인' },
+      { min: 30, tier: 'SILVER', big: '1 DAY',    name: 'MATCHA PLUS 1일권 무료' },
+      { min: 20, tier: 'BRONZE', big: '10% OFF',  name: '무비맛차 굿즈 10% 할인' }
+    ];
 
     const $ = id => document.getElementById(id);
     const grid = $('grid');
 
-    // 좌석 9개 만들기
+    /* ===================== 저장소(이 휴대폰) ===================== */
+    // 브라우저 저장소가 막혀 있어도 게임은 돌아가게 try/catch로 감싸요
+    function loadNum(key) { try { return Number(localStorage.getItem(key)) || 0; } catch (e) { return 0; } }
+    function save(key, v) { try { localStorage.setItem(key, String(v)); } catch (e) {} }
+    let best = loadNum(BEST_KEY);
+    let soundOn = (function () { try { return localStorage.getItem(SOUND_KEY) !== 'off'; } catch (e) { return true; } })();
+
+    /* ===================== 효과음 (파일 없이 코드로 만든 소리) ===================== */
+    let audio = null;
+    function initAudio() {
+      if (!audio) { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+      if (audio && audio.state === 'suspended') audio.resume();
+    }
+    function tone(freq, dur, type, vol, to, delay) {
+      if (!soundOn || !audio) return;
+      const t = audio.currentTime + (delay || 0);
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(freq, t);
+      if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+      g.gain.setValueAtTime(vol || .2, t);
+      g.gain.exponentialRampToValueAtTime(.001, t + dur);
+      o.connect(g); g.connect(audio.destination);
+      o.start(t); o.stop(t + dur + .02);
+    }
+    const sfx = {
+      hit(combo) { const f = 620 + Math.min(combo, 10) * 45; tone(f, .09, 'square', .12); tone(f * 1.5, .12, 'sine', .15, null, .05); },
+      bad() { tone(200, .3, 'sawtooth', .18, 70); },
+      miss() { tone(140, .08, 'triangle', .12); },
+      level() { [523, 659, 784].forEach((f, i) => tone(f, .12, 'square', .1, null, i * .08)); },
+      end() { [784, 659, 523, 784].forEach((f, i) => tone(f, .16, 'triangle', .14, null, i * .12)); }
+    };
+    function drawSoundBtn() {
+      $('soundBtn').textContent = soundOn ? '🔊 ON' : '🔇 OFF';
+      $('soundBtn').classList.toggle('off', !soundOn);
+    }
+    $('soundBtn').addEventListener('click', () => {
+      soundOn = !soundOn; save(SOUND_KEY, soundOn ? 'on' : 'off'); drawSoundBtn();
+      if (soundOn) { initAudio(); tone(880, .08, 'sine', .12); }
+    });
+    drawSoundBtn();
+
+    /* ===================== 좌석 9개 만들기 ===================== */
     const seats = [];
     for (let i = 0; i < 9; i++) {
       const s = document.createElement('div');
       s.className = 'seat';
       s.innerHTML =
         '<div class="back"></div>' +
-        '<div class="slot"><div class="cup"><svg viewBox="-4 -10 104 140"><use href="#matchaCup"/></svg></div></div>' +
+        '<div class="slot"><div class="pop">' +
+          '<svg class="cup" viewBox="-4 -10 104 140"><use href="#matchaCup"/></svg>' +
+          '<svg class="popcorn" viewBox="-4 -16 104 146"><use href="#burntPopcorn"/></svg>' +
+        '</div></div>' +
         '<div class="cushion"></div><div class="legs"></div>';
       // 손가락이 닿는 순간 바로 반응하도록 pointerdown 사용
-      s.addEventListener('pointerdown', e => { e.preventDefault(); whack(i); });
+      s.addEventListener('pointerdown', e => { e.preventDefault(); tap(i); });
       grid.appendChild(s);
-      seats.push({ el: s, up: false, timer: null });
+      seats.push({ el: s, up: false, trap: false, done: false, timer: null });
     }
 
-    let score = 0, timeLeft = GAME_TIME, playing = false;
+    /* ===================== 게임 상태 ===================== */
+    let score = 0, combo = 0, timeLeft = GAME_TIME, level = 0, playing = false;
     let spawnTimer = null, clockTimer = null, endAt = 0;
 
     function updateBoard() {
       $('score').textContent = score;
       $('time').textContent = Math.ceil(timeLeft);
       $('time').classList.toggle('hurry', timeLeft <= 5);
+      $('combo').textContent = combo;
+      $('combo').classList.toggle('hot', combo >= COMBO_BONUS_FROM);
+      $('x2').hidden = combo < COMBO_BONUS_FROM;
       $('bar').style.width = (timeLeft / GAME_TIME * 100) + '%';
     }
 
-    // 말차컵 올리기
+    function floatText(s, text, cls) {
+      const p = document.createElement('div');
+      p.className = 'float' + (cls ? ' ' + cls : '');
+      p.textContent = text;
+      s.el.appendChild(p);
+      setTimeout(() => p.remove(), 700);
+    }
+
+    // 캐릭터 올리기
     function popUp() {
       if (!playing) return;
+      const L = LEVELS[level];
       const free = seats.filter(s => !s.up);
       if (free.length) {
         const s = free[Math.floor(Math.random() * free.length)];
-        const progress = 1 - timeLeft / GAME_TIME;              // 0 → 1 (갈수록 빨라짐)
-        const stay = 1050 - progress * 450 + Math.random() * 200; // 올라와 있는 시간(ms)
-        s.up = true;
+        // 탄 팝콘은 한 번에 하나만
+        s.trap = Math.random() < TRAP_CHANCE && !seats.some(o => o.up && o.trap);
+        s.up = true; s.done = false;
         s.el.classList.remove('hit');
+        s.el.classList.toggle('trap', s.trap);
         s.el.classList.add('up');
-        s.timer = setTimeout(() => goDown(s), stay);
+        s.timer = setTimeout(() => goDown(s), L.stay * (0.85 + Math.random() * 0.3));
       }
-      const progress = 1 - timeLeft / GAME_TIME;
-      const gap = 720 - progress * 330 + Math.random() * 180;     // 다음 컵까지 간격(ms)
-      spawnTimer = setTimeout(popUp, gap);
+      spawnTimer = setTimeout(popUp, L.gap * (0.8 + Math.random() * 0.4));
     }
 
     function goDown(s) {
@@ -303,24 +479,46 @@
       s.el.classList.remove('up');
     }
 
-    // 터치했을 때
-    function whack(i) {
+    // 좌석을 터치했을 때
+    function tap(i) {
+      if (!playing) return;
       const s = seats[i];
-      if (!playing || !s.up || s.el.classList.contains('hit')) return;
-      score++;
-      updateBoard();
-      s.el.classList.add('hit');
-      const p = document.createElement('div');
-      p.className = 'plus'; p.textContent = '+1';
-      s.el.appendChild(p);
-      setTimeout(() => p.remove(), 600);
-      if (navigator.vibrate) navigator.vibrate(30);
+      if (!s.up || s.done) {                 // 빈 구멍: 콤보 초기화
+        if (combo > 0) floatText(s, 'COMBO 0', 'miss');
+        combo = 0; sfx.miss(); updateBoard(); return;
+      }
+      s.done = true;
       clearTimeout(s.timer);
-      s.timer = setTimeout(() => { goDown(s); s.el.classList.remove('hit'); }, 220);
+      if (s.trap) {                          // 탄 팝콘: −3점, 콤보 초기화
+        score = Math.max(0, score - TRAP_PENALTY);
+        combo = 0;
+        floatText(s, '−' + TRAP_PENALTY, 'bad');
+        sfx.bad();
+        $('app').classList.remove('shake'); void $('app').offsetWidth; $('app').classList.add('shake');
+        if (navigator.vibrate) navigator.vibrate([40, 40, 40]);
+        s.timer = setTimeout(() => goDown(s), 150);
+      } else {                               // 말차컵: +1 (콤보 3부터 +2)
+        combo++;
+        const pts = combo >= COMBO_BONUS_FROM ? 2 : 1;
+        score += pts;
+        floatText(s, '+' + pts);
+        sfx.hit(combo);
+        s.el.classList.add('hit');
+        if (navigator.vibrate) navigator.vibrate(25);
+        s.timer = setTimeout(() => { goDown(s); s.el.classList.remove('hit'); }, 320);
+      }
+      updateBoard();
+    }
+
+    function showToast(text) {
+      const t = $('toast');
+      t.textContent = text;
+      t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
     }
 
     function startGame() {
-      score = 0; timeLeft = GAME_TIME; playing = true;
+      initAudio();
+      score = 0; combo = 0; level = 0; timeLeft = GAME_TIME; playing = true;
       seats.forEach(goDown);
       updateBoard();
       $('startScreen').hidden = true;
@@ -328,6 +526,8 @@
       endAt = performance.now() + GAME_TIME * 1000;
       clockTimer = setInterval(() => {
         timeLeft = Math.max(0, (endAt - performance.now()) / 1000);
+        const newLevel = Math.min(LEVELS.length - 1, Math.floor((GAME_TIME - timeLeft) / 10));
+        if (newLevel > level) { level = newLevel; showToast('LEVEL UP! ' + (level + 1)); sfx.level(); }
         updateBoard();
         if (timeLeft <= 0) endGame();
       }, 100);
@@ -338,19 +538,105 @@
       playing = false;
       clearInterval(clockTimer); clearTimeout(spawnTimer);
       seats.forEach(goDown);
+      sfx.end();
+
+      // 최고 기록
+      const isNew = score > best;
+      if (isNew) { best = score; save(BEST_KEY, best); }
+      $('bestStart').textContent = $('bestEnd').textContent = best;
+      $('newBest').hidden = !(isNew && score > 0);
+
+      // 등급별 쿠폰
       $('finalScore').textContent = score;
-      const win = score >= GOAL;
-      $('couponBox').hidden = !win;
-      $('endTitle').textContent = win ? '쿠폰 획득!' : '시간 종료!';
-      $('endMsg').textContent = win
-        ? '말차컵을 ' + score + '개나 잡았어요. 축하해요!'
-        : GOAL + '점 이상이면 쿠폰을 받을 수 있어요. 한 번 더 도전해 볼까요?';
+      const c = COUPONS.find(c => score >= c.min);
+      $('endTitle').textContent = c ? '쿠폰 획득!' : '시간 종료!';
+      $('couponBox').innerHTML = c
+        ? '<div class="coupon"><div class="tier">' + c.tier + ' · ' + c.min + '점 이상</div>' +
+          '<div class="pct">' + c.big + '</div><div class="name">' + c.name + '</div>' +
+          '<div class="note">(수업용 가상 쿠폰)</div></div>'
+        : '<div class="tryagain">아쉬워요! 다시 도전해보세요</div>';
+
+      // 순위표: 이번 판은 한 번만 저장할 수 있게
+      saved = false;
+      $('saveBtn').disabled = false;
+      $('nick').disabled = false;
+      $('rankMsg').textContent = '';
       $('endScreen').hidden = false;
+      $('endScreen').scrollTop = 0;
+      loadRanking();
     }
 
+    /* ===================== 순위표 (Firebase Firestore) ===================== */
+    // 레포의 firebase-config.js 설정을 그대로 사용해요.
+    const RANK_COLLECTION = 'matchaGameScores';
+    let db = null, saved = false, myDocId = null;
+    function getDb() {
+      if (db) return db;
+      try {
+        if (!window.firebase || !window.MM_FIREBASE_CONFIG) return null;
+        if (!firebase.apps.length) firebase.initializeApp(window.MM_FIREBASE_CONFIG);
+        db = firebase.firestore();
+      } catch (e) { console.warn('[rank] firebase init failed', e); db = null; }
+      return db;
+    }
+    function esc(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+
+    async function loadRanking() {
+      const d = getDb();
+      if (!d) { $('rankMsg').textContent = '순위표를 불러올 수 없어요. (인터넷 연결 확인)'; return; }
+      try {
+        const snap = await d.collection(RANK_COLLECTION).orderBy('score', 'desc').limit(10).get();
+        const rows = [];
+        snap.forEach(doc => rows.push({ id: doc.id, ...doc.data() }));
+        $('rankList').innerHTML = rows.length
+          ? rows.map((r, i) =>
+              '<li' + (r.id === myDocId ? ' class="me"' : '') + '><span class="no">' + (i + 1) + '</span>' +
+              '<span class="nick">' + esc(String(r.nick || '')) + '</span>' +
+              '<span class="pts">' + Number(r.score || 0) + '점</span></li>').join('')
+          : '<li><span class="nick" style="font-weight:500;color:#6b7363">아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!</span></li>';
+      } catch (e) {
+        console.warn('[rank] load failed', e);
+        $('rankMsg').textContent = '순위표를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.';
+      }
+    }
+
+    $('saveForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (saved) return;
+      const nick = $('nick').value.trim().replace(/\s+/g, ' ');
+      if (!nick) { $('rankMsg').textContent = '별명을 입력해 주세요.'; return; }
+      if (nick.length > 10) { $('rankMsg').textContent = '별명은 10자 이내로 써 주세요.'; return; }
+      const d = getDb();
+      if (!d) { $('rankMsg').textContent = '지금은 저장할 수 없어요. (인터넷 연결 확인)'; return; }
+      $('saveBtn').disabled = true;
+      $('rankMsg').textContent = '저장 중...';
+      try {
+        const ref = await d.collection(RANK_COLLECTION).add({
+          nick: nick,
+          score: score,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        saved = true; myDocId = ref.id;
+        $('nick').disabled = true;
+        $('rankMsg').textContent = '저장했어요!';
+        loadRanking();
+      } catch (err) {
+        console.warn('[rank] save failed', err);
+        $('saveBtn').disabled = false;
+        $('rankMsg').textContent = '저장하지 못했어요. (보안 규칙 설정이 필요할 수 있어요)';
+      }
+    });
+
+    /* ===================== 시작 ===================== */
+    $('bestStart').textContent = best;
     $('startBtn').addEventListener('click', startGame);
     $('againBtn').addEventListener('click', startGame);
     updateBoard();
   </script>
+
+  <!-- Firebase (홈페이지와 같은 버전) + 레포의 설정 파일. 맨 아래에 둬서 게임 화면이 먼저 뜨게 했어요. -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="../firebase-config.js"></script>
 </body>
 </html>
