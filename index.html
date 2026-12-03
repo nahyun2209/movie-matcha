@@ -2413,7 +2413,7 @@ class Component extends DCLogic {
           { icon: I.booth, title: 'PHOTO BOOTH', desc: '영화 프레임으로 둘이 네컷', bg: '#EEF4E6', plus: true, go: nav('booth') },
           { icon: I.shop, title: 'SHOP', desc: '영화 볼 때 함께할 굿즈', bg: '#F3EBDD', plus: false, go: nav('shop') },
           { icon: I.tour, title: 'CINE-WALK', desc: '촬영지를 걷는 데이트 코스', bg: '#E7EEF6', plus: false, go: nav('tour') },
-          { icon: I.game, title: 'MATCHA GAME', desc: '30초 동안 말차컵 잡기 게임', bg: '#FFF4D6', plus: false, col: '1 / -1', go: () => { window.location.href = 'game/'; } }
+          { icon: I.game, title: 'MATCHA GAME', desc: '30초 동안 말차컵 잡기 게임', bg: '#E9E1F7', plus: false, col: '1 / -1', go: () => { window.location.href = 'game/'; } }
         ];
         return { xsTab: xs, xsHomeCards: xs && p === 'home', heroGameDisp: xs ? 'none' : 'flex', tabs, homeCards,
           tpCols: xs ? 'minmax(0,1fr)' : 'repeat(auto-fit,minmax(min(100%,260px),1fr))', tpGap: xs ? '12px' : '20px', tpInGap: xs ? '6px' : '10px', tpPad: xs ? '12px' : '14px', tpRad: '14px', tpImgRad: '10px', tpRatio: xs ? '3/4' : '16/9',
